@@ -40,6 +40,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       stages on each quote that stage 0 now accepts but has no puzzle, leaving
       the existing puzzles untouched. Then write clues for the answers new to
       the clue bank, ideally with Fable as the setter and Opus as the grader.
+- [ ] **Use the lemma list during the ontology walk** — for example, to also
+      ban words related to a plural or past-tense answer's base word. The
+      approach is open; see `generator/banned-word-findings.md`, and delete
+      that file once this is done.
 
 ## Backlog
 
