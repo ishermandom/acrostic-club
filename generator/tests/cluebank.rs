@@ -5,8 +5,8 @@
 use std::path::Path;
 
 use acrostic_generator::cluebank::{
-    ClueBank, ClueEdit, ClueSource, HoldReason, ImportOutcome, ImportedClue, Review, Reviewer,
-    Verdict, parse_imported_clues,
+    ClueBank, ClueEdit, ClueSource, Difficulty, Familiarity, HoldReason, ImportOutcome,
+    ImportedClue, Review, Reviewer, Verdict, parse_imported_clues,
 };
 
 // Returns the tag the bank gives a clue with this text.
@@ -34,6 +34,8 @@ fn make_review(verdict: Verdict) -> Review {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict,
         problems: vec![],
+        familiarity: None,
+        difficulty: None,
     }
 }
 
@@ -195,8 +197,85 @@ fn loading_reads_a_clues_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        familiarity: None,
+        difficulty: None,
     };
     assert_eq!(Some(&expected_review), clue.review());
+}
+
+#[test]
+fn loading_reads_a_reviews_familiarity_and_difficulty() {
+    let json = r#"{
+        "calvin": [
+            {
+                "tag": "comics-kid-named",
+                "text": "Comics kid named for a theologian",
+                "source": { "model": "claude-fable-5-2" },
+                "review": {
+                    "reviewer": { "model": "claude-opus-5-5" },
+                    "verdict": "satisfying",
+                    "problems": [],
+                    "familiarity": 3,
+                    "difficulty": 4
+                }
+            }
+        ]
+    }"#;
+
+    let bank = ClueBank::from_json(json).expect("a review with ratings should load");
+
+    let review = bank
+        .find("calvin", "comics-kid-named")
+        .and_then(|clue| clue.review())
+        .expect("the bank should hold the reviewed clue");
+    assert_eq!(Some(3), review.familiarity.map(u8::from));
+    assert_eq!(Some(4), review.difficulty.map(u8::from));
+}
+
+#[test]
+fn loading_rejects_a_familiarity_above_seven() {
+    let json = r#"{
+        "calvin": [
+            {
+                "tag": "comics-kid-named",
+                "text": "Comics kid named for a theologian",
+                "source": { "model": "claude-fable-5-2" },
+                "review": {
+                    "reviewer": { "model": "claude-opus-5-5" },
+                    "verdict": "satisfying",
+                    "problems": [],
+                    "familiarity": 8
+                }
+            }
+        ]
+    }"#;
+
+    let error = ClueBank::from_json(json).expect_err("a familiarity of 8 should fail to load");
+
+    assert!(format!("{error:#}").contains("1 to 7"));
+}
+
+#[test]
+fn loading_rejects_a_difficulty_of_zero() {
+    let json = r#"{
+        "calvin": [
+            {
+                "tag": "comics-kid-named",
+                "text": "Comics kid named for a theologian",
+                "source": { "model": "claude-fable-5-2" },
+                "review": {
+                    "reviewer": { "model": "claude-opus-5-5" },
+                    "verdict": "satisfying",
+                    "problems": [],
+                    "difficulty": 0
+                }
+            }
+        ]
+    }"#;
+
+    let error = ClueBank::from_json(json).expect_err("a difficulty of 0 should fail to load");
+
+    assert!(format!("{error:#}").contains("1 to 6"));
 }
 
 #[test]
@@ -339,6 +418,38 @@ fn a_saved_bank_loads_back_unchanged() {
         bank.clues_for("redwood"),
         reloaded_bank.clues_for("redwood")
     );
+}
+
+#[test]
+fn a_saved_review_leaves_out_ratings_it_lacks() {
+    let bank = make_reviewed_bank(&[("nephew", "Sibling's son.", Some(Verdict::Flat))]);
+
+    let json = bank.to_json();
+
+    // Reviews from before the ratings existed save just as they did then.
+    assert!(!json.contains("familiarity"));
+    assert!(!json.contains("difficulty"));
+}
+
+#[test]
+fn a_saved_review_keeps_its_ratings() {
+    let mut bank = make_bank(&[("calvin", "Comics kid named for a theologian")]);
+    let review = Review {
+        reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
+        verdict: Verdict::Satisfying,
+        problems: vec![],
+        familiarity: Some(Familiarity::try_from(3).expect("3 should be a familiarity rating")),
+        difficulty: Some(Difficulty::try_from(4).expect("4 should be a difficulty rating")),
+    };
+    bank.review("calvin", "comics-kid-named", review.clone())
+        .expect("the bank should hold the clue to review");
+
+    let reloaded_bank = ClueBank::from_json(&bank.to_json()).expect("a saved bank should load");
+
+    let reloaded_review = reloaded_bank
+        .find("calvin", "comics-kid-named")
+        .and_then(|clue| clue.review());
+    assert_eq!(Some(&review), reloaded_review);
 }
 
 #[test]
@@ -846,6 +957,8 @@ fn reviewing_a_clue_records_the_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        familiarity: None,
+        difficulty: None,
     };
 
     bank.review("nephew", "siblings-son", review)
@@ -858,6 +971,8 @@ fn reviewing_a_clue_records_the_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        familiarity: None,
+        difficulty: None,
     };
     assert_eq!(Some(&expected_review), clue.review());
 }
@@ -906,6 +1021,8 @@ fn a_persons_edit_is_credited_to_and_approved_by_a_person() {
             reviewer: Reviewer::Person,
             verdict: Verdict::Satisfying,
             problems: vec![],
+            familiarity: None,
+            difficulty: None,
         }),
     };
     assert_eq!(expected_edit, edit);

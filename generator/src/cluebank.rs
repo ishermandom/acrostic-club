@@ -28,12 +28,13 @@
 // naming the clue.
 //
 // Each clue also records where it came from, any note its writer left on how it works, and, once
-// someone has reviewed it, the review: who reviewed it, a verdict, and any problems found. New
-// puzzles prefer an answer's best-reviewed clues (see `ClueBank::clue_for_puzzle`), and the
-// problems tell a later rewriter what to fix. A note and a review each cover only the text they
-// describe, so changing a clue's text drops both. A person's review is more reliable than a
-// model's, but a model's review avoids spoilers: a person who reviews a clue sees its answer, which
-// spoils the puzzles that use the clue.
+// someone has reviewed it, the review: who reviewed it, a verdict, any problems found, and perhaps
+// ratings of how widely known the clue's needed knowledge is and how hard the clue is. New puzzles
+// prefer an answer's best-reviewed clues (see `ClueBank::clue_for_puzzle`), and the problems tell a
+// later rewriter what to fix. A note and a review each cover only the text they describe, so
+// changing a clue's text drops both. A person's review is more reliable than a model's, but a
+// model's review avoids spoilers: a person who reviews a clue sees its answer, which spoils the
+// puzzles that use the clue.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -295,7 +296,8 @@ pub enum Verdict {
 }
 
 // One reviewer's judgment of a clue's text, such as a `Flat` verdict with the problem
-// "The clue is a dictionary definition."
+// "The clue is a dictionary definition." A review may also rate the clue's familiarity and
+// difficulty; reviews from before those ratings existed leave them out.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Review {
@@ -304,6 +306,69 @@ pub struct Review {
     // Each problem the reviewer found, in a sentence of its own. A clue of any verdict may have
     // problems: a flat clue's problems often say why it falls short of satisfying.
     pub problems: Vec<String>,
+    // How widely known the knowledge the clue needs is, or `None` when the reviewer didn't rate it.
+    // Most reviews lack it, so the JSON leaves the field out rather than store a null.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub familiarity: Option<Familiarity>,
+    // How hard the clue is to solve, or `None` when the reviewer didn't rate it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub difficulty: Option<Difficulty>,
+}
+
+// How many American adults would know what a clue needs a solver to know, on the 1-to-7 scale that
+// rates the lexicon's words (see `data/README.md`): 1 when almost no one would, 4 when about half
+// would, and 7 when everyone would. A clue that needs nothing beyond the answer's everyday meaning
+// rates 7, while "Comics kid named for a theologian" for CALVIN rates lower, since it needs the
+// story behind Calvin and Hobbes.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(try_from = "u8", into = "u8")]
+pub struct Familiarity(u8);
+
+impl TryFrom<u8> for Familiarity {
+    type Error = String;
+
+    // Accepts a rating from 1 to 7.
+    fn try_from(value: u8) -> Result<Familiarity, String> {
+        if (1..=7).contains(&value) {
+            Ok(Familiarity(value))
+        } else {
+            Err(format!(
+                "a familiarity rating runs from 1 to 7, not {value}"
+            ))
+        }
+    }
+}
+
+impl From<Familiarity> for u8 {
+    fn from(familiarity: Familiarity) -> u8 {
+        familiarity.0
+    }
+}
+
+// How hard a clue is to solve cold, from only the answer's letter count, for a solver who has the
+// knowledge the clue needs. The scale follows the New York Times crossword's week: 1 for a Monday
+// clue, rising to 6 for a Saturday one.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(try_from = "u8", into = "u8")]
+pub struct Difficulty(u8);
+
+impl TryFrom<u8> for Difficulty {
+    type Error = String;
+
+    // Accepts a rating from 1 to 6.
+    fn try_from(value: u8) -> Result<Difficulty, String> {
+        if (1..=6).contains(&value) {
+            Ok(Difficulty(value))
+        } else {
+            Err(format!("a difficulty rating runs from 1 to 6, not {value}"))
+        }
+    }
+}
+
+impl From<Difficulty> for u8 {
+    fn from(difficulty: Difficulty) -> u8 {
+        difficulty.0
+    }
 }
 
 // A clue's rank among its answer's clues: a new puzzle picks only from the highest-ranked ones. The
@@ -682,6 +747,8 @@ impl ClueEdit {
                 reviewer: Reviewer::Person,
                 verdict: Verdict::Satisfying,
                 problems: vec![],
+                familiarity: None,
+                difficulty: None,
             }),
         }
     }
@@ -689,7 +756,7 @@ impl ClueEdit {
 
 // A clue to bring into the bank, with what is known about it: who wrote it, any note the writer
 // left on how it works, and any review. `global import-clues` reads a JSON array of these, in which
-// `writer_note` and `review` may be left out:
+// `writer_note` and `review` may be left out, as may a review's `familiarity` and `difficulty`:
 //
 // ```json
 // {
@@ -700,7 +767,9 @@ impl ClueEdit {
 //   "review": {
 //     "reviewer": {"model": "claude-opus-5-5"},
 //     "verdict": "satisfying",
-//     "problems": []
+//     "problems": [],
+//     "familiarity": 6,
+//     "difficulty": 4
 //   }
 // }
 // ```
