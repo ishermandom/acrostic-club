@@ -17746,6 +17746,25 @@
         "familiarity": 6,
         "difficulty": 1
       }
+    },
+    {
+      "tag": "adding-up",
+      "text": "Adding up (to)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An exact synonym with no twist; this participle, which needs \"to,\" leaves little room for play.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "It's a plain dictionary gloss."
+        ],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "ampersand": [
@@ -35078,6 +35097,23 @@
         "problems": [
           "A one-word synonym ('properties') with no real misdirection."
         ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "chalks-up",
+      "text": "Chalks up",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as tallying a score, but fits the verb exactly: \"chalks up his success to luck\" is \"attributes his success to luck.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
         "familiarity": 7,
         "difficulty": 3
       }
@@ -63666,6 +63702,25 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "hit-out-nowhere",
+      "text": "Hit out of nowhere",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads first as a surprise hit song or show (a noun), then lands as the verb for striking someone who never saw it coming.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue is a close dictionary gloss: hit unexpectedly."
+        ],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -119956,6 +120011,23 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "had-company-company",
+      "text": "Had company with company?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The repeated word carries two senses, guests and then a partner, and the phrase reads at first as a mere echo.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "familiarity": 7,
+        "difficulty": 4
       }
     }
   ],
@@ -336593,19 +336665,12 @@
     },
     {
       "tag": "shower",
-      "text": "Shower (on)",
-      "source": {
-        "model": "claude-fable-5-2"
-      },
-      "writer_note": "Reads as a bathroom noun or a rain verb before the giving-freely verb sense clicks, and it substitutes exactly: shower praise on / lavish praise on.",
+      "text": "Shower",
+      "source": "person",
       "review": {
-        "reviewer": {
-          "model": "claude-opus-5-5"
-        },
-        "verdict": "flat",
-        "problems": [
-          "A bare dictionary synonym with no twist, elegance, or surprise."
-        ]
+        "reviewer": "person",
+        "verdict": "satisfying",
+        "problems": []
       }
     },
     {
@@ -488029,19 +488094,12 @@
     },
     {
       "tag": "no-longer-suspended",
-      "text": "No longer suspended, say",
-      "source": {
-        "model": "claude-opus-5-5"
-      },
-      "writer_note": "\"Suspended\" first suggests hanging or being paused in midair, then turns out to mean the player or employee who's back.",
+      "text": "No longer suspended",
+      "source": "person",
       "review": {
-        "reviewer": {
-          "model": "claude-opus-5-5"
-        },
-        "verdict": "flat",
-        "problems": [
-          "The clue is a plain definition-by-example with no misdirection or wordplay, so the answer arrives without any surprise."
-        ]
+        "reviewer": "person",
+        "verdict": "satisfying",
+        "problems": []
       }
     },
     {
@@ -582923,6 +582981,25 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "beef-russian-name",
+      "text": "Beef with a Russian name",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads first as a grievance against a Russian, then lands as the beef dish that carries a Russian family's name.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue just glosses the familiar dish 'beef stroganoff'. The possible 'beef with' (grievance) reading never resolves into a second sense."
+        ],
+        "familiarity": 6,
+        "difficulty": 2
+      }
     }
   ],
   "strokes": [
@@ -646886,6 +646963,23 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "one-asked-be",
+      "text": "One asked to \"be mine\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Uses the person sense rather than the card, through the candy-heart phrase everyone knows.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "valentines": [
@@ -677815,19 +677909,12 @@
     },
     {
       "tag": "never-out-season",
-      "text": "Never out of season?",
-      "source": {
-        "model": "claude-fable-5-2"
-      },
-      "writer_note": "Suggests produce or fashion, then resolves literally: it spans every season.",
+      "text": "Never out of season",
+      "source": "person",
       "review": {
-        "reviewer": {
-          "model": "claude-opus-5-5"
-        },
-        "verdict": "flat",
-        "problems": [
-          "The clue is nearly a literal paraphrase of the answer, so the question mark promises a twist the clue doesn't deliver."
-        ]
+        "reviewer": "person",
+        "verdict": "satisfying",
+        "problems": []
       }
     },
     {
