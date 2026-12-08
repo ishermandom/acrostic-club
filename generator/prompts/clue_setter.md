@@ -25,6 +25,9 @@ work and what to return.
    - It needs knowledge below the familiarity floor (#familiarity).
    - It uses a letter device (#letter-devices).
 
+   A prize fact (#prize-facts) below the familiarity floor, such as alexandrite
+   being June's birthstone, doesn't count as satisfying. A solver who knows the
+   fact would enjoy it, but most solvers would have to take it on faith.
 3. **Refine.** Rework each chosen clue's wording until no change improves it:
    cut words that don't earn their place, read the surface aloud and sharpen it
    until it reads as a natural sentence, and check every fact and convention

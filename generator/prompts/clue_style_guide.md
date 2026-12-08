@@ -234,8 +234,7 @@ only: a definition can be familiar and still delight.
 
 A prize fact is one the solver doesn't think of first, yet recognizes or can
 check on the spot once the answer is in: the reaction is "huh, neat." A fact
-everyone already pairs with the word falls flat, and a fact the solver must
-take on faith doesn't land at all, however cute the framing.
+everyone already pairs with the word falls flat.
 
 - "Number whose letters are in alphabetical order" for FORTY, rather than
   "Twenty times two"
@@ -244,8 +243,6 @@ take on faith doesn't land at all, however cute the framing.
 - "Vegetable, according to the Supreme Court" for TOMATO, rather than "Fruit,
   botanically speaking"
 - Not "Spinal Tap amp's top setting" for ELEVEN: the stock association
-- Not "Month for alexandrite" for JUNE: a fact most solvers would have to look
-  up
 
 ## Verdicts {#verdicts}
 

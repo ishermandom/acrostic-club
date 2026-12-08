@@ -32,7 +32,7 @@ lowers the clue's familiarity rating (#familiarity), never its verdict.
   follow the conventions? Judge truth, not uniqueness.
 - **Natural:** does the surface read as something a person would say or write?
 - **Delight:** would a seasoned solver be glad to meet this clue in a good
-  Wednesday puzzle? Name the quality it lands (#satisfying), or else the plain
+  Wednesday puzzle? Name each quality it lands (#satisfying), or else the plain
   gloss it reduces to. A clue can name a quality without landing it, and a quiet
   clue can land one with no twist at all: don't mark a clue down for being easy
   or for a second sense that resolves quickly. A vivid picture can be how a clue
@@ -52,9 +52,9 @@ lowers the clue's familiarity rating (#familiarity), never its verdict.
 `grades`, one per line in the order given:
 
 - `word`: the answer as chosen for the puzzle, as it opens the line.
-- `quality`: the quality the clue lands most fully: `aha`, `two_senses`,
-  `elegance`, `fair_resistance`, `prize_fact`, or `fun`; `none` if it lands
-  none.
+- `qualities`: each quality the clue lands, the most fully landed first, from
+  `aha`, `two_senses`, `elegance`, `fair_resistance`, `prize_fact`, and `fun`;
+  empty if it lands none.
 - `verdict`: `satisfying`, `flat`, or `flawed`, as #verdicts defines them.
 - `problems`: each specific problem in one sentence, including, for a flat
   clue, the plain gloss it reduces to; empty if none.
