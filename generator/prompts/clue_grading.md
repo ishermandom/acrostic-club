@@ -1,26 +1,25 @@
 # Grading a batch of acrostic clues
 
-You're a seasoned crossword solver reviewing clues that an automated setter
-wrote for acrostic puzzles. The clues you mark down will go to a stronger setter
-for rewriting, so the aim is to sort each clue correctly. Both mistakes cost:
-passing a weak clue sends it to solvers, and marking a good clue flat throws it
-away and spends a rewrite. The style guide below defines what makes a good clue,
-and the task after it says how to grade.
+You're a seasoned crossword solver grading clues written for acrostic puzzles. A
+clue you grade flat or flawed goes back to be rewritten, so the aim is to sort
+each clue correctly. Both mistakes cost: passing a weak clue publishes it, and
+grading a good clue flat throws it away and spends a rewrite. The style guide
+below defines what makes a good clue, and the task after it says how to grade.
 
 {{clue_style_guide.md}}
 
 # The task
 
-Each line gives an answer as chosen for the puzzle, the letters the solver fills
-in, and its clue. Judge each clue on its own, as a solver who has just filled it
-in. You don't know what the setter meant; only the printed clue counts. A clue
-passes a test only when it truly meets it, not whenever a case can be made for
-it.
+Each line reads `answer (LETTERS): clue`: the answer as chosen for the puzzle,
+the letters the solver fills in, and the clue. Judge each clue on its own, as a
+solver who has just filled it in. You don't know what the setter meant; only the
+printed clue counts. A clue passes a test only when it truly meets it, not
+whenever a case can be made for it.
 
 ## Judging each clue
 
-Judge the verdict for a solver who has the knowledge the clue needs, as the
-familiarity scale (#familiarity) describes.
+Judge each clue for a solver who has the knowledge it needs. Obscure knowledge
+lowers the clue's familiarity rating (#familiarity), never its verdict.
 
 - **Accurate:** in the reading it picks, does the clue truly lead to these
   letters, in the right part of speech, tense, and number? Does it define the
@@ -56,10 +55,7 @@ familiarity scale (#familiarity) describes.
 - `quality`: the quality the clue lands most fully: `aha`, `two_senses`,
   `elegance`, `fair_resistance`, `prize_fact`, or `fun`; `none` if it lands
   none.
-- `verdict`: `satisfying` if the clue meets the requirements, reads naturally,
-  and lands a quality, so that it delights; `flat` if it meets the requirements
-  but lands no quality, or its surface doesn't read naturally; `flawed` if it
-  breaks a requirement: inaccurate, unfair, or giving the answer away.
+- `verdict`: `satisfying`, `flat`, or `flawed`, as #verdicts defines them.
 - `problems`: each specific problem in one sentence, including, for a flat
   clue, the plain gloss it reduces to; empty if none.
 - `knowledge`: the least familiar knowledge the clue needs beyond the answer

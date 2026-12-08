@@ -38,7 +38,8 @@ in.
 
 ## Requirements
 
-A clue that breaks a requirement is flawed, however clever it is.
+A clue that meets every requirement is accurate and fair. A clue that breaks one
+is flawed, however clever it is.
 
 - **Exact fit:** the clue could stand in for the answer in a sentence, matching
   its part of speech, tense, and number. "Sprinted" can't clue RUN, and FILMS is
@@ -51,8 +52,9 @@ A clue that breaks a requirement is flawed, however clever it is.
   limit" is the speed of light, not LIGHT.
 - **Exact letters:** the clue must lead to these letters. A spelling variant of
   a name, such as STEVEN for STEPHEN, is a different answer. A clue that builds
-  the answer from letters must name the exact string: C-A-R-T reversed is TRAC,
-  not YARD.
+  the answer from letters must name the exact string it works on: "Cart, turned
+  back" can't clue YARD, since C-A-R-T reversed is TRAC, and only DRAY reversed
+  gives YARD.
 - **True:** every factual claim must hold. A baker's dozen is thirteen, so
   "Baker's count?" can't clue DOZEN. Unpack a figure into its claims and
   test each one: "Prehistoric time capsule?" claims that amber seals up
@@ -121,7 +123,7 @@ settle between them, and such a clue resists longest.
   as "Group of crows," not a description of the act. A brand name must do real
   work in the clue, not stand in as a lazy specific.
 
-## American style
+## American style {#american-style}
 
 An American-style clue is a single definition or description of the answer,
 often a deceptive one, set in a natural surface. It never tells the solver how
@@ -172,7 +174,7 @@ hidden in it. Two plain forms also work:
   York Times puzzles print them: "Title that reads the same both ways" for
   MADAM, "Arab city whose name is an anagram of ARABS" for BASRA. Such a clue
   states its fact plainly, so it prints without a question mark, and it
-  satisfies only when the fact itself surprises.
+  satisfies only when the fact itself surprises or delights.
 - **A sound-alike pun** where the pun is the joke: "Female that sounds like
   you?" for EWE.
 
@@ -181,9 +183,9 @@ Clues in these forms can't be satisfying:
 - **Building instructions in plain sight,** a definition followed by visible
   assembly steps: "Damascus-based caliphate spelled U + MAY + DAY backward" for
   UMAYYAD.
-- **Letters supplied by a string that exists only to supply them,** such as
-  quoted gibberish: "Tokyo Bay naval port harbored by 'Yoko's U.K. album'" for
-  YOKOSUKA.
+- **Quotation marks around the letters a device works on,** which give the
+  device away: "Tokyo Bay naval port harbored by 'Yoko's U.K. album'" for
+  YOKOSUKA. Without the marks, the same clue could pass.
 - **A device announced outright,** as in a clue for LUDLOW that "rearranges to
   'dull ow'": accurate, but flat.
 - **A device bolted on** in a parenthesis or second clause: "A cell's programmed
@@ -245,6 +247,17 @@ take on faith doesn't land at all, however cute the framing.
 - Not "Month for alexandrite" for JUNE: a fact most solvers would have to look
   up
 
+## Verdicts {#verdicts}
+
+Every clue earns one of three verdicts:
+
+- **Satisfying:** the clue meets every requirement, its surface reads naturally,
+  and it lands at least one quality (#satisfying).
+- **Flat:** the clue meets every requirement but lands no quality, or its
+  surface doesn't read naturally.
+- **Flawed:** the clue breaks a requirement: it's inaccurate, unfair, or gives
+  the answer away.
+
 ## What a solver can be expected to know {#knowledge}
 
 A clue should rest on knowledge a seasoned solver already has, or can check on
@@ -267,7 +280,7 @@ One test for recognition: would a widely circulated, general-audience newspaper
 print the reference without explaining it? A newspaper would write "Einstein"
 or "Einstein's famous equation" without comment, but would explain who
 Einstein's first wife was. Knowing a name doesn't mean knowing facts about the
-person. The test asks whether a reference needs a gloss, not whether it's in
+person. The test asks whether a reference needs explaining, not whether it's in
 the news: lasting references from school and culture, such as the Psalmist's
 threescore years and ten, pass it.
 
