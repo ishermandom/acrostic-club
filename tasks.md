@@ -55,12 +55,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       bank still holds clues that no puzzle names and no new puzzle would
       pick, such as the wrong "Daughter's son." for `nephew` and "Michele's
       husband on 'The Office'." for `dwight`.
-- [ ] **Decide what to do with the answers that still have only flat or
-      flawed clues** — after Fable's rewrites, graded by Opus, 24 of the
-      answers in puzzles still lack a satisfying clue. Most are names few
-      solvers know, such as `andhra` and `penrith`, or plain inflections, such
-      as `causing` and `emitted`. They may be better kept out of puzzles than
-      clued again.
+- [ ] **Decide what to do with the answers in puzzles that still have only
+      flat or flawed clues** — most are names few solvers know, such as
+      `andhra` and `penrith`, or plain inflections, such as `causing` and
+      `emitted`. Each could get a new clue from Fable or stay out of puzzles.
 
 ### Tidy-ups
 
