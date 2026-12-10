@@ -1,0 +1,138 @@
+// The words that stage 2 may choose as answers: the entries of `data/lexicon.json` that clear the
+// floors on familiarity and liveliness. Rules that depend on the puzzle, such as which letters its
+// quote holds, apply in the search.
+
+use std::collections::BTreeMap;
+
+use acrostic_core::letter::{Letter, LetterSet};
+use anyhow::Context;
+use serde::Deserialize;
+
+use crate::{PACKAGE_PATH, read_path_to_string};
+
+// Every answer must be at least this lively. This rules out junk, awkward forms, offensive or grim
+// words, and dull ones such as jargon and bland inflected forms.
+const LIVELINESS_FLOOR: u8 = 3;
+
+// Every answer must be at least this familiar. Erudite words that well-read solvers know, such as
+// RHIZOME and PEDAGOGY, rate 3 or 4 in the lexicon, so the floor admits them.
+const FAMILIARITY_FLOOR: u8 = 3;
+
+// Every pop-culture name must score at least this on the formula `2 x familiarity + liveliness`.
+// Niche names that few solvers know, such as PULISIC, rate as familiar as erudite words in the
+// lexicon, but solvers find such names less satisfying. An obscure name therefore earns its place
+// only by being fun to arrive at: a name rated 5 or higher for familiarity passes on the liveliness
+// floor alone, a name rated 4 must rate 5 or higher for liveliness, and a name rated 3 must rate 7.
+const POP_CULTURE_COMBINED_FLOOR: u8 = 13;
+
+// What kind of name a word is, as the lexicon tags it.
+#[derive(Deserialize)]
+enum NameKnowledge {
+    // A name known by following entertainment, sports, or the news, such as an actor, an athlete,
+    // or a character.
+    #[serde(rename = "pop_culture")]
+    PopCulture,
+    // A name that nearly every American picks up from school or everyday life, such as a place, a
+    // brand, or a holiday.
+    #[serde(rename = "general")]
+    General,
+    // Not a name.
+    #[serde(rename = "none")]
+    NotAName,
+}
+
+// One lexicon entry, as `data/lexicon.json` stores it under its word.
+#[derive(Deserialize)]
+struct LexiconEntry {
+    // How many American adults know the word, from 1 to 7.
+    familiarity: u8,
+    // How good an answer the word makes, from 1 to 7.
+    liveliness: u8,
+    name_knowledge: NameKnowledge,
+}
+
+impl LexiconEntry {
+    // Whether the entry clears the floors on familiarity and liveliness.
+    fn clears_floors(&self) -> bool {
+        let clears_familiarity_floor = match self.name_knowledge {
+            NameKnowledge::PopCulture => {
+                2 * self.familiarity + self.liveliness >= POP_CULTURE_COMBINED_FLOOR
+            }
+            // Names that nearly every American knows meet the same floor as other words.
+            NameKnowledge::General | NameKnowledge::NotAName => {
+                self.familiarity >= FAMILIARITY_FLOOR
+            }
+        };
+        clears_familiarity_floor && self.liveliness >= LIVELINESS_FLOOR
+    }
+}
+
+// A word that may serve as an answer.
+#[derive(Debug)]
+pub struct AnswerWord {
+    // The word in lowercase, as the lexicon spells it.
+    pub word: String,
+    pub letters: LetterSet,
+    pub first_letter: Letter,
+}
+
+pub struct AnswerLexicon {
+    // The words in alphabetical order, which fixes the order the solver sees them in.
+    words: Vec<AnswerWord>,
+}
+
+impl AnswerLexicon {
+    // Reads `data/lexicon.json`.
+    pub async fn load() -> anyhow::Result<Self> {
+        let path = PACKAGE_PATH.join("data/lexicon.json");
+        let lexicon_json = read_path_to_string(&path).await?;
+        Self::parse(&lexicon_json).with_context(|| format!("while parsing {path:?}"))
+    }
+
+    // Parses the lexicon's JSON, an object mapping each word to its ratings, as in
+    // `{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}`. Keeps only the
+    // words that may serve as answers: plain lowercase words that clear the floors and aren't
+    // stretched.
+    pub fn parse(lexicon_json: &str) -> anyhow::Result<Self> {
+        let entries: BTreeMap<String, LexiconEntry> = serde_json::from_str(lexicon_json)?;
+        let words = entries
+            .into_iter()
+            .filter(|(word, entry)| {
+                !word.is_empty()
+                    && word.bytes().all(|byte| byte.is_ascii_lowercase())
+                    && !is_stretched(word)
+                    && entry.clears_floors()
+            })
+            .map(|(word, _)| {
+                let first_letter = Letter::new(word.as_bytes()[0])
+                    .expect("a lexicon word should start with a lowercase letter");
+                AnswerWord {
+                    letters: LetterSet::from_str(&word),
+                    first_letter,
+                    word,
+                }
+            })
+            .collect();
+        Ok(Self { words })
+    }
+
+    pub fn words(&self) -> &[AnswerWord] {
+        &self.words
+    }
+}
+
+// Whether `word` repeats a letter, or a pair of letters, three times in a row, as SHHHHH and
+// MWAHAHAHA do. Such spellings are drawn out for effect, and generally do not make for satisfying
+// answers. Stretched spellings absorb repeated letters cheaply, so a prototype that allowed them
+// put one in about 1 puzzle in 5, where the New York Times used just one, HO HO HO, in 12,539
+// answers.
+fn is_stretched(word: &str) -> bool {
+    let bytes = word.as_bytes();
+    let has_tripled_letter = bytes
+        .windows(3)
+        .any(|window| window[0] == window[1] && window[1] == window[2]);
+    let has_tripled_pair = bytes
+        .windows(6)
+        .any(|window| window[0..2] == window[2..4] && window[2..4] == window[4..6]);
+    has_tripled_letter || has_tripled_pair
+}

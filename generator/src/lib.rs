@@ -6,6 +6,7 @@ use std::sync::LazyLock;
 use std::{env, io};
 
 pub mod add_letters;
+pub mod answer_lexicon;
 pub mod cluebank;
 pub mod cluedb;
 pub mod clues;
