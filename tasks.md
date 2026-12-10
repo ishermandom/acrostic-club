@@ -7,8 +7,9 @@ such as a commit message or a code comment.
 
 Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` dropped
 
-- [ ] **Take candidate answers from `data/lexicon.json`** {#lexicon-source}
-  - Open question: what familiarity and liveliness floors should be set, if any?
+- [~] **Take candidate answers from `data/lexicon.json`** {#lexicon-source}
+  - Note: the generator's `highs` feature chooses answers among the words
+    that clear the floors in `answer_lexicon.rs`.
   - Open question: how can search results skew towards the best fitting words?
   - Open question: what is the impact on solvability and search time?
 - [ ] **Revisit the 15,000-word cap on the tries** — the word-pair trie
@@ -31,6 +32,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 
 ## Backlog
 
+- [ ] **Move the answer search to HiGHS 1.16.1** — once a `highs-sys` release
+      builds it, lift the pin in `generator/Cargo.toml`. A model that loops
+      forever under 1.16.0 solved in 76 seconds under 1.16.1, against 115
+      under 1.15.1.
 - [ ] **Delete the published puzzles outside the length limits** — wait
       until 1,000 or more published puzzles fit the limits, then delete
       `PUBLISHED_PUZZLES_OUTSIDE_LENGTH_LIMITS` in `quote.rs` along with its

@@ -1,6 +1,18 @@
 # acrostic-club
 Acrostic generator and player
 
+## Building
+
+The generator's `highs` feature changes how puzzle answers are chosen: it
+replaces simulated annealing with integer programming with the HiGHS solver.
+This feature compiles HiGHS from source, which needs [CMake](https://cmake.org).
+On macOS, `brew install cmake` installs CMake. To build or test with the
+feature, add `--features highs`:
+
+```bash
+cargo build -p acrostic-generator --features highs
+```
+
 ## Testing
 
 `cargo test` runs the fast tests, which need nothing outside the repository.

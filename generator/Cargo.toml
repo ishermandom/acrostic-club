@@ -45,8 +45,19 @@ unicode-script = "0.5.9"
 toml = "1.1.5"
 toml_writer = "1.1.2"
 regex = "1.13.2"
+# `highs`, the Rust interface to the HiGHS solver, numbers its releases apart from the solver's.
+highs = { version = "2.4.0", optional = true }
+# The code never calls `highs-sys` itself: this entry only pins the HiGHS version that `highs`
+# builds, since each `highs-sys` release builds the HiGHS release of the same number. HiGHS 1.16.0
+# can loop forever in presolve (HiGHS issues #3560 and #3604). Version 1.16.1 fixes the loop, but
+# no `highs-sys` release builds it yet. A new solver version can change answers, so moving to one
+# should always be a deliberate change.
+highs-sys = { version = "=1.15.0", optional = true }
 
 [features]
+# Chooses answers by integer programming with the HiGHS solver, in place of the annealing search
+# over the word-list tries. HiGHS builds from source, which needs CMake.
+highs = ["dep:highs", "dep:highs-sys"]
 # Prints diagnostics from the answer search: each slow pair search that finds no swap, and each
 # seed that fails, with how many pair searches the search has run.
 search-diagnostics = []

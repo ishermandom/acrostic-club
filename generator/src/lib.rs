@@ -7,14 +7,20 @@ use std::{env, io};
 
 pub mod add_letters;
 pub mod answer_lexicon;
+#[cfg(feature = "highs")]
+pub mod answer_search;
 pub mod cluebank;
 pub mod cluedb;
 pub mod clues;
 pub mod command_line;
 pub mod conflict_set;
 pub mod dict;
+#[cfg(feature = "highs")]
+pub mod highs_solver;
 pub mod joined_words;
 pub mod lemma;
+#[cfg(feature = "highs")]
+pub mod letter_placement;
 pub mod llm;
 pub mod maintenance;
 pub mod ontology;
