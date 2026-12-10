@@ -295,9 +295,30 @@ pub enum Verdict {
     Satisfying,
 }
 
+// One of the qualities that make a clue satisfying, as the clue-grading prompt names them.
+// "Double a score" for FORTY has an aha, once "score" turns out to mean twenty, while "Number whose
+// letters are in alphabetical order" for FORTY has a prize fact.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Quality {
+    // The surface points somewhere else, and the answer arrives with an "of course."
+    Aha,
+    // A word stays alive in two senses, or two unrelated senses meet in one clue.
+    TwoSenses,
+    // Phrasing so apt and spare that a straight clue pleases on its own.
+    Elegance,
+    // The clue is hard to get cold, yet gettable and confirmable once a few letters are in.
+    FairResistance,
+    // A surprising fact that the solver recognizes, or can check, once the answer is in.
+    PrizeFact,
+    // Humor or surprise in the clue's surface itself.
+    Fun,
+}
+
 // One reviewer's judgment of a clue's text, such as a `Flat` verdict with the problem
-// "The clue is a dictionary definition." A review may also rate the clue's familiarity and
-// difficulty; reviews from before those ratings existed leave them out.
+// "The clue is a dictionary definition." A review may also name the qualities that make the clue
+// satisfying, and rate its familiarity and difficulty; reviews from before those fields existed
+// leave them out.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Review {
@@ -306,6 +327,11 @@ pub struct Review {
     // Each problem the reviewer found, in a sentence of its own. A clue of any verdict may have
     // problems: a flat clue's problems often say why it falls short of satisfying.
     pub problems: Vec<String>,
+    // The qualities the reviewer found that make the clue satisfying, strongest first, so that the
+    // first is the clue's primary quality; or `None` when the reviewer didn't name them. An empty
+    // list means the reviewer found none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub qualities: Option<Vec<Quality>>,
     // How widely known the knowledge the clue needs is, or `None` when the reviewer didn't rate it.
     // Most reviews lack it, so the JSON leaves the field out rather than store a null.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -313,6 +339,45 @@ pub struct Review {
     // How hard the clue is to solve, or `None` when the reviewer didn't rate it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub difficulty: Option<Difficulty>,
+}
+
+// The lowest familiarity at which a prize fact can still make a clue satisfying: about half of
+// American adults would know the fact.
+const PRIZE_FACT_FAMILIARITY_FLOOR: Familiarity = Familiarity(4);
+
+impl Review {
+    // Returns the review with the prize-fact floor applied. A satisfying review turns flat, with a
+    // problem saying why, when its primary quality is a prize fact rated below the floor. A solver
+    // who knows such a fact would find the clue satisfying, but most would have to take the fact on
+    // faith, and the solver who meets the clue is unlikely to be one of the few who know it. With a
+    // familiarity of 3, a review listing `[PrizeFact, Fun]` turns flat, while one listing
+    // `[TwoSenses, PrizeFact]` stays satisfying, since a second sense is its primary quality. A
+    // review without qualities or a familiarity rating stays as it is.
+    //
+    // The floor applies here rather than in the reviewer's own judgment. When a grading model knew
+    // that a low familiarity rating would cost a clue its satisfying verdict, it rated such facts
+    // just familiar enough to keep the verdict.
+    fn with_prize_fact_floor(mut self) -> Review {
+        let is_primary_quality_prize_fact =
+            self.qualities.as_deref().and_then(<[Quality]>::first) == Some(&Quality::PrizeFact);
+        let Some(familiarity) = self.familiarity else {
+            return self;
+        };
+        if self.verdict == Verdict::Satisfying
+            && is_primary_quality_prize_fact
+            && familiarity < PRIZE_FACT_FAMILIARITY_FLOOR
+        {
+            let rating = u8::from(familiarity);
+            let floor = u8::from(PRIZE_FACT_FAMILIARITY_FLOOR);
+            self.verdict = Verdict::Flat;
+            self.problems.push(format!(
+                "Its primary quality is a prize fact rated {rating} for familiarity, below the \
+                 floor of {floor}, so most solvers would take it on faith rather than find it \
+                 satisfying."
+            ));
+        }
+        self
+    }
 }
 
 // How many American adults would know what a clue needs a solver to know, on the 1-to-7 scale that
@@ -586,8 +651,9 @@ impl ClueBank {
     }
 
     // Adds each of `clues` to the bank, with its source, note, and review, and reports what became
-    // of each, in the same order. Importing only ever adds, and it holds back for a person to
-    // review any clue it can't add without making a choice:
+    // of each, in the same order. It demotes clues whose primary quality is an obscure prize fact.
+    // Importing only ever adds, and it holds back for a person to review any clue it can't add
+    // without making a choice:
     //
     // - A text the bank already holds for the answer leaves the bank's clue as it is.
     // - A blank clue, empty or only whitespace, is held back.
@@ -643,7 +709,7 @@ impl ClueBank {
                 text: text.clone(),
                 source: source.clone(),
                 writer_note: writer_note.clone(),
-                review: review.clone(),
+                review: review.clone().map(Review::with_prize_fact_floor),
             });
         ImportOutcome::Added
     }
@@ -747,6 +813,7 @@ impl ClueEdit {
                 reviewer: Reviewer::Person,
                 verdict: Verdict::Satisfying,
                 problems: vec![],
+                qualities: None,
                 familiarity: None,
                 difficulty: None,
             }),
@@ -756,7 +823,8 @@ impl ClueEdit {
 
 // A clue to bring into the bank, with what is known about it: who wrote it, any note the writer
 // left on how it works, and any review. `global import-clues` reads a JSON array of these, in which
-// `writer_note` and `review` may be left out, as may a review's `familiarity` and `difficulty`:
+// `writer_note` and `review` may be left out, as may a review's `qualities`, `familiarity`, and
+// `difficulty`:
 //
 // ```json
 // {
@@ -768,6 +836,7 @@ impl ClueEdit {
 //     "reviewer": {"model": "claude-opus-5-5"},
 //     "verdict": "satisfying",
 //     "problems": [],
+//     "qualities": ["aha", "fun"],
 //     "familiarity": 6,
 //     "difficulty": 4
 //   }

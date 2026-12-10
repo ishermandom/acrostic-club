@@ -1,12 +1,13 @@
 // Tests for the clue bank: how a clue's tag comes from its text, how loading checks every tag
 // against its clue, how adding, importing, and editing clues keep tags, notes, and reviews in step
-// with text, and how reviews rank the clues new puzzles pick.
+// with text, how importing holds prize facts to the familiarity floor, and how reviews rank the
+// clues new puzzles pick.
 
 use std::path::Path;
 
 use acrostic_generator::cluebank::{
     ClueBank, ClueEdit, ClueSource, Difficulty, Familiarity, HoldReason, ImportOutcome,
-    ImportedClue, Review, Reviewer, Verdict, parse_imported_clues,
+    ImportedClue, Quality, Review, Reviewer, Verdict, parse_imported_clues,
 };
 
 // Returns the tag the bank gives a clue with this text.
@@ -34,9 +35,43 @@ fn make_review(verdict: Verdict) -> Review {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict,
         problems: vec![],
+        qualities: None,
         familiarity: None,
         difficulty: None,
     }
+}
+
+// Returns a model's satisfying review, with no problems, that lists these qualities and rates the
+// clue's familiarity.
+fn make_rated_review(qualities: Vec<Quality>, familiarity: u8) -> Review {
+    Review {
+        reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
+        verdict: Verdict::Satisfying,
+        problems: vec![],
+        qualities: Some(qualities),
+        familiarity: Some(
+            Familiarity::try_from(familiarity).expect("the test should pass a rating from 1 to 7"),
+        ),
+        difficulty: None,
+    }
+}
+
+// Imports one clue for `answer` with `review` into an empty bank, and returns the review the bank
+// stored.
+fn import_review(answer: &str, text: &str, review: Review) -> Review {
+    let mut bank = ClueBank::default();
+    let imported_clue = ImportedClue {
+        review: Some(review),
+        ..make_imported_clue(answer, text)
+    };
+
+    let outcomes = bank.import(&[imported_clue]);
+
+    assert_eq!(vec![ImportOutcome::Added], outcomes);
+    bank.clues_for(answer)[0]
+        .review()
+        .expect("the imported clue should keep a review")
+        .clone()
 }
 
 // Returns a clue to import for `answer`, written by a model and carrying no note or review.
@@ -197,10 +232,41 @@ fn loading_reads_a_clues_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        qualities: None,
         familiarity: None,
         difficulty: None,
     };
     assert_eq!(Some(&expected_review), clue.review());
+}
+
+#[test]
+fn loading_reads_a_reviews_qualities() {
+    let json = r#"{
+        "cackle": [
+            {
+                "tag": "group-hyenas-sound",
+                "text": "Group of hyenas, or the sound it makes",
+                "source": { "model": "claude-fable-5-2" },
+                "review": {
+                    "reviewer": { "model": "claude-opus-5-5" },
+                    "verdict": "satisfying",
+                    "problems": [],
+                    "qualities": ["two_senses", "prize_fact"]
+                }
+            }
+        ]
+    }"#;
+
+    let bank = ClueBank::from_json(json).expect("a bank with a review's qualities should load");
+
+    let review = bank
+        .find("cackle", "group-hyenas-sound")
+        .and_then(|clue| clue.review())
+        .expect("the bank should hold the clue's review");
+    assert_eq!(
+        Some(vec![Quality::TwoSenses, Quality::PrizeFact]),
+        review.qualities
+    );
 }
 
 #[test]
@@ -438,6 +504,7 @@ fn a_saved_review_keeps_its_ratings() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Satisfying,
         problems: vec![],
+        qualities: Some(vec![Quality::Aha]),
         familiarity: Some(Familiarity::try_from(3).expect("3 should be a familiarity rating")),
         difficulty: Some(Difficulty::try_from(4).expect("4 should be a difficulty rating")),
     };
@@ -562,6 +629,67 @@ fn an_imported_clue_joins_with_its_source_note_and_review() {
         clue.writer_note()
     );
     assert_eq!(Some(&make_review(Verdict::Satisfying)), clue.review());
+}
+
+#[test]
+fn an_imported_review_whose_primary_quality_is_an_obscure_prize_fact_turns_flat() {
+    let review = make_rated_review(vec![Quality::PrizeFact, Quality::Fun], 2);
+
+    let stored_review = import_review(
+        "oswald",
+        "Lucky rabbit who was swapped for sportscaster Al Michaels in 2006",
+        review,
+    );
+
+    assert_eq!(Verdict::Flat, stored_review.verdict);
+    assert_eq!(1, stored_review.problems.len());
+    assert!(stored_review.problems[0].contains("prize fact"));
+}
+
+#[test]
+fn an_imported_review_with_another_primary_quality_keeps_its_verdict() {
+    // The clue has a prize fact too, but its primary quality is its second sense.
+    let review = make_rated_review(vec![Quality::TwoSenses, Quality::PrizeFact], 3);
+
+    let stored_review = import_review(
+        "cackle",
+        "Group of hyenas, or the sound it makes",
+        review.clone(),
+    );
+
+    assert_eq!(review, stored_review);
+}
+
+#[test]
+fn an_imported_prize_fact_at_the_familiarity_floor_keeps_its_verdict() {
+    // About half of American adults would know a fact rated 4, which is familiar enough for a prize
+    // fact.
+    let review = make_rated_review(vec![Quality::PrizeFact], 4);
+
+    let stored_review = import_review(
+        "forty",
+        "Number whose letters are in alphabetical order",
+        review.clone(),
+    );
+
+    assert_eq!(review, stored_review);
+}
+
+#[test]
+fn an_imported_review_without_qualities_keeps_its_verdict() {
+    // Without qualities, nothing says that a prize fact is the clue's primary quality.
+    let review = Review {
+        qualities: None,
+        ..make_rated_review(vec![], 2)
+    };
+
+    let stored_review = import_review(
+        "armenia",
+        "First country to make Christianity its state religion",
+        review.clone(),
+    );
+
+    assert_eq!(review, stored_review);
 }
 
 #[test]
@@ -957,6 +1085,7 @@ fn reviewing_a_clue_records_the_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        qualities: None,
         familiarity: None,
         difficulty: None,
     };
@@ -971,6 +1100,7 @@ fn reviewing_a_clue_records_the_review() {
         reviewer: Reviewer::Model("claude-opus-5-5".to_string()),
         verdict: Verdict::Flat,
         problems: vec!["The clue is a dictionary definition.".to_string()],
+        qualities: None,
         familiarity: None,
         difficulty: None,
     };
@@ -1021,6 +1151,7 @@ fn a_persons_edit_is_credited_to_and_approved_by_a_person() {
             reviewer: Reviewer::Person,
             verdict: Verdict::Satisfying,
             problems: vec![],
+            qualities: None,
             familiarity: None,
             difficulty: None,
         }),
