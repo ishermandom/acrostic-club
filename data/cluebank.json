@@ -649710,8 +649710,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Familiar association; 'leaves no doubt' slightly misstates what unanimity means."
-        ]
+          "It mixes up unanimity with 'beyond a reasonable doubt'; underneath, it's just 'agreed by all.'"
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 2
       }
     },
     {
@@ -649726,8 +649729,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is a dictionary gloss."
-        ]
+          "Dictionary gloss: 'in complete agreement.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -649742,8 +649748,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "It's a plain dictionary gloss."
-        ]
+          "This is the plain dictionary gloss, 'agreed by all', with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -649758,8 +649767,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A dictionary definition."
-        ]
+          "Plain dictionary gloss with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     }
   ],
@@ -657801,8 +657813,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is a plain gloss."
-        ]
+          "It's the plain dictionary gloss: 'skyward.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -657817,8 +657832,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Simple synonym clue with no twist."
-        ]
+          "Plain gloss: 'skyward'; nothing pulls toward a different reading."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -657833,8 +657851,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Bare synonym with no spark."
-        ]
+          "This is the nearest-synonym gloss, 'rising'.",
+          "'On the rise' means increasing more than moving in an upward direction, so it fails the swap in sentences like 'floated upwards'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -657848,7 +657870,12 @@
           "model": "claude-opus-5-5"
         },
         "verdict": "flat",
-        "problems": []
+        "problems": [
+          "Plain dictionary gloss: 'in a rising direction'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -657863,8 +657890,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The image is pleasant but straightforward, with no twist."
-        ]
+          "Plain illustrative gloss for 'upwards' with no twist or delight."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -657879,8 +657909,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "'Small-town climber' adds nothing meaningful; the clue is effectively just 'direction for a climber'."
-        ]
+          "\"Small-town climber\" doesn't point to anything real and reads like a puzzle artifact rather than a natural phrase.",
+          "Once the odd modifier is set aside, the clue reduces to the plain gloss \"Direction for a climber.\""
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -657895,8 +657929,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The association is obvious and gives no aha."
-        ]
+          "Reduces to the plain gloss 'in a rising direction'; the economy setting adds a scene but no twist or second sense."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -657909,10 +657946,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "It's a plain, obvious association with no misdirection."
-        ]
+          "\"This direction\" is a noun phrase, but UPWARDS is an adverb, so the clue fails the swap test.",
+          "The surface is wordy, and the clue reduces to the plain gloss \"Toward a higher place.\""
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -658284,8 +658325,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain gloss."
-        ]
+          "It's just the nearest synonym, 'pushing,' with padding added."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -658300,8 +658344,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is a plain gloss."
-        ]
+          "Plain synonym 'prodding' with a padded object; it reduces to 'prodding.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -658316,8 +658363,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A bare synonym."
-        ]
+          "This is the plain synonym gloss, 'prodding'; the nudge is figurative from the start, so there's no second sense in play."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -658952,8 +659002,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is an encyclopedia-style gloss with no prize fact or twist."
-        ]
+          "It's an encyclopedia gloss with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     },
     {
@@ -658968,8 +659021,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "It's a straight historical fact that most solvers already link with Utrecht."
-        ]
+          "A bare trivia fact with a padded 'The'; it reduces to 'Treaty city of 1713.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -664478,11 +664534,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "'Observed' is a plain synonym, and 'for example' is misapplied because the clue isn't naming one instance of a broader category.",
-          "The clue offers no misdirection, wit or other reward beyond the gloss."
-        ]
+          "'For example' is misused, because 'observed' is a synonym of the answer, not an example of a class."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -664497,8 +664555,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain dictionary gloss with no twist, wit, or surprise; 'a scene' is filler."
-        ]
+          "Padded thesaurus gloss, 'watched'; the object 'a scene' and the doubled synonyms add nothing."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -664513,8 +664574,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is a plain synonym gloss with no misdirection, wit or other payoff, and 'caught sight of' is closer to 'spotted' than 'viewed'."
-        ]
+          "This is a thesaurus gloss, 'saw'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664527,10 +664591,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "Plain gloss."
-        ]
+          "The clue builds in its own object ('an event'), so it fails the swap test for the transitive VIEWED.",
+          "Otherwise it's a plain gloss: 'saw'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664545,8 +664613,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Plain gloss; 'from a distance' is an unnecessary and slightly inaccurate qualifier."
-        ]
+          "Near-synonym gloss ('saw'), and 'from a distance' adds a shade that VIEWED doesn't really carry."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664561,8 +664632,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain dictionary gloss with no misdirection, wit, or interesting fact."
-        ]
+          "This is a thesaurus gloss of two synonyms with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -664577,8 +664651,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is accurate but reads as a plain dictionary gloss. The 'spectacle' wording hints at a pun on eyeglasses but never makes one, so it offers no twist or aha."
-        ]
+          "A near-synonym gloss ('seen'); 'as a spectacle' adds little and doesn't open a real second reading."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664593,8 +664670,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is accurate but is only a dictionary gloss, with no misdirection, wordplay, or other spark."
-        ]
+          "The clue is the nearest synonym, \"Looked upon,\" with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664609,8 +664689,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "\"Considered\" is an accurate one-word synonym but nothing more than a dictionary gloss, with no misdirection, wordplay or interest."
-        ]
+          "Reduces to the plain synonym 'regarded'; the one word doesn't point anywhere else first."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664626,8 +664709,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain definition with an example and gives no aha, fun or prize fact."
-        ]
+          "Reduces to the plain gloss 'Looked at'; the hotel sense of 'checked out' is shut off at once by the qualifier, so there's no real misdirection."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -664643,8 +664729,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The example 'as a sunset' settles which sense of 'took in' is meant right away, so the other senses (deceived, housed) never mislead and the clue is just a definition."
-        ]
+          "The sunset example pins 'took in' to its plain sense, so the clue reduces to the gloss 'Watched'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -667574,8 +667663,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The 'bon' fill-in gives the answer away, and 'be the subject of a French wish' is clumsy wording."
-        ]
+          "A second clause about 'bon voyage' is bolted on in quotes, and the surface is unnatural."
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 1
       }
     }
   ],
@@ -678952,10 +679044,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The clue is a clean definition by example with no misdirection or wordplay, so filling it in gives little payoff."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "elegance"
+        ],
+        "familiarity": 5,
+        "difficulty": 3
       }
     },
     {
@@ -678969,10 +679065,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The 'more or less' = -ish signal is a stock device, so the clue reads as a near-dictionary gloss with little resistance or surprise."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
       }
     },
     {
@@ -678988,8 +679088,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "'More or less' simply signals the -ish suffix, and the clue is otherwise a plain gloss; skim milk is also often described as bluish rather than whitish."
-        ]
+          "The clue reduces to 'off-white'; 'more or less' neatly signals -ish, but the clue is still just a description."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -679022,10 +679125,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flawed",
-        "problems": [
-          "Watered-down milk looks bluish or thin, not 'whitish', and milk is already white, so the clue is inaccurate."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
       }
     }
   ],
@@ -684165,11 +684271,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "The idea that wisdom comes from experience is a stock association, and the question mark doesn't add a real twist.",
-          "'One' is an odd fit for an abstract noun, and the phrasing reads awkwardly rather than cleverly."
-        ]
+          "'One that' calls for a countable thing, but wisdom is a mass noun, and the question mark has no re-reading to earn it."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 3
       }
     },
     {
@@ -684184,8 +684292,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "It's an accurate but plain definition with no misdirection, wit or surprising fact."
-        ]
+          "Stock association that reduces to 'what philosophers love'; nothing misleads."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -684198,11 +684309,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "The question mark signals wordplay that isn't there; it's a plain definition.",
-          "'Result of experience' is the stock gloss for wisdom and gives no aha."
-        ]
+          "The question mark is unearned: wisdom is literally the result of experience, so no first reading has to be dropped.",
+          "Without the mark, the clue is the plain gloss."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -684217,8 +684331,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain dictionary gloss with no twist, wit, or surprise."
-        ]
+          "Plain dictionary gloss of the word."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -684233,8 +684350,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is just a dictionary gloss, with no misdirection, wordplay or interest."
-        ]
+          "Dictionary definition: the quality of being wise."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -684249,8 +684369,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain dictionary definition with no misdirection, wordplay, or prize fact."
-        ]
+          "This is a dictionary definition, and the leading \"The\" adds nothing."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -684265,8 +684388,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "This is a dictionary gloss that just stacks two synonyms, with nothing beyond the definition."
-        ]
+          "A dictionary gloss: 'deep insight or sagacity' is just stacked synonyms."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -684281,8 +684407,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A straight definition that offers nothing beyond a dictionary gloss."
-        ]
+          "The clue is a dictionary gloss (a sage's quality), and \"possessed\" is padding."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -684297,8 +684426,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "An obvious association phrased as a plain definition; it misses the 'lover of wisdom' angle that could have made it interesting."
-        ]
+          "Reduces to the textbook gloss of philosophy as love of wisdom; it's a stock link with no twist or surprise."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -684313,8 +684445,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain dictionary gloss with no misdirection, wit, or surprise."
-        ]
+          "Dictionary-style definition with nothing else going on; 'essence of knowledge' is a loose description of wisdom."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     }
   ],
@@ -688279,8 +688414,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A dictionary gloss with no misdirection, wit, or interesting fact."
-        ]
+          "It's the plain gloss, 'valuable,' with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -688293,10 +688431,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "A straight definition with an unearned question mark that signals wordplay the clue doesn't deliver."
-        ]
+          "The question mark is unearned because the clue is a straight dictionary definition with no re-reading."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -688310,7 +688451,12 @@
           "model": "claude-opus-5-5"
         },
         "verdict": "flat",
-        "problems": []
+        "problems": [
+          "This is the plain gloss 'deserving', reworded as a litotes."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -688323,10 +688469,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "Plain gloss."
-        ]
+          "Defines 'medal-worthy' or 'worthy of a medal', not WORTHY on its own; it needs a qualifier like 'say'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -688339,10 +688488,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
+        "verdict": "flawed",
         "problems": [
-          "'Deserving' is a plain synonym, and 'of the gold, perhaps' adds no misdirection or wordplay, so the clue is essentially a dictionary gloss."
-        ]
+          "'Deserving of the gold' defines the phrase 'worthy of the gold', not WORTHY on its own, so the clue fails the substitution test.",
+          "Even setting that aside, it reduces to the plain synonym 'deserving'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -688357,8 +688510,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain definition."
-        ]
+          "This reduces to the plain gloss \"deserving,\" with no second sense or twist."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -688606,10 +688762,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The clue points straight at the most obvious answer: a demolition derby suggests wrecks at once, and the slight food meaning of 'leftovers' doesn't steer anywhere else, so there's no twist or resistance."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "fun"
+        ],
+        "familiarity": 6,
+        "difficulty": 2
       }
     },
     {
@@ -688623,10 +688783,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The clue is a plain definition; 'quarry' barely misdirects, and the answer comes at once."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "elegance"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
       }
     }
   ],
@@ -691095,8 +691259,11 @@
         },
         "verdict": "flawed",
         "problems": [
-          "'Happens once every twelve months' is a verb phrase, but YEARLY is an adjective or adverb, so the parts of speech don't match."
-        ]
+          "'Happens' is a verb, but YEARLY is an adjective or adverb, so the clue fails the swap test."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -691251,8 +691418,11 @@
         },
         "verdict": "flawed",
         "problems": [
-          "Yellow is not the opposite of 'black and blue'; the clue's claim is false or makes no sense."
-        ]
+          "Yellow isn't the opposite of 'black and blue' in any sense, so the claim is false or meaningless."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 3
       }
     },
     {
@@ -691443,10 +691613,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Taxis and cowards are both stock associations with YELLOW; the pairing reads as recognition, not a twist."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "fun"
+        ],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -691460,10 +691634,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Both halves are stock associations ('chicken' for cowardly, the yellow jersey), so the solver recognizes the answer but gets no twist."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
       }
     },
     {
@@ -691479,8 +691656,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The yellow jersey is the stock association, and the clue offers no misdirection."
-        ]
+          "Stock association: the maillot jaune is the first fact anyone pairs with the Tour's leader."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 1
       }
     },
     {
@@ -691496,8 +691676,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain description of newsprint aging that doesn't play on yellow journalism or offer any twist."
-        ]
+          "A familiar fact plainly stated: newsprint yellows with age."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -691550,8 +691733,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a simple synonym gloss."
-        ]
+          "It's a plain gloss, 'yellow-tinged.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -691731,8 +691917,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a long-winded geographic definition with no twist."
-        ]
+          "It's a wordy encyclopedia definition."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     },
     {
@@ -691815,8 +692004,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A plain capital-to-nationality gloss with no twist or added interest."
-        ]
+          "A plain capital-to-nationality gloss."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -691831,8 +692023,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Accurate but straightforward."
-        ]
+          "This is a plain categorical gloss with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 3
       }
     }
   ],
@@ -691849,8 +692044,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain description, and 'pre-WWI' is a needlessly narrow time frame because the yeomanry also served during and after the war."
-        ]
+          "It's a historical gloss with no twist, and 'pre-WWI' is a needless limit, since the Yeomanry served in WWI and after."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
       }
     },
     {
@@ -691901,10 +692099,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flawed",
+        "verdict": "flat",
         "problems": [
-          "Huish Park, a football ground, is local knowledge that a general-audience newspaper would explain."
-        ]
+          "It rests on local knowledge (a football ground) and is a plain gloss."
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 4
       }
     },
     {
@@ -691960,8 +692161,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a straight dictionary definition."
-        ]
+          "It's the dictionary definition."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
       }
     },
     {
@@ -692103,8 +692307,11 @@
         },
         "verdict": "flawed",
         "problems": [
-          "'Yesterday' is not the Beatles' best-selling single; 'I Want to Hold Your Hand' generally holds that title."
-        ]
+          "It's false: 'Yesterday' is the Beatles' most-covered song, not their best-selling single, which was 'I Want to Hold Your Hand.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     },
     {
@@ -692204,8 +692411,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a factual gloss with no surprise."
-        ]
+          "It's a plain encyclopedia gloss."
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 1
       }
     },
     {
@@ -692254,8 +692464,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain definition."
-        ]
+          "It's the plain gloss 'produced,' and 'like crops' should read 'as crops.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -692306,8 +692519,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain definition."
-        ]
+          "It's a padded gloss, 'produces,' with redundant 'results or outcomes.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -692570,10 +692786,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flawed",
+        "verdict": "flat",
         "problems": [
-          "Minato Mirai 21 is local knowledge that most solvers would have to look up."
-        ]
+          "It rests on a niche local landmark and is a plain gloss."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
       }
     },
     {
@@ -692624,10 +692843,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flawed",
+        "verdict": "flat",
         "problems": [
-          "The location of a Japanese naval base is obscure detail beyond general knowledge."
-        ]
+          "It's a plain encyclopedia fact with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
       }
     },
     {
@@ -692793,8 +693015,11 @@
         },
         "verdict": "flawed",
         "problems": [
-          "A Manhattan resident is a New Yorker, not a YORKER; on its own, the word means a cricket delivery or someone from York."
-        ]
+          "A Manhattan resident is a New Yorker, not a Yorker, so the clue defines a phrase the answer lives in."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -692979,8 +693204,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain gloss, and 'culture… spoken' is awkward phrasing."
-        ]
+          "The surface claims a culture is 'spoken,' which is awkward.",
+          "It reduces to an encyclopedia gloss."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     },
     {
@@ -693072,8 +693301,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "'Associated with a modulus' is a dry, clunky fill-in-the-blank with no wit."
-        ]
+          "The surface is a stilted puzzle artifact ('Associated with a modulus') and reduces to '___ modulus.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     },
     {
@@ -693124,8 +693356,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain definition."
-        ]
+          "Dictionary gloss: 'least old.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -693214,8 +693449,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a wordy plain definition."
-        ]
+          "A clunky dictionary gloss, 'not yet old,' with an unnatural surface."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -693276,10 +693514,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The clue points straight at the meaning of 'looking young' with no misdirection, so it was solved immediately with no aha."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "elegance"
+        ],
+        "familiarity": 6,
+        "difficulty": 2
       }
     }
   ],
@@ -693296,8 +693538,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a simple synonym gloss."
-        ]
+          "A plain thesaurus pair: 'teens.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -693344,8 +693589,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a plain description of the site, with no twist or wordplay."
-        ]
+          "A padded plain description: 'video site.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 1
       }
     },
     {
@@ -693464,8 +693712,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Chichen Itza is the stock association for Yucatán, so the clue offers recognition but no surprise."
-        ]
+          "A plain location fact with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -693562,8 +693813,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Pairing Chichén Itzá with Yucatán is a stock association with no twist or surprise."
-        ]
+          "The clue relies on the stock association between Chichén Itzá and the Yucatán, and nothing else is going on."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -693578,8 +693832,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is accurate, but it's a plain encyclopedia gloss: 'Mayan roots' is the first thing anyone links with Yucatán, so there's no misdirection, wordplay or surprising fact."
-        ]
+          "Plain encyclopedic gloss: a Mexican state with Maya heritage."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
       }
     },
     {
@@ -693594,9 +693851,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "A straight geography lookup with no misdirection, wordplay, or surprising fact; Tulum-Yucatán is the stock association.",
-          "Only the peninsula reading is correct, since Tulum is in the state of Quintana Roo, not the state of Yucatán."
-        ]
+          "A straight geographic fact with no twist, and Tulum's location is knowledge below the floor."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -693898,9 +694157,9 @@
         },
         "verdict": "flat",
         "problems": [
-          "The initial 'Y.' gives away the first letter, and the clue reduces to a plain name fill-in.",
-          "Yvonne De Carlo is below the familiarity floor for most solvers."
+          "A bare name-completion that gives away the initial letter; it reduces to 'De Carlo of The Munsters.'"
         ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 2
       }
@@ -694460,8 +694719,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a dictionary definition with nothing beyond it."
-        ]
+          "Dictionary gloss: 'peak.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -695760,8 +696022,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "The clue is a straight paraphrase of the job, with no misdirection or wit."
-        ]
+          "Plain descriptive gloss: 'animal scientist.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     },
     {
@@ -695808,11 +696073,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The 'run wild' wordplay is too mild: the literal reading (animals in the wild) is also the obvious one, so there is no misdirection.",
-          "The clue is loose and fits ECOLOGIST or a wildlife biologist equally well, though crossing letters from the quotation will settle it."
-        ]
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
       }
     }
   ],
