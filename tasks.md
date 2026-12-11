@@ -36,6 +36,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       builds it, lift the pin in `generator/Cargo.toml`. A model that loops
       forever under 1.16.0 solved in 76 seconds under 1.16.1, against 115
       under 1.15.1.
+- [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs
+      one puzzle at a time, which the chat stage needs, but each HiGHS solve
+      uses one thread, so the answers stage keeps only one core busy.
 - [ ] **Delete the published puzzles outside the length limits** — wait
       until 1,000 or more published puzzles fit the limits, then delete
       `PUBLISHED_PUZZLES_OUTSIDE_LENGTH_LIMITS` in `quote.rs` along with its
