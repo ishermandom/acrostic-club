@@ -11,17 +11,31 @@
 
 use std::collections::VecDeque;
 use std::sync::Arc;
-use std::time::Instant;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use acrostic_core::letter::{Letter, LetterMap, LetterSet};
 use anyhow::{Context, anyhow, bail};
-use highs::{ColProblem, Row, Sense};
+use highs::{ColProblem, HighsModelStatus, Row, Sense, SolvedModel};
 use itertools::Itertools;
 
 use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::letter_placement::place_letters;
 use crate::puzzle::{Clue, Puzzle};
+
+// How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
+// solve needed. A solve that runs out without answers counts as having none. Counting work rather
+// than time keeps a puzzle's answers the same under any machine load.
+const SEARCH_ALLOWANCE: i32 = 100_000;
+
+// How long a solve may run before the search gives up on it as stuck, leaving the puzzle without
+// answers. The clock is defense in depth against a solver hang, such as the presolve loop in HiGHS
+// 1.16.0, and isn't expected to fire absent a HiGHS bug. The search allowance ends every other
+// solve: at the slowest pace seen, 0.12 seconds per node, a solve that used its whole allowance
+// would take about 3.3 hours.
+const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
 
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
@@ -101,25 +115,22 @@ impl AnswerSearch {
             .collect();
 
         let problem = build_problem(source_counts, quote_counts, &candidates);
-        let mut model = problem.optimise(Sense::Minimise);
-        make_deterministic(&mut model);
-        let solved = model.solve();
-        if !has_solution(&solved) {
-            bail!(
-                "no answers fit the source {:?} among {} candidates: {:?}",
+        let chosen = match solve(problem)? {
+            SolveOutcome::Chosen(indices) => indices,
+            SolveOutcome::NoneExist => bail!(
+                "no answers exist for the source {:?} among {} candidates",
                 text.source_letters,
-                candidates.len(),
-                solved.status()
-            );
-        }
-        let solution = solved.get_solution();
-        let chosen = solution
-            .columns()
-            .iter()
-            .positions(|value| whole_number(*value) == 1)
-            .map(|index| candidates[index]);
+                candidates.len()
+            ),
+            SolveOutcome::SearchRanOut => bail!(
+                "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for \
+                 the source {:?} among {} candidates",
+                text.source_letters,
+                candidates.len()
+            ),
+        };
 
-        let answers = order_by_source(chosen, &source)?;
+        let answers = order_by_source(chosen.iter().map(|&index| candidates[index]), &source)?;
         let answer_words: Vec<&str> = answers.iter().map(|word| word.word.as_str()).collect();
         let placement = place_letters(&answer_words, &text.quote_letters)?;
         Ok(AnswerChoice {
@@ -167,6 +178,66 @@ fn build_problem(
         problem.add_integer_column(0.0, 0..=1, factors);
     }
     problem
+}
+
+// What one solve found.
+enum SolveOutcome {
+    // The indices of the candidates chosen as answers.
+    Chosen(Vec<usize>),
+    // The solver proved that no set of candidates fits the puzzle.
+    NoneExist,
+    // The solve explored its whole search allowance without finding answers, which proves nothing
+    // about whether answers exist.
+    SearchRanOut,
+}
+
+// Solves `problem` on a thread of its own, within `SEARCH_ALLOWANCE`, and gives up on the solve as
+// stuck after `STUCK_LIMIT`. The clock runs outside HiGHS, since HiGHS's own `time_limit` goes
+// unchecked in some loops, such as the presolve loop that hangs HiGHS 1.16.0. HiGHS can't be
+// interrupted from outside either, so a stuck solve's thread keeps a core busy while the rest of
+// the run goes on, and ends when the process exits at the end of the run.
+fn solve(problem: ColProblem) -> anyhow::Result<SolveOutcome> {
+    let (sender, receiver) = mpsc::channel();
+    thread::spawn(move || {
+        let mut model = problem.optimise(Sense::Minimise);
+        make_deterministic(&mut model);
+        model.set_option("mip_max_nodes", SEARCH_ALLOWANCE);
+        let solved = model.solve();
+        // The receiver is gone only when it gave up on this solve as stuck, so there's no one to
+        // tell.
+        sender.send(read_outcome(&solved)).ok();
+    });
+    match receiver.recv_timeout(STUCK_LIMIT) {
+        Ok(outcome) => outcome,
+        Err(RecvTimeoutError::Timeout) => bail!("the solve is stuck: it ran past {STUCK_LIMIT:?}"),
+        // The thread reports its outcome before ending unless it panics, and the panic has already
+        // printed its message.
+        Err(RecvTimeoutError::Disconnected) => {
+            panic!("the solve's thread should report its outcome before ending")
+        }
+    }
+}
+
+// Reads what a finished solve found.
+fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
+    if has_solution(solved) {
+        let chosen = solved
+            .get_solution()
+            .columns()
+            .iter()
+            .positions(|value| whole_number(*value) == 1)
+            .collect();
+        return Ok(SolveOutcome::Chosen(chosen));
+    }
+    match solved.status() {
+        // A model with no columns, which no lexicon word suits, is empty to HiGHS, and the source's
+        // letters still need answers that no column can supply.
+        HighsModelStatus::Infeasible | HighsModelStatus::ModelEmpty => Ok(SolveOutcome::NoneExist),
+        // HiGHS reports its node limit as a solution limit; the solve sets no other limit of that
+        // kind.
+        HighsModelStatus::ReachedSolutionLimit => Ok(SolveOutcome::SearchRanOut),
+        status => bail!("the solver stopped without answers, reporting {status:?}"),
+    }
 }
 
 // Arranges `chosen` answers to follow the source's letters, so that answer `i` starts with source
