@@ -1,0 +1,94 @@
+// Tests for `SubsetProblem`: choosing some items from a list to meet bounded counts and sums.
+#![cfg(feature = "highs")]
+
+use acrostic_generator::highs_solver::{has_solution, make_deterministic, whole_number};
+use acrostic_generator::subset_problem::Bound::{AtLeast, AtMost, Between, Exactly};
+use acrostic_generator::subset_problem::SubsetProblem;
+use highs::Sense;
+
+// The items that the solver chooses from `items` under the requirements that `add_requirements`
+// adds, or `None` when no choice meets them all.
+fn choose_items<Item: Copy>(
+    items: &[Item],
+    add_requirements: impl FnOnce(&mut SubsetProblem<Item>),
+) -> Option<Vec<Item>> {
+    let mut problem = SubsetProblem::new(items.iter().copied());
+    add_requirements(&mut problem);
+    let mut model = problem.into_highs_problem().optimise(Sense::Minimise);
+    make_deterministic(&mut model);
+    let solved = model.solve();
+    if !has_solution(&solved) {
+        return None;
+    }
+    let solution = solved.get_solution();
+    let chosen = solution
+        .columns()
+        .iter()
+        .zip(items)
+        .filter(|(value, _)| whole_number(**value) == 1)
+        .map(|(_, item)| *item)
+        .collect();
+    Some(chosen)
+}
+
+#[test]
+fn a_count_counts_the_chosen_items_that_pass_its_test() {
+    let chosen = choose_items(&["apple", "avocado", "banana"], |problem| {
+        problem.require_count(Exactly(2), |fruit| fruit.starts_with('a'));
+        problem.require_count(Exactly(0), |fruit| fruit.starts_with('b'));
+    });
+
+    assert_eq!(chosen, Some(vec!["apple", "avocado"]));
+}
+
+#[test]
+fn a_sum_adds_up_each_chosen_items_amount() {
+    // Powers of two give each total one choice of items.
+    let chosen = choose_items(&[1, 2, 4, 8], |problem| {
+        problem.require_sum(Exactly(5), |amount| *amount);
+    });
+
+    assert_eq!(chosen, Some(vec![1, 4]));
+}
+
+#[test]
+fn at_least_allows_a_total_above_its_bound() {
+    // Choosing every item makes a total of 15.
+    let chosen = choose_items(&[1, 2, 4, 8], |problem| {
+        problem.require_count(Exactly(4), |_| true);
+        problem.require_sum(AtLeast(14), |amount| *amount);
+    });
+
+    assert_eq!(chosen, Some(vec![1, 2, 4, 8]));
+}
+
+#[test]
+fn at_most_allows_a_total_below_its_bound() {
+    // Choosing no items makes a total of 0.
+    let chosen = choose_items(&[1, 2, 4, 8], |problem| {
+        problem.require_count(Exactly(0), |_| true);
+        problem.require_sum(AtMost(3), |amount| *amount);
+    });
+
+    assert_eq!(chosen, Some(vec![]));
+}
+
+#[test]
+fn between_allows_a_total_inside_its_range() {
+    // Of the single items, only 4 lies from 3 to 5.
+    let chosen = choose_items(&[1, 2, 4, 8], |problem| {
+        problem.require_count(Exactly(1), |_| true);
+        problem.require_sum(Between(3, 5), |amount| *amount);
+    });
+
+    assert_eq!(chosen, Some(vec![4]));
+}
+
+#[test]
+fn requirements_that_no_choice_meets_leave_no_solution() {
+    let chosen = choose_items(&[1, 2, 4, 8], |problem| {
+        problem.require_count(AtLeast(5), |_| true);
+    });
+
+    assert_eq!(chosen, None);
+}
