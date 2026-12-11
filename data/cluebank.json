@@ -324,7 +324,8 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fair_resistance"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -14181,14 +14182,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -19478,14 +19477,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -27877,15 +27875,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
-        "difficulty": 4
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -29558,14 +29554,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -30051,10 +30045,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -30304,7 +30299,7 @@
           "prize_fact"
         ],
         "familiarity": 2,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -30523,7 +30518,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     },
     {
@@ -30537,12 +30532,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -44299,7 +44296,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -47897,14 +47894,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     },
@@ -47966,7 +47961,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -48001,12 +47996,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -51003,14 +51000,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -51053,7 +51048,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -52584,13 +52579,14 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
-        "familiarity": 2,
-        "difficulty": 3
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -55677,14 +55673,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -55933,13 +55927,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact",
           "fun"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -68794,14 +68790,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -68992,14 +68987,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -71105,16 +71098,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact",
-          "fair_resistance"
+          "fun"
         ],
-        "familiarity": 3,
-        "difficulty": 4
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -73926,7 +73917,7 @@
         ],
         "qualities": [
           "prize_fact",
-          "two_senses"
+          "aha"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -75319,13 +75310,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "It rests on French etymology (bouder, to sulk), which most solvers have to take on faith.",
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 4
       }
     }
@@ -75504,13 +75494,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact",
           "fair_resistance"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 4
       }
     }
@@ -77275,11 +77265,10 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "two_senses"
+          "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -83190,11 +83179,11 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -86119,12 +86108,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 4
       }
     },
@@ -86892,14 +86881,14 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact",
           "fun"
         ],
-        "familiarity": 2,
-        "difficulty": 5
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -87757,7 +87746,8 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "aha"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -91471,14 +91461,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -93803,7 +93791,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -94161,14 +94149,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -97309,7 +97295,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -103032,10 +103018,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fair_resistance"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -103086,15 +103073,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
-        "familiarity": 3,
-        "difficulty": 4
+        "familiarity": 4,
+        "difficulty": 3
       }
     }
   ],
@@ -104410,12 +104396,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     }
@@ -107361,8 +107349,7 @@
           "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "aha"
+          "prize_fact"
         ],
         "familiarity": 2,
         "difficulty": 4
@@ -111930,7 +111917,8 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
         "familiarity": 3,
         "difficulty": 2
@@ -112563,6 +112551,7 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
+          "fun",
           "prize_fact"
         ],
         "familiarity": 4,
@@ -116410,12 +116399,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "'Flowers that name Japan's throne' is slightly stiff phrasing.",
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     }
@@ -127426,15 +127418,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Couldn't confirm the exact wording from memory; Spock was a Lieutenant Commander early on and is usually ranked Commander.",
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -146399,14 +146389,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -149746,15 +149735,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "elegance"
+          "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -149983,12 +149969,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     },
@@ -151574,14 +151562,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -163648,6 +163634,7 @@
         },
         "verdict": "flat",
         "problems": [
+          "The answer stands in for 'them' mid-sentence, which is slightly loose phrasing for a clue.",
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
@@ -166802,12 +166789,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -170890,6 +170877,7 @@
         },
         "verdict": "flat",
         "problems": [
+          "The Yellow Wall stand is niche soccer knowledge for most American solvers.",
           "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
@@ -170897,7 +170885,7 @@
           "fun"
         ],
         "familiarity": 2,
-        "difficulty": 4
+        "difficulty": 3
       }
     },
     {
@@ -176348,7 +176336,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 1
       }
     }
   ],
@@ -177043,7 +177031,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -200355,6 +200343,7 @@
         },
         "verdict": "flat",
         "problems": [
+          "Most solvers will take the moth family itself on faith, so the clue ranks low on familiarity.",
           "Its primary quality is a prize fact rated 1 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
@@ -200990,7 +200979,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -211032,14 +211021,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -211585,12 +211572,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 3
       }
     }
@@ -216477,14 +216464,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -216576,12 +216561,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 4
       }
     },
@@ -217171,13 +217158,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
-        "qualities": [
-          "prize_fact",
-          "elegance"
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
-        "familiarity": 4,
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -223060,13 +223048,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact",
           "fun"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -238632,16 +238622,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -239586,13 +239574,11 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "aha"
+          "aha",
+          "elegance"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -241940,13 +241926,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact",
           "elegance"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -242091,12 +242079,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     },
@@ -245888,7 +245878,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -247183,12 +247173,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -249892,10 +249884,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -255945,11 +255938,11 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 2
+        "difficulty": 3
       }
     },
     {
@@ -257030,6 +257023,7 @@
         },
         "verdict": "flat",
         "problems": [
+          "It needs German to see Gottlieb as the equivalent of Amadeus/Theophilus.",
           "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
@@ -264910,12 +264904,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -266140,16 +266136,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -266563,12 +266556,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     },
@@ -273441,13 +273436,11 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -284925,8 +284918,7 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "elegance"
+          "prize_fact"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -285790,12 +285782,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     },
@@ -287555,15 +287549,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The answer is grim and the clue rests on an award detail rather than the main claim to fame.",
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -291869,11 +291860,10 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
+          "elegance",
           "prize_fact"
         ],
         "familiarity": 3,
@@ -299005,11 +298995,10 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
+          "fun",
           "prize_fact"
         ],
         "familiarity": 3,
@@ -300740,8 +300729,7 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -309611,10 +309599,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "aha"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -310833,14 +310822,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
-        "qualities": [
-          "prize_fact",
-          "aha"
+        "verdict": "flawed",
+        "problems": [
+          "Untrue as stated: the Soviet Vega balloons flew in Venus's atmosphere in 1985; Ingenuity was the first powered, controlled flight on another planet."
         ],
-        "familiarity": 4,
-        "difficulty": 4
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -312267,7 +312257,7 @@
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 5,
         "difficulty": 3
       }
     },
@@ -312284,13 +312274,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "The clue is plain trivia that reduces to 'Austrian Olympic host city', with no twist."
         ],
-        "qualities": [
-          "prize_fact"
-        ],
+        "qualities": [],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -319518,12 +319506,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -320443,12 +320431,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -330503,7 +330491,8 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -331824,9 +331813,10 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "fun",
+          "fair_resistance"
         ],
-        "familiarity": 4,
+        "familiarity": 5,
         "difficulty": 3
       }
     },
@@ -335825,7 +335815,8 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "two_senses"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -336459,7 +336450,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -336500,7 +336491,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -337159,13 +337150,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
-        "difficulty": 4
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -337613,11 +337604,11 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 2
       }
     },
     {
@@ -339082,7 +339073,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -349397,13 +349388,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
-        "difficulty": 2
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -350501,7 +350494,8 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "aha"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -355430,12 +355424,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     }
@@ -355803,7 +355799,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     },
     {
@@ -355842,7 +355838,8 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -355867,7 +355864,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -360762,12 +360759,10 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "elegance"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -367108,12 +367103,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 3
       }
     }
@@ -367967,7 +367964,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -368008,7 +368005,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -369647,7 +369644,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -370415,10 +370412,10 @@
         "problems": [],
         "qualities": [
           "prize_fact",
-          "fun"
+          "aha"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -370459,7 +370456,7 @@
           "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -372446,14 +372443,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
-        "qualities": [
-          "prize_fact",
-          "fun"
+        "verdict": "flawed",
+        "problems": [
+          "Overstates the fact: Wisconsin banned yellow-colored margarine (until 1967), not margarine itself."
         ],
-        "familiarity": 4,
-        "difficulty": 2
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -374694,8 +374692,7 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fair_resistance"
+          "prize_fact"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -375004,7 +375001,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -376414,14 +376411,16 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact",
           "aha"
         ],
-        "familiarity": 4,
-        "difficulty": 4
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -377343,7 +377342,7 @@
         ],
         "qualities": [
           "prize_fact",
-          "two_senses"
+          "aha"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -377467,13 +377466,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
-        "difficulty": 2
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -384123,11 +384122,11 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 2
       }
     }
   ],
@@ -384205,7 +384204,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -384788,12 +384787,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 3
       }
     },
@@ -396789,13 +396788,14 @@
           "model": "claude-opus-5-5"
         },
         "verdict": "satisfying",
-        "problems": [],
+        "problems": [
+          "The 'but kept an L' tag reads a little awkwardly."
+        ],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 2
       }
     },
     {
@@ -397401,10 +397401,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fair_resistance"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -412316,15 +412317,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fair_resistance"
+          "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -417798,14 +417796,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -420256,7 +420252,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -421111,8 +421107,8 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -425668,11 +425664,10 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
-        "familiarity": 4,
-        "difficulty": 3
+        "familiarity": 5,
+        "difficulty": 2
       }
     }
   ],
@@ -428634,12 +428629,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 4
       }
     },
@@ -430989,16 +430984,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
-        "familiarity": 3,
-        "difficulty": 3
+        "familiarity": 4,
+        "difficulty": 2
       }
     }
   ],
@@ -436075,12 +436067,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 4
       }
     },
@@ -437485,8 +437478,7 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "elegance"
+          "prize_fact"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -445811,13 +445803,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact",
           "aha"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 4
       }
     }
@@ -447601,10 +447593,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "two_senses"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -449605,13 +449598,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
-        "difficulty": 3
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -449720,13 +449713,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
-        "difficulty": 3
+        "familiarity": 2,
+        "difficulty": 4
       }
     },
     {
@@ -450558,7 +450551,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -451614,13 +451607,11 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "elegance",
+          "fair_resistance"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -451656,14 +451647,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -458499,14 +458488,15 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Slight overclaim: woods were made of beech and other woods before persimmon became the standard.",
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact",
-          "elegance"
+          "two_senses"
         ],
-        "familiarity": 3,
-        "difficulty": 3
+        "familiarity": 2,
+        "difficulty": 4
       }
     }
   ],
@@ -460687,14 +460677,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -460749,14 +460738,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
+          "elegance",
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -471273,7 +471261,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -475031,7 +475019,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -475494,7 +475482,7 @@
         ],
         "qualities": [
           "prize_fact",
-          "aha"
+          "fun"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -488275,7 +488263,8 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fun"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -513113,12 +513102,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     },
@@ -520048,7 +520039,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -520081,14 +520072,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -520445,16 +520434,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact",
           "fun"
         ],
-        "familiarity": 3,
-        "difficulty": 2
+        "familiarity": 4,
+        "difficulty": 3
       }
     },
     {
@@ -524187,6 +524174,7 @@
         },
         "verdict": "flat",
         "problems": [
+          "'Bred' suggests deliberate breeding, though the cross probably arose naturally.",
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
@@ -527312,13 +527300,11 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "aha"
+          "aha",
+          "elegance"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -529535,15 +529521,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact",
           "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -531403,14 +531387,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -531898,7 +531880,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 2
       }
     },
     {
@@ -534542,15 +534524,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact"
+          "two_senses"
         ],
-        "familiarity": 3,
-        "difficulty": 3
+        "familiarity": 4,
+        "difficulty": 2
       }
     },
     {
@@ -539169,15 +539149,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact",
           "elegance"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     },
@@ -545232,15 +545210,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -546002,12 +545977,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 2,
         "difficulty": 4
       }
     },
@@ -550372,10 +550347,10 @@
         ],
         "qualities": [
           "prize_fact",
-          "aha"
+          "fun"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -553679,14 +553654,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     },
@@ -555838,7 +555811,7 @@
           "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -565563,11 +565536,10 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
+          "elegance",
           "prize_fact"
         ],
         "familiarity": 3,
@@ -585700,15 +585672,13 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "fun",
+          "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -589787,16 +589757,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact",
           "aha"
         ],
-        "familiarity": 3,
-        "difficulty": 3
+        "familiarity": 4,
+        "difficulty": 4
       }
     },
     {
@@ -592502,7 +592470,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -592560,8 +592528,7 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "fair_resistance"
+          "prize_fact"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -596045,7 +596012,7 @@
         "problems": [],
         "qualities": [
           "prize_fact",
-          "fair_resistance"
+          "fun"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -601084,7 +601051,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     },
     {
@@ -602884,10 +602851,11 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
+          "aha",
           "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -607014,12 +606982,14 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 4,
+        "familiarity": 3,
         "difficulty": 2
       }
     }
@@ -620972,13 +620942,13 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 2,
-        "difficulty": 3
+        "familiarity": 3,
+        "difficulty": 4
       }
     },
     {
@@ -621181,13 +621151,12 @@
         },
         "verdict": "flat",
         "problems": [
-          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
-        "familiarity": 2,
+        "familiarity": 3,
         "difficulty": 4
       }
     }
@@ -621533,7 +621502,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -622115,10 +622084,10 @@
         ],
         "qualities": [
           "prize_fact",
-          "fair_resistance"
+          "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -627690,7 +627659,7 @@
           "fun"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -639278,7 +639247,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     },
     {
@@ -648296,10 +648265,11 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "aha"
         ],
         "familiarity": 3,
-        "difficulty": 3
+        "difficulty": 4
       }
     }
   ],
@@ -649607,14 +649577,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -650872,9 +650840,9 @@
         "problems": [],
         "qualities": [
           "prize_fact",
-          "aha"
+          "fair_resistance"
         ],
-        "familiarity": 4,
+        "familiarity": 5,
         "difficulty": 4
       }
     },
@@ -652715,14 +652683,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -663870,9 +663836,10 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact"
+          "prize_fact",
+          "fair_resistance"
         ],
-        "familiarity": 4,
+        "familiarity": 5,
         "difficulty": 3
       }
     },
@@ -664978,14 +664945,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -665144,7 +665109,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 4
+        "difficulty": 3
       }
     }
   ],
@@ -667831,14 +667796,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -672146,11 +672109,10 @@
         "verdict": "satisfying",
         "problems": [],
         "qualities": [
-          "prize_fact",
-          "elegance"
+          "prize_fact"
         ],
         "familiarity": 4,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -673132,12 +673094,15 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "satisfying",
-        "problems": [],
-        "qualities": [
-          "prize_fact"
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
-        "familiarity": 4,
+        "qualities": [
+          "prize_fact",
+          "fun"
+        ],
+        "familiarity": 3,
         "difficulty": 3
       }
     }
@@ -676217,14 +676182,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
+        "verdict": "satisfying",
+        "problems": [],
         "qualities": [
           "prize_fact"
         ],
-        "familiarity": 3,
+        "familiarity": 4,
         "difficulty": 3
       }
     },
@@ -679873,7 +679836,7 @@
           "prize_fact"
         ],
         "familiarity": 3,
-        "difficulty": 2
+        "difficulty": 3
       }
     }
   ],
@@ -685509,7 +685472,7 @@
         ],
         "qualities": [
           "prize_fact",
-          "two_senses"
+          "fair_resistance"
         ],
         "familiarity": 3,
         "difficulty": 4
@@ -695228,8 +695191,7 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
         "familiarity": 3,
         "difficulty": 3
@@ -701632,8 +701594,7 @@
           "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
         ],
         "qualities": [
-          "prize_fact",
-          "fun"
+          "prize_fact"
         ],
         "familiarity": 3,
         "difficulty": 3
