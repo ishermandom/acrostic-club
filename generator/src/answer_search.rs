@@ -7,10 +7,11 @@
 // fit a puzzle, rather than only failing to find them.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
-// out the search space. That order can crowd letters into a quote word, so whenever possible, the
-// chosen answers must at least naively leave room to spread each word's copies of a letter.
+// out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
+// possible, the chosen answers must at least naively leave room to spread each word's copies of a
+// letter. When the chosen answers' letters crowd anyway, the search is retried.
 
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 use std::sync::Arc;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::thread;
@@ -25,7 +26,7 @@ use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
-use crate::subset_problem::Bound::{AtLeast, Exactly};
+use crate::subset_problem::Bound::{AtLeast, AtMost, Exactly};
 use crate::subset_problem::SubsetProblem;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
@@ -39,6 +40,11 @@ const SEARCH_ALLOWANCE: i32 = 100_000;
 // solve: at the slowest pace seen, 0.12 seconds per node, a solve that used its whole allowance
 // would take about 3.3 hours.
 const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
+
+// How many times the search chooses answers again when their letters crowd, each time excluding
+// every answer set it already chose. Requiring room to spread leaves few puzzles that need a retry,
+// so the retries cost little.
+const PLACEMENT_RETRIES: usize = 3;
 
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
@@ -125,26 +131,50 @@ impl AnswerSearch {
             LetterSet::new(),
         ];
         for required_answer_counts in requirements {
-            let problem = build_problem(
-                source_counts,
-                quote_counts,
-                required_answer_counts,
-                &candidates,
-            );
-            let chosen = match solve(problem)? {
-                SolveOutcome::Chosen(indices) => indices,
-                // The allowance stops only a solve that has gone wrong, so the search reports it
-                // rather than trying the next requirement.
-                SolveOutcome::SearchRanOut => bail!(
-                    "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for \
-                     the source {:?} among {} candidates",
-                    text.source_letters,
-                    candidates.len()
-                ),
-                // After a solve that finds no answers, the search moves on to the next requirement.
-                SolveOutcome::NoneExist => continue,
-            };
-            return place_answers(&chosen, &candidates, &source, &text.quote_letters);
+            // Each answer set already chosen whose letters crowd.
+            let mut excluded_sets: Vec<HashSet<&str>> = vec![];
+            // The answers placed with the fewest crowded letters so far, kept for when no retry
+            // finds answers that spread.
+            let mut least_crowded: Option<AnswerChoice> = None;
+            loop {
+                let problem = build_problem(
+                    source_counts,
+                    quote_counts,
+                    required_answer_counts,
+                    &candidates,
+                    &excluded_sets,
+                );
+                let chosen = match solve(problem)? {
+                    SolveOutcome::Chosen(indices) => indices,
+                    // The allowance stops only a solve that has gone wrong, so the search reports
+                    // it rather than keeping or trying other answers.
+                    SolveOutcome::SearchRanOut => bail!(
+                        "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers \
+                         for the source {:?} among {} candidates",
+                        text.source_letters,
+                        candidates.len()
+                    ),
+                    // After a solve that finds no answers, the search keeps the least crowded
+                    // answers so far, or moves on to the next requirement when it has none.
+                    SolveOutcome::NoneExist => break,
+                };
+                let choice = place_answers(&chosen, &candidates, &source, &text.quote_letters)?;
+                let is_spread = choice.crowded_letter_count == 0;
+                let is_least_crowded = least_crowded
+                    .as_ref()
+                    .is_none_or(|least| choice.crowded_letter_count < least.crowded_letter_count);
+                if is_least_crowded {
+                    least_crowded = Some(choice);
+                }
+                if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
+                    break;
+                }
+                let chosen_words = chosen.iter().map(|&index| candidates[index].word.as_str());
+                excluded_sets.push(chosen_words.collect());
+            }
+            if let Some(choice) = least_crowded {
+                return Ok(choice);
+            }
         }
         bail!(
             "no answers exist for the source {:?} among {} candidates",
@@ -155,12 +185,14 @@ impl AnswerSearch {
 }
 
 // Poses the choice of answers among `candidates` as an integer program. `required_answer_counts`
-// gives the fewest answers that must contain each letter.
+// gives the fewest answers that must contain each letter, and `excluded_sets` holds answer sets to
+// rule out.
 fn build_problem(
     source_counts: LetterSet,
     quote_counts: LetterSet,
     required_answer_counts: LetterSet,
     candidates: &[&AnswerWord],
+    excluded_sets: &[HashSet<&str>],
 ) -> ColProblem {
     let mut problem = SubsetProblem::new(candidates.iter().copied());
 
@@ -190,6 +222,13 @@ fn build_problem(
         .filter(|(_, count)| *count >= 2)
     {
         problem.require_count(AtLeast(count), |word| word.letters[letter] > 0);
+    }
+
+    // Each excluded set loses at least one of its answers.
+    for set in excluded_sets {
+        problem.require_count(AtMost(set.len() - 1), |word| {
+            set.contains(word.word.as_str())
+        });
     }
     problem.into_highs_problem()
 }
