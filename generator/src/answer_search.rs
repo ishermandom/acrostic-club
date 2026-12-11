@@ -7,7 +7,8 @@
 // fit a puzzle, rather than only failing to find them.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
-// out the search space.
+// out the search space. That order can crowd letters into a quote word, so whenever possible, the
+// chosen answers must at least naively leave room to spread each word's copies of a letter.
 
 use std::collections::VecDeque;
 use std::sync::Arc;
@@ -22,9 +23,9 @@ use itertools::Itertools;
 
 use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
-use crate::letter_placement::place_letters;
+use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
-use crate::subset_problem::Bound::Exactly;
+use crate::subset_problem::Bound::{AtLeast, Exactly};
 use crate::subset_problem::SubsetProblem;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
@@ -116,40 +117,49 @@ impl AnswerSearch {
             .filter(|word| word.letters.is_subset(quote_counts))
             .collect();
 
-        let problem = build_problem(source_counts, quote_counts, &candidates);
-        let chosen = match solve(problem)? {
-            SolveOutcome::Chosen(indices) => indices,
-            SolveOutcome::NoneExist => bail!(
-                "no answers exist for the source {:?} among {} candidates",
-                text.source_letters,
-                candidates.len()
-            ),
-            SolveOutcome::SearchRanOut => bail!(
-                "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for \
-                 the source {:?} among {} candidates",
-                text.source_letters,
-                candidates.len()
-            ),
-        };
-
-        let answers = order_by_source(chosen.iter().map(|&index| candidates[index]), &source)?;
-        let answer_words: Vec<&str> = answers.iter().map(|word| word.word.as_str()).collect();
-        let placement = place_letters(&answer_words, &text.quote_letters)?;
-        Ok(AnswerChoice {
-            answers: answer_words
-                .iter()
-                .map(|word| word.to_string())
-                .zip(placement.indices)
-                .collect(),
-            crowded_letter_count: placement.crowded_letter_count,
-        })
+        // The first solve requires room to spread. When no answers leave that room, as when FUZZ
+        // and ED are the only answers that fit the one-word quote FUZZED, the search solves again
+        // without the rule.
+        let requirements = [
+            most_copies_in_one_word(&text.quote_letters),
+            LetterSet::new(),
+        ];
+        for required_answer_counts in requirements {
+            let problem = build_problem(
+                source_counts,
+                quote_counts,
+                required_answer_counts,
+                &candidates,
+            );
+            let chosen = match solve(problem)? {
+                SolveOutcome::Chosen(indices) => indices,
+                // The allowance stops only a solve that has gone wrong, so the search reports it
+                // rather than trying the next requirement.
+                SolveOutcome::SearchRanOut => bail!(
+                    "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for \
+                     the source {:?} among {} candidates",
+                    text.source_letters,
+                    candidates.len()
+                ),
+                // After a solve that finds no answers, the search moves on to the next requirement.
+                SolveOutcome::NoneExist => continue,
+            };
+            return place_answers(&chosen, &candidates, &source, &text.quote_letters);
+        }
+        bail!(
+            "no answers exist for the source {:?} among {} candidates",
+            text.source_letters,
+            candidates.len()
+        )
     }
 }
 
-// Poses the choice of answers among `candidates` as an integer program.
+// Poses the choice of answers among `candidates` as an integer program. `required_answer_counts`
+// gives the fewest answers that must contain each letter.
 fn build_problem(
     source_counts: LetterSet,
     quote_counts: LetterSet,
+    required_answer_counts: LetterSet,
     candidates: &[&AnswerWord],
 ) -> ColProblem {
     let mut problem = SubsetProblem::new(candidates.iter().copied());
@@ -163,6 +173,23 @@ fn build_problem(
     // The answers use each of the quote's letters exactly as often as the quote does.
     for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
         problem.require_sum(Exactly(count), |word| word.letters[letter]);
+    }
+
+    // At least `required_answer_counts[letter]` answers contain each letter. With the counts set to
+    // the most copies of each letter in one quote word, the rule leaves room to spread each word's
+    // letters across different answers: FUZZED holds Z twice, so two answers must contain Z.
+    //
+    // Without the rule, the search could choose answers that no placement can spread, such as
+    // BLIZZARD for a quote whose only Z's are the two in FUZZED: both of BLIZZARD's Z's would have
+    // to go into FUZZED.
+    //
+    // Counts below 2 take no requirement, since matching the quote's letters already puts each of
+    // them into some answer.
+    for (letter, count) in required_answer_counts
+        .iter()
+        .filter(|(_, count)| *count >= 2)
+    {
+        problem.require_count(AtLeast(count), |word| word.letters[letter] > 0);
     }
     problem.into_highs_problem()
 }
@@ -225,6 +252,27 @@ fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
         HighsModelStatus::ReachedSolutionLimit => Ok(SolveOutcome::SearchRanOut),
         status => bail!("the solver stopped without answers, reporting {status:?}"),
     }
+}
+
+// Orders the answers that `chosen` picks from `candidates` to follow the source's letters, and
+// places their letters in `quote_letters`. `chosen` holds indices into `candidates`.
+fn place_answers(
+    chosen: &[usize],
+    candidates: &[&AnswerWord],
+    source: &[Letter],
+    quote_letters: &str,
+) -> anyhow::Result<AnswerChoice> {
+    let answers = order_by_source(chosen.iter().map(|&index| candidates[index]), source)?;
+    let answer_words: Vec<&str> = answers.iter().map(|word| word.word.as_str()).collect();
+    let placement = place_letters(&answer_words, quote_letters)?;
+    Ok(AnswerChoice {
+        answers: answer_words
+            .iter()
+            .map(|word| word.to_string())
+            .zip(placement.indices)
+            .collect(),
+        crowded_letter_count: placement.crowded_letter_count,
+    })
 }
 
 // Arranges `chosen` answers to follow the source's letters, so that answer `i` starts with source

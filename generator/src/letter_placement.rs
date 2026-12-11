@@ -59,10 +59,7 @@ pub fn place_letters(answers: &[&str], quote_letters: &str) -> anyhow::Result<Pl
         .map(|answer| LetterSet::from_str(answer))
         .collect();
     let quote_words = split_into_words(quote_letters);
-    let word_counts: Vec<LetterSet> = quote_words
-        .iter()
-        .map(|cells| cells.iter().map(|cell| cell.letter).collect())
-        .collect();
+    let word_counts = count_word_letters(&quote_words);
     let answer_total = answer_counts
         .iter()
         .fold(LetterSet::new(), |total, counts| total + *counts);
@@ -97,6 +94,20 @@ pub fn place_letters(answers: &[&str], quote_letters: &str) -> anyhow::Result<Pl
     })
 }
 
+// For each letter, the most copies of it in any one word of `quote_letters`, as `"FUZZED"` holds
+// two Z's. Spreading every answer's letters needs at least that many answers to contain the letter,
+// since no answer may put two letters into one word. Words split as `place_letters` splits them, so
+// `"FUZZ-Z"` counts two Z's, not three.
+pub fn most_copies_in_one_word(quote_letters: &str) -> LetterSet {
+    let mut most_copies = LetterSet::new();
+    for word_counts in count_word_letters(&split_into_words(quote_letters)) {
+        for letter in Letter::all() {
+            most_copies[letter] = most_copies[letter].max(word_counts[letter]);
+        }
+    }
+    most_copies
+}
+
 // The cells of each word in `quote_letters`. Any character other than a letter, such as a space or
 // a hyphen, ends a word: `"AB-C D"` holds the words AB, C, and D.
 fn split_into_words(quote_letters: &str) -> Vec<Vec<QuoteCell>> {
@@ -113,6 +124,14 @@ fn split_into_words(quote_letters: &str) -> Vec<Vec<QuoteCell>> {
                 })
                 .collect()
         })
+        .collect()
+}
+
+// How many copies of each letter each of `quote_words` holds.
+fn count_word_letters(quote_words: &[Vec<QuoteCell>]) -> Vec<LetterSet> {
+    quote_words
+        .iter()
+        .map(|cells| cells.iter().map(|cell| cell.letter).collect())
         .collect()
 }
 

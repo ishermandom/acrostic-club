@@ -145,3 +145,21 @@ fn answers_that_cannot_spread_are_kept_with_their_crowded_letters_counted() {
     assert_eq!(answers_of(&choice), ["fuzz", "ed"]);
     assert_eq!(choice.crowded_letter_count, 4);
 }
+
+#[test]
+fn the_answers_leave_room_to_spread_when_any_answers_do() {
+    // The quote word ZZ needs its two Z's from two different answers. Of the nine answer sets that
+    // fit, only AZD and CZB split the Z's. In each of the other eight, one answer holds both Z's
+    // and must crowd them into ZZ.
+    let search = build_search(&[
+        "azz", "cbd", "azzb", "cd", "azzd", "cb", "azzbd", "c", "a", "czzbd", "ab", "czzd", "ad",
+        "czzb", "abd", "czz", "azd", "czb",
+    ]);
+
+    let choice = search
+        .choose_answers(&build_puzzle("ZZ AB CD", "AC"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["azd", "czb"]);
+    assert_eq!(choice.crowded_letter_count, 0);
+}
