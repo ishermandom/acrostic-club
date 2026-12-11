@@ -307,6 +307,28 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "largest-danish-city",
+      "text": "Largest Danish city not on an island",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact that makes the solver realize Copenhagen sits on an island, so the obvious answer is wrong and the Jutland city is right.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
     }
   ],
   "abacus": [
@@ -4772,6 +4794,46 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "popular-girls-name",
+      "text": "Popular girl's name that's another one minus its first letter",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A letter fact with the answer as subject: the solver can confirm Madison/Addison on the spot, and it needs no knowledge of any bearer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The device is announced outright, and it only works through the less common spelling Maddison, so the clue reads as a puzzle artifact rather than a natural surface."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "rae-tiktok-fame",
+      "text": "Rae of TikTok fame",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight famous-bearer clue with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain name-completion for Addison Rae with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "addled": [
@@ -5967,6 +6029,47 @@
           "The clue is a plain name gloss with a spelling note and gives no delight."
         ],
         "familiarity": 6,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "name-understandably-fell",
+      "text": "Name that understandably fell out of fashion in the 1940s",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A wry riddle that avoids any particular bearer; the solver gets the 'of course' when the name appears, and the six-letter count settles the spelling.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "brewery-founder-coors",
+      "text": "Brewery founder Coors",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight bearer clue; the name has no ordinary-word reading to play with.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain first-name fill-in for Adolph Coors."
+        ],
+        "qualities": [],
+        "familiarity": 3,
         "difficulty": 2
       }
     }
@@ -9153,6 +9256,27 @@
         "familiarity": 5,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "sequel-many-take",
+      "text": "Sequel many take on faith",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface reads as trusting that a movie follow-up will be good, then 'sequel' and 'faith' both land literally as what follows life for believers.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "elegance"
+        ],
+        "familiarity": 7,
+        "difficulty": 4
+      }
     }
   ],
   "aftermath": [
@@ -11065,6 +11189,46 @@
         "familiarity": 2,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "indian-city-where-gandhis",
+      "text": "Indian city where Gandhi's Salt March set out",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A place name with no second sense; the Salt March is familiar, but its starting city is a fact most solvers take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is a straight geography fact that most solvers would have to take on faith; it reduces to 'Indian city where the Salt March began.'"
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "largest-city-gujarat",
+      "text": "Largest city in Gujarat",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain geographic identifier, fair but with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain geography gloss with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
+      }
     }
   ],
   "aikido": [
@@ -12497,6 +12661,26 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "st-english-cathedral",
+      "text": "St. ___ (English cathedral city north of London)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The letters only really live in the place name St. Albans, so a fill-in-the-blank is the fair foothold but offers no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is a plain fill-in-the-blank place name with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "albany": [
@@ -13306,21 +13490,37 @@
     },
     {
       "tag": "great-name-belgrade",
-      "text": "A Great name, as Belgrade spells it?",
+      "text": "Great name in Belgrade?",
       "source": {
         "model": "claude-fable-5-2"
       },
-      "writer_note": "The capital G hints at Alexander the Great without naming him, and the Serbian spelling is a visible cognate, though the exact letters need crossings.",
+      "writer_note": "\"Great name\" reads as a big name, then lands as the name of Alexander the Great in its Serbian spelling, which the solver can confirm from the cognate in the letters.",
+      "review": {
+        "reviewer": "person",
+        "verdict": "flat",
+        "problems": [
+          "Few solvers know Aleksandar as the Serbian form of Alexander."
+        ]
+      }
+    },
+    {
+      "tag": "alexander-belgrade",
+      "text": "Alexander, in Belgrade",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight foreign-equivalent frame; fair and checkable from the letters, but plain.",
       "review": {
         "reviewer": {
           "model": "claude-opus-5-5"
         },
         "verdict": "flat",
         "problems": [
-          "The question mark isn't earned, and the clue rests on knowing the Serbian spelling rather than on any real twist."
+          "Plain foreign-equivalent gloss: Serbian form of Alexander."
         ],
-        "familiarity": 2,
-        "difficulty": 4
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -13550,6 +13750,26 @@
         ],
         "familiarity": 4,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "last-tsarevich",
+      "text": "The last tsarevich",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare, exact identification of Nicholas II's son, pleasing in its brevity and leaving the solver to settle the spelling from the quotation's letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is a straight history gloss: 'Last heir of Nicholas II.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -15431,6 +15651,26 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "portuguese-surname-noted",
+      "text": "Portuguese surname on a noted London theatre",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surname with no ordinary-word reading and no bearer famous enough to carry a twist, so this pairs its visible Portuguese origin with its best-known namesake.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue rests on local London knowledge and has no twist."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
+      }
     }
   ],
   "almighty": [
@@ -16794,6 +17034,26 @@
           "An anagram of a made-up phrase clues a vague 'Spanish surname', so the surface is a puzzle artifact."
         ],
         "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "conquistador-pedro-de",
+      "text": "Conquistador Pedro de ___, Cortés's lieutenant in Mexico",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A Spanish surname with no second sense to play on; the blank and the Cortés context give a fair foothold, but it is a straight history clue.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is a straight fill-in history fact about a figure beyond most solvers' recall."
+        ],
+        "qualities": [],
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -21199,6 +21459,46 @@
           "'Angles' shares a root with ANGLIA, which gives the answer away."
         ],
         "familiarity": 4,
+        "difficulty": 1
+      }
+    },
+    {
+      "tag": "weasleys-flying-ford",
+      "text": "The Weasleys' flying Ford",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A fun, compact surface, but the car's model name is known mainly to Harry Potter fans and British car buffs, so most solvers would take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is straight trivia: 'Car model in Harry Potter.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "east-norfolk-suffolks",
+      "text": "East ___ (Norfolk and Suffolk's corner of England)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A reliable fill-in-the-blank foothold for a word that barely exists outside this phrase, with nothing further going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain fill-in-the-blank for East Anglia with a parenthetical gloss."
+        ],
+        "qualities": [],
+        "familiarity": 3,
         "difficulty": 1
       }
     }
@@ -27565,6 +27865,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "selfdescribed-plain-housewife",
+      "text": "Self-described \"plain housewife\" who unseated Marcos",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Marcos pins the answer and the housewife detail adds color, but most solvers would take that detail on faith, so this is a name clue without a real twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "leader-swept-people",
+      "text": "Leader swept in by People Power",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight clue for her main claim to fame; the name offers no second sense to play on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Straight history gloss for Corazon Aquino; 'swept in' adds little beyond the stock association."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "arabia": [
@@ -29922,6 +30264,48 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "northern-irish-county-whose",
+      "text": "Northern Irish county whose name is an anagram of GRAHAM",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain letter fact that is tidy, surprising, and checkable on the spot, so a little-known place name becomes gettable.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The anagram is announced outright, and the GRAHAM fact is unremarkable."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "irish-city-two",
+      "text": "Irish city with two St. Patrick's Cathedrals",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat fact, but most solvers would have to take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "armand": [
@@ -29980,6 +30364,47 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "first-name-made",
+      "text": "First name that made oilman Hammer sound like baking soda",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The Arm & Hammer echo is a joke the solver can hear in the answer itself once it lands.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "robin-williamss-role",
+      "text": "Robin Williams's role in \"The Birdcage\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight film reference with no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain film-role trivia with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
       }
     }
   ],
@@ -30099,6 +30524,48 @@
         ],
         "familiarity": 3,
         "difficulty": 4
+      }
+    },
+    {
+      "tag": "nation-whose-emblem",
+      "text": "Nation whose emblem features Mount Ararat, which lies in Turkey",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact with a small paradox: the national symbol sits outside the country's own borders.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "first-nation-adopt",
+      "text": "First nation to adopt Christianity as its state religion",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surprising, recognizable fact that points first toward Rome before the answer lands.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -31938,6 +32405,46 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "onenamed-rb-singer",
+      "text": "One-named R&B singer named for a West African empire",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Ties the pop star to the Ghanaian empire she was named after, so either half confirms the other once letters arrive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "ghanaian-people-famed",
+      "text": "Ghanaian people famed for kente cloth",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight definition by association, accurate but an encyclopedia gloss.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain ethnographic gloss linking Ashanti and kente cloth."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "ashford": [
@@ -32126,6 +32633,48 @@
         ],
         "familiarity": 5,
         "difficulty": 1
+      }
+    },
+    {
+      "tag": "kutcher-got-famous",
+      "text": "Kutcher who got famous playing dumb",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Playing dumb\" reads as feigning ignorance but lands literally: his breakout roles were dim-witted characters such as Kelso on \"That '70s Show\".",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "kutcher-made-show",
+      "text": "Kutcher who made a show of pranking celebrities",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Made a show of\" nods at \"Punk'd\", but the surname hands over the answer; a first name with few routes other than its famous bearer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
       }
     }
   ],
@@ -47377,6 +47926,48 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "cheer-often-mistaken",
+      "text": "Cheer often mistaken for a tiny tree",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Plays on the familiar banzai/bonsai mix-up, giving a humorous surface that the answer confirms at once.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "japanese-cheer-wishing",
+      "text": "Japanese cheer wishing ten thousand years",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact: the literal meaning of the cry, which many solvers will half-remember once the answer is in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "barack": [
@@ -52899,6 +53490,46 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "real-animals",
+      "text": "Real animals",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as plain actual creatures, but also lands as the idiom \"a real animal\" for a brute; both senses fit BEASTS exactly.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "bearers-burdens-proverbially",
+      "text": "Bearers of burdens, proverbially",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Points at \"beasts of burden\" from the far side, but it is mostly recognition of a stock phrase.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Leans on the stock phrase 'beasts of burden', and 'proverbially' is loose because it's an idiom, not a proverb; it reduces to a plain gloss."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "beatbox": [
@@ -56455,6 +57086,47 @@
         "problems": [
           "Plain geography gloss with no twist."
         ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "where-rubles-are",
+      "text": "Where rubles are spent west of Russia",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A decoy: 'rubles' points at Russia, which the clue then rules out, leaving the solver to recall the other ruble country.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fair_resistance",
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "land-between-poland",
+      "text": "Land between Poland and Russia",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and checkable on a mental map, but a plain geography gloss.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain map gloss: country between Poland and Russia."
+        ],
+        "qualities": [],
         "familiarity": 5,
         "difficulty": 2
       }
@@ -68167,6 +68839,47 @@
         "problems": [
           "An idiom that just means the answer, a thesaurus swap ('Make a gaffe')."
         ],
+        "familiarity": 7,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "hanging-ones-queen",
+      "text": "Hanging one's queen, say",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface suggests an execution or a picture on a wall before landing on the chess sense of leaving a piece undefended.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "stumble",
+      "text": "Stumble",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word doing double duty: both 'make a mistake' and 'move clumsily' are senses of the answer as verb or noun.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is the nearest synonym and nothing more."
+        ],
+        "qualities": [],
         "familiarity": 7,
         "difficulty": 2
       }
@@ -82078,6 +82791,26 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "west-albion-english-soccer",
+      "text": "West ___ Albion (English soccer club)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The name has no ordinary-word reading and is known almost only through the soccer club, so a fill-in-the-blank is the fairest foothold.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is a plain fill-in-the-blank soccer club name."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "bronco": [
@@ -93455,6 +94188,47 @@
           "A straight encyclopedic gloss: 'Mexican resort city on the Yucatán.'"
         ],
         "familiarity": 6,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "popular-break-point",
+      "text": "Popular break point for collegians?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "'Break point' reads as tennis until it re-parses as a place to spend spring break.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 6,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "yucatan-city-flooded",
+      "text": "Yucatán city flooded with students each spring",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A pleasant but direct description resting on the stock spring-break association.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Restates the stock spring-break association."
+        ],
+        "qualities": [],
+        "familiarity": 5,
         "difficulty": 2
       }
     }
@@ -105411,6 +106185,46 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "spot-small-french",
+      "text": "Spot for a small French wedding",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a venue for a modest wedding in France, then lands as the French word for a small church, which the solver can confirm from the cognate in the answer's letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "It reduces to 'French chapel'; the surface is a bit strained, and the clue needs a French word."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "sainte-paris-church-famed",
+      "text": "Sainte-___ (Paris church famed for its stained glass)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A reliable fill-in-the-blank foothold on the famous landmark, but nothing more than recognition.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain fill-in-the-blank with a parenthetical gloss."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "chaperone": [
@@ -107361,6 +108175,47 @@
         ],
         "familiarity": 2,
         "difficulty": 6
+      }
+    },
+    {
+      "tag": "house-rule-against",
+      "text": "House with a rule against naming names",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a household or legislative rule until it lands as the Chatham House Rule, which lets remarks be shared but not attributed.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "two_senses"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "town-elbow-cape",
+      "text": "Town at the elbow of Cape Cod",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Plain geography; the name has no ordinary-word sense, so every route runs through a place or institution.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain local-geography gloss resting on regional knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
       }
     }
   ],
@@ -115029,6 +115884,28 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "common-bangladeshi-surname",
+      "text": "Common Bangladeshi surname that began as a landowner's title",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surname with no widely famous bearer and no ordinary-word reading, so only a straight description is fair, and the solver takes it largely on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
     }
   ],
   "chowing": [
@@ -119964,6 +120841,27 @@
         "familiarity": 6,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "name-fit-town",
+      "text": "Name fit for a town on a bluff",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Needs no knowledge of any bearer: the meaning is legible in the name's own parts (cliff + town), and it clicks once the letters are in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
     }
   ],
   "climax": [
@@ -122637,6 +123535,26 @@
         ],
         "familiarity": 6,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "co-chemist",
+      "text": "Co, to a chemist",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The opening capital lets the element symbol pass as the abbreviation for 'company' until the chemist reframes it.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain chemical-symbol gloss."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 1
       }
     }
   ],
@@ -127929,6 +128847,46 @@
         ],
         "familiarity": 2,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "what-rome-mayor",
+      "text": "What Rome is to its mayor",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The word is a foreign administrative term with no second sense in English, so the best available is a light riddle framing that signals Italian.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "It reduces to 'Italian municipality'; the 'to its mayor' framing is odd and adds no real twist."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "italian-municipality",
+      "text": "Italian municipality",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain definition; the near-cognate 'commune' at least lets the solver confirm it once letters arrive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain dictionary gloss of an Italian word."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
       }
     }
   ],
@@ -138789,6 +139747,47 @@
         "familiarity": 4,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "bettes-bete-noire",
+      "text": "Bette's bête noire",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The Bette/bête echo makes the famous Davis–Crawford feud a pun, and the surface reads naturally.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "elegance"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "joan-old-hollywood",
+      "text": "Joan of old Hollywood",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Echoes 'Joan of Arc' while pointing straight at the star's main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain name-completion for Joan Crawford."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 1
+      }
     }
   ],
   "crawlspace": [
@@ -148854,6 +149853,48 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "black-flower-la",
+      "text": "Black flower of L.A. noir",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a literal dark bloom until 'Black' lands as half of the Black Dahlia title, with the capital hidden in first position.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "mexicos-national-flower",
+      "text": "Mexico's national flower",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A pleasant fact, but one most solvers would take on faith rather than recognize.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "dahlias": [
@@ -150028,6 +151069,47 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "they-may-be",
+      "text": "They may be cheesy but sweet",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Riddle that reads as a remark about sentimental people or rom-coms until cheese danishes land, and the plural fits exactly.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "fun"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "sweet-rolls-coffee",
+      "text": "Sweet rolls with coffee",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate coffee-break description with only a faint verb/noun wobble on \"rolls\".",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain gloss: pastries served with coffee."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -165747,6 +166829,49 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "security-guard-blackandtan",
+      "text": "Security guard in a black-and-tan coat?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface paints a uniformed human guard until \"coat\" turns to fur and the guard becomes a dog.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "elegance"
+        ],
+        "familiarity": 6,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "guard-dog-named",
+      "text": "Guard dog named for the tax collector who bred it",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat origin fact, but most solvers would have to take it on faith, so it doesn't land as a prize fact.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "docked": [
@@ -167677,6 +168802,48 @@
           "The question mark isn't earned."
         ],
         "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "largest-city-ukraines",
+      "text": "Largest city in Ukraine's Donbas",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A place name with no second sense or common idiom, so a plain geographic clue known from the news is the fairest option.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain geographic gloss with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "ukrainian-coal-city",
+      "text": "Ukrainian coal city once named Stalino",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The former name is a checkable historical hook, but few solvers will recognize it.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -169706,6 +170873,49 @@
         "problems": [
           "Rests on a sports-club detail (Borussia's colors) rather than any wordplay; reads as a trivia gloss."
         ],
+        "familiarity": 3,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "german-city-whose-yellow",
+      "text": "German city whose \"Yellow Wall\" is made of soccer fans",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The Yellow Wall image is fun, but it's below the familiarity floor for American solvers, so it can't count as a prize fact.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact",
+          "fun"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "borussia-bundesliga-powerhouse",
+      "text": "Borussia ___ (Bundesliga powerhouse)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The fill-in gives a reliable foothold through the city's main claim to fame, with no wordplay available in the name.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain fill-in-the-blank for a football club name."
+        ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 2
       }
@@ -180582,6 +181792,46 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "dantes-before-he",
+      "text": "Dantès, before he was a count",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Points to the hero of The Count of Monte Cristo through his transformation rather than naming the novel.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "halley-predicted-return",
+      "text": "Halley who predicted a return",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Predicted a return\" reads as finance or a comeback before landing on the comet Halley correctly said would come back.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Reduces to the stock gloss for Halley's first name; 'a return' adds little."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "edmonton": [
@@ -180734,6 +181984,46 @@
         ],
         "familiarity": 1,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "what-edward-scissorhands",
+      "text": "What Edward Scissorhands is called in Spain",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A light prize fact (the film was released in Spain as \"Eduardo Manostijeras\") that the solver can confirm from the visible cognate.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "edward-ecuador",
+      "text": "Edward, in Ecuador",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain name-equivalent clue; the name offers little beyond its translation without leaning on a lesser-known bearer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain foreign-name equivalent; the Edward/Ecuador alliteration is only a light touch."
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 1
       }
     }
   ],
@@ -187002,6 +188292,47 @@
         "familiarity": 7,
         "difficulty": 1
       }
+    },
+    {
+      "tag": "ax-handle",
+      "text": "Ax handle?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface is a tool part, but \"handle\" lands as the first name of the pianist Emanuel Ax, hidden by the clue's opening capital.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fair_resistance"
+        ],
+        "familiarity": 2,
+        "difficulty": 5
+      }
+    },
+    {
+      "tag": "rahm-chicago-politics",
+      "text": "Rahm of Chicago politics",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight clue for the best-known bearer's main claim to fame, with no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight name prompt that reduces to 'Rahm ___'."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "embankment": [
@@ -192206,6 +193537,49 @@
         "familiarity": 6,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "bitter-belgian",
+      "text": "Bitter Belgian?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a resentful person or a beer before resolving to the bitter-leaved Belgian endive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "salad-green-thats",
+      "text": "Salad green that's grown in the dark",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact with a small paradox: Belgian endive is a \"green\" forced in darkness to keep it pale.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "endorphin": [
@@ -194509,6 +195883,46 @@
         "familiarity": 7,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "sign-up-tour",
+      "text": "Sign up for a tour?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface sells a sightseeing booking until \"tour\" lands as a tour of duty.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 6,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "recruit",
+      "text": "Recruit",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The one word reads first as the noun for a new soldier, but works as the verb, as in enlisting someone's help.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The nearest synonym, and a stock one."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "enlisted": [
@@ -196708,6 +198122,47 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "leaves-nothing-out",
+      "text": "It leaves nothing out",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare riddle that describes the abstract noun concretely and fits several answers until letters arrive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "fair_resistance"
+        ],
+        "familiarity": 7,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "whole-lot",
+      "text": "Whole lot",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "It reads first as \"a whole lot\" (plenty) before resolving to \"the whole lot\", but the twist is slight and it sits close to a plain synonym.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
       }
     }
   ],
@@ -200355,6 +201810,47 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "melbourne-suburb-whose",
+      "text": "Melbourne suburb whose Aussie rules team is the Bombers",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An Australian place name with no ordinary-word reading leaves only a straight definition that few American solvers could confirm.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Local knowledge that most solvers would take on faith; plain encyclopedic gloss."
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "melbourne-suburb-whose-name",
+      "text": "Melbourne suburb whose name is an anagram of DENSE SON",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The anagram lets a solver check the answer from its letters, but the fact itself is not surprising enough to delight.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Announces the anagram outright.",
+          "Rests on local Australian knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "essential": [
@@ -203552,6 +205048,50 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "orator-spoke-two",
+      "text": "Orator who spoke for two hours before Lincoln's two minutes at Gettysburg",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact with a built-in contrast: the forgotten featured speaker beside the famous brief address.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "washington-city-where",
+      "text": "Washington city where Boeing builds jets in the world's largest building by volume",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A checkable \"huh, neat\" fact about the Boeing factory, though the city is less widely known.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "everglades": [
@@ -203834,6 +205374,47 @@
         ],
         "familiarity": 3,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "liverpool-rival-plays",
+      "text": "Liverpool rival that plays in Liverpool",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A small riddle: the rival of Liverpool turns out to share its city, so the solver has to switch from the place to the club.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "english-soccers-toffees",
+      "text": "English soccer's Toffees",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight nickname clue; the name has no ordinary-word reading, so soccer knowledge is the only route.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain nickname lookup that needs niche soccer knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
       }
     }
   ],
@@ -214841,6 +216422,47 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "italian-company-spreads",
+      "text": "Italian company that spreads Nutella around the world",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Spreads\" works as both distributing and what you do with Nutella, and the Nutella link is a mild prize fact for the name most solvers know from Ferrero Rocher.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "two_senses"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "name-goldwrapped-chocolate",
+      "text": "Name on a gold-wrapped chocolate",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A fair, recognizable foothold through Ferrero Rocher, but a plain association.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Reduces to a plain 'Ferrero Rocher' brand prompt."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
     }
   ],
   "ferret": [
@@ -214901,6 +216523,26 @@
           "A plain dictionary gloss with a parenthetical crutch."
         ],
         "familiarity": 6,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "root-out",
+      "text": "Root (out)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An accurate verb sense with some breadth, but it is the thesaurus answer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A stock synonym clue for 'ferret out'."
+        ],
+        "qualities": [],
+        "familiarity": 7,
         "difficulty": 3
       }
     }
@@ -215776,6 +217418,46 @@
           "The '(not U2)' aside and the spelled-out letters are bolted-on devices.",
           "The surface is clunky, and the referent is obscure."
         ],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "fail-irish-political-party",
+      "text": "___ Fáil (Irish political party)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An obscure Irish term with no second sense; the blank in the party name is the most reliable foothold available.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Bare fill-in of a party name with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "finn-maccools-band",
+      "text": "Finn MacCool's band of legendary warriors",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight definition from Irish myth, which most solvers would have to take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain encyclopedia gloss on obscure Irish myth."
+        ],
+        "qualities": [],
         "familiarity": 2,
         "difficulty": 3
       }
@@ -229807,6 +231489,46 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "he-put-jackal",
+      "text": "He put a Jackal on de Gaulle's trail",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a hunter loosing an animal until the Jackal lands as the assassin in Frederick Forsyth's best-known thriller, his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "botanist-honored-yellow",
+      "text": "Botanist honored by a yellow spring shrub",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact the solver can confirm from the answer's own letters once forsythia comes to mind.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 5,
+        "difficulty": 4
+      }
     }
   ],
   "forthright": [
@@ -236215,6 +237937,49 @@
         ],
         "familiarity": 3,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "chelseas-neighbor-rival",
+      "text": "Chelsea's neighbor and rival, in London",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Chelsea\" reads first as a person with a rival next door, then resolves to the adjacent London district and its soccer club.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "where-chelsea-plays",
+      "text": "Where Chelsea plays its home games, oddly enough",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Chelsea's ground, Stamford Bridge, is in Fulham, but most solvers would have to take that on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact",
+          "fun"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
       }
     }
   ],
@@ -244238,6 +246003,46 @@
         ],
         "familiarity": 5,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "gerard-across-rhine",
+      "text": "Gerard, across the Rhine",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare frame clue whose cognate the solver can check in the answer's own letters, with no knowledge of any bearer needed.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain 'German form of Gerard' gloss."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "chancellor-schroder-between",
+      "text": "Chancellor Schröder, between Kohl and Merkel",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight reference to the best-known bearer; the name offers no second sense to play on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain first-name lookup."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
       }
     }
   ],
@@ -255211,6 +257016,48 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "amadeus-mozarts-native",
+      "text": "Amadeus, in Mozart's native tongue",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact checkable in the letters: Gott matches Deus and lieb matches ama-, so the famous middle name translates piece by piece.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "daimler-helped-invent",
+      "text": "Daimler who helped invent the automobile",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight clue for the best-known bearer; the surname is familiar but the first name is recognition at best.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain first-name lookup."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "goulash": [
@@ -260022,6 +261869,27 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "name-los-angeles",
+      "text": "Name on a Los Angeles observatory and a Mayberry sitcom",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Two unrelated famous bearers of the name meet in one clue, each confirming the other, and no detail about either person is needed.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "elegance"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
     }
   ],
   "griffiths": [
@@ -263166,6 +265034,26 @@
           "It's a plain encyclopedia gloss: 'papal faction in medieval Italy.'"
         ],
         "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "ghibellines-foe-dantes",
+      "text": "Ghibelline's foe in Dante's Florence",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The word is known almost only through this medieval rivalry or the Ontario city, so the clue is a straight history pairing with no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Straight history gloss resting on niche knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -266565,6 +268453,46 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "prophetic-saying",
+      "text": "Prophetic saying?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "It reads as a prediction that came true, then re-parses as a saying of the Prophet, which is exactly what a hadith is.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "words-handed-down",
+      "text": "Words handed down from Muhammad",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An accurate, plain definition with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain dictionary gloss."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "hadrian": [
@@ -269157,6 +271085,26 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "london-district-whose",
+      "text": "London district whose name suggests a toolmaker",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The name's parts (hammer + smith) can be checked from the letters, so the solver needs no local London knowledge.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Spells out the name's parts instead of hiding them; reduces to 'London district'."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "hammock": [
@@ -271185,6 +273133,27 @@
         ],
         "familiarity": 5,
         "difficulty": 1
+      }
+    },
+    {
+      "tag": "band-brothers-behind",
+      "text": "Band of brothers behind \"MMMBop\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Shakespeare's \"band of brothers\" turns out to be literally true of the three Hanson brothers, and the song title confirms the answer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "two_senses"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
       }
     }
   ],
@@ -274680,6 +276649,46 @@
           "It announces the letter device outright ('one dropped E away from') instead of cluing the answer."
         ],
         "familiarity": 5,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "christensen-went-over",
+      "text": "Christensen who went over to the dark side",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface reads like gossip about a defector until it lands as the actor who played Anakin Skywalker; the capitalised first word hides nothing, but the dark-side phrase carries the joke.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "name-famous-new",
+      "text": "Name on a famous New York planetarium",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight reference clue with nothing else going on; the name has no ordinary-word reading to play with.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain name prompt for the Hayden Planetarium."
+        ],
+        "qualities": [],
+        "familiarity": 4,
         "difficulty": 3
       }
     }
@@ -286399,6 +288408,26 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "frances-burnett-secret-garden",
+      "text": "Frances ___ Burnett, \"The Secret Garden\" author",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surname has no wordplay angle and no bearer famous enough to pun on, so a fill-in-the-blank on its best-known appearance is the fairest foothold.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Bare fill-in of an author's middle name."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "hoedown": [
@@ -293677,6 +295706,47 @@
         "verdict": "flat",
         "problems": [
           "'Show ardor' is a quoted string that exists only to hide the letters."
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "stern-radio",
+      "text": "Stern on the radio",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The capitalised first word hides the name, so the clue reads as a severe broadcasting voice until it lands as Howard Stern.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 6,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "surname-three-three",
+      "text": "Surname of three of the Three Stooges",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat fact (Moe, Curly and Shemp were brothers), but most solvers would have to take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact",
+          "fun"
         ],
         "familiarity": 4,
         "difficulty": 3
@@ -309235,6 +311305,26 @@
         "familiarity": 7,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "check",
+      "text": "Check",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word doing double duty: it reads as a noun (a bill, a tick mark) or as \"verify\" before landing on the restrain sense.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A one-word synonym that doesn't do double duty here."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 3
+      }
     }
   ],
   "iniquity": [
@@ -309433,6 +311523,47 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "bad-break-one",
+      "text": "Bad break, for one",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Bad break\" reads as a stroke of bad luck, but a fracture is literally an example of the answer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "what-insult-may",
+      "text": "What insult may be added to",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Rests on the idiom everyone already pairs with the word, so it is recognition rather than a surprise.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -310118,6 +312249,48 @@
         ],
         "familiarity": 5,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "alpine-city-named",
+      "text": "Alpine city named for a bridge over its river",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A fact the solver can confirm from the answer's own letters: the river Inn plus a near-cognate of \"bridge.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "austrian-city-has",
+      "text": "Austrian city that has twice hosted the Winter Olympics",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and gettable, but it is the stock association for the city.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -317331,6 +319504,28 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "english-town-massachusetts",
+      "text": "English town with a Massachusetts namesake famed for fried clams",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A place name with no ordinary-word reading; the only angles are geographic facts most solvers would half-know at best.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "irascible": [
@@ -318213,6 +320408,48 @@
         ],
         "familiarity": 3,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "persian-city-whose",
+      "text": "Persian city whose name is woven into the rug trade",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Woven into\" adds a light touch, but this is essentially a straight geographic identification.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "iranian-city-thats",
+      "text": "Iranian city that's \"half the world,\" in a Persian proverb",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The proverb is a charming fact, but most solvers would take it on faith, and the city offers no wordplay angle.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -332163,6 +334400,46 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "rb-star-whose",
+      "text": "R&B star whose name is one vowel off from a famous DJ's",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The near-miss with DJ Khaled is checkable and mildly amusing, but it is a letter fact rather than a real twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "onenamed-young-dumb",
+      "text": "One-named \"Young Dumb & Broke\" singer",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A proper name with no ordinary-word reading, so only a straight identification by his main claim to fame is available.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain identification of the singer by a hit song, with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "khalifa": [
@@ -332276,6 +334553,26 @@
         ],
         "familiarity": 2,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "ancient-wheat-named-region",
+      "text": "Ancient wheat named for a region of Persia",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An obscure proper noun with no second sense; the wheat angle is the most everyday route in, but it is still a plain definition.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Straight encyclopedic gloss of khorasan wheat; the knowledge is niche."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
       }
     }
   ],
@@ -334826,6 +337123,49 @@
         ],
         "familiarity": 3,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "british-lord-famously",
+      "text": "British lord with a famously pointed recruiting pitch",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Pointed\" reads as sharp or forceful, then lands literally on the finger-pointing \"wants you\" poster that inspired Uncle Sam's.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "ontario-city-stopped",
+      "text": "Ontario city that stopped calling itself Berlin in 1916",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat prize fact with a guessable wartime reason, but most American solvers would have to take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
       }
     }
   ],
@@ -338332,6 +340672,47 @@
         "familiarity": 2,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "climatologist-gave-tropics",
+      "text": "Climatologist who gave the tropics an A",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a school grade until it lands as the letter code for tropical climates in his classification, but only for solvers who know the system.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "fun"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "name-standard-system",
+      "text": "Name on the standard system for classifying climates",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight definition; the name has no route other than the climatologist, so the word resists a livelier clue.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain reference lookup on a niche name."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
+      }
     }
   ],
   "labeled": [
@@ -339823,6 +342204,46 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "capital-punjab",
+      "text": "Capital of Punjab",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A decoy: the solver thinks of the Indian state, whose capital doesn't fit, before landing on the Pakistani province of the same name.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Bare atlas fact: capital of Punjab."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "pakistans-secondlargest-city",
+      "text": "Pakistan's second-largest city, after Karachi",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain, fair geography clue with a solid foothold.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geography gloss."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 3
+      }
     }
   ],
   "laidback": [
@@ -340041,6 +342462,46 @@
         ],
         "familiarity": 4,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "goddess-welcomed-diwali",
+      "text": "Goddess welcomed by Diwali lamps",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A small vignette that ties the well-known festival of lights to the goddess of fortune it invites in, confirmable once letters arrive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Accurate but reduces to 'Hindu goddess honored at Diwali'."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "hindu-goddess-wealth-good",
+      "text": "Hindu goddess of wealth and good fortune",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The dictionary definition; accurate, but nothing else is going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain encyclopedia gloss."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -342130,6 +344591,46 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "like-about-one",
+      "text": "Like about one in five Americans",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Broad enough to resist cold, and the statistic lands as a checkable \"huh, right\" once the answer is in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Demographic statistic used straight, with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "census-form-word",
+      "text": "Census form word after \"Hispanic or\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A fair foothold from a familiar form, but it's recognition rather than delight.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain fill-in that lands nothing beyond the phrase."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
     }
   ],
   "latitude": [
@@ -342520,6 +345021,46 @@
         ],
         "familiarity": 5,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "name-florida-fort",
+      "text": "Name on a Florida fort",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Fort\" reads briefly as a fortification before the city lands, but the name has only this one stock association, so the twist is slight.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 6,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "fort-florida-port",
+      "text": "Fort ___ (Florida port with no battlements)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A fill-in-the-blank foothold with a light fort/port joke; reliable but not surprising.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain 'Fort ___' fill-in with a weak joke bolted on in a parenthetical."
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 1
       }
     }
   ],
@@ -343629,6 +346170,48 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "fitting-surname-judges",
+      "text": "Fitting surname for a judge's boy?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The name re-reads as LAW + SON, so it needs no knowledge of any particular Lawson and can be checked from the letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "nigella-kitchen",
+      "text": "Nigella in the kitchen",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Clues the best-known bearer by her main claim to fame, with only a faint echo of nigella the spice.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -346356,6 +348939,47 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "bachs-last-stop",
+      "text": "Bach's last stop?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Stop\" reads as an organ stop for the great organist before landing as the city where he spent his final decades and is buried.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "saxon-city-where-bach",
+      "text": "Saxon city where Bach was choirmaster",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight, accurate identification with two footholds (Saxony, Bach) but no twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain biographical gloss: the city of Bach's later career."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "leisure": [
@@ -348268,6 +350892,47 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "stellas-belgian-birthplace",
+      "text": "Stella's Belgian birthplace",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Stella reads as a woman before it lands as Stella Artois, but most solvers would have to take the brewery's home city on faith, so it can't truly satisfy.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "belgian-university-city",
+      "text": "Belgian university city east of Brussels",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain geographic identification for an obscure place name that offers no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geography gloss on a little-known city."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 4
+      }
     }
   ],
   "leviathan": [
@@ -348364,6 +351029,46 @@
         ],
         "familiarity": 5,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "adam-moves-like",
+      "text": "Adam with \"Moves Like Jagger\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a man who dances like Jagger before landing on the Maroon 5 singer whose hit has that title, which is his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain identification by a hit song, with a clunky 'Adam with' surface."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "adam-fronts-maroon",
+      "text": "Adam who fronts Maroon 5",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight identification by main claim to fame, with only a faint echo of Adam as the first man.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain identification of a famous person with no twist: 'Maroon 5 frontman.'"
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 1
       }
     }
   ],
@@ -353122,6 +355827,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "first-republic-walk",
+      "text": "First republic to walk out on the U.S.S.R.",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact: Lithuania declared independence in March 1990, ahead of every other Soviet republic, and the solver can place it once the answer is in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "baltic-land-where",
+      "text": "Baltic land where basketball is king",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A pleasant, true association, but one a solver either knows or takes on faith, with no twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "litmus": [
@@ -355695,6 +358442,47 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "keep-logs-secure",
+      "text": "Keep logs secure?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as protecting records, then lands as LOCK WOOD, so the name needs no knowledge of any bearer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "narrator-opens-wuthering",
+      "text": "Narrator who opens \"Wuthering Heights\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight literary identification that most solvers would have to take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight literary fact: 'Wuthering Heights' frame narrator."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "locomotion": [
@@ -357962,6 +360750,28 @@
         "familiarity": 2,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "scottish-region-comes",
+      "text": "Scottish region that comes in East, West and Mid",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A little-known place name with no ordinary-word reading; the three council areas give a mild hook, but the clue rests on regional geography.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "lotion": [
@@ -359632,6 +362442,46 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "name-jesuit-campuses",
+      "text": "Name on Jesuit campuses from Baltimore to Los Angeles",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The coast-to-coast sweep gives a fair, checkable foothold without leaning on any one school, but it is still a straight identification.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Straight gloss: Jesuit university name."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "basque-hometown-jesuits",
+      "text": "Basque hometown of the Jesuits' founder",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight clue through St. Ignatius; the name offers little wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight geographic and biographical gloss; calling Loyola a 'hometown' stretches things, since it is the family estate in Azpeitia."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "lozenge": [
@@ -359891,6 +362741,47 @@
           "Lucknow is somewhat below the familiarity floor."
         ],
         "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "indian-city-whose",
+      "text": "Indian city whose name could be a gambler's plea",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The name re-reads as \"Luck, now!\", which the solver can confirm from the letters even if the city is only dimly familiar.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "capital-indias-most",
+      "text": "Capital of India's most populous state",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight geography clue that rests on knowing Uttar Pradesh's capital.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geography gloss, 'Uttar Pradesh capital,' that also hides it behind a second fact."
+        ],
+        "qualities": [],
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -363143,6 +366034,46 @@
         "familiarity": 5,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "charles-chronicled-tulip",
+      "text": "Charles who chronicled tulip mania in \"Extraordinary Popular Delusions and the Madness of Crowds\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surname with no ordinary-word reading and no bearer above the familiarity floor, so the best route is the author's one well-known book.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A long bibliographic identification whose surface is mostly a book title, with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "queensland-port-known",
+      "text": "Queensland port known as Australia's sugar capital",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight geography clue for a city few American solvers would know.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "An obscure regional nickname stated plainly, with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 3
+      }
     }
   ],
   "mackerel": [
@@ -365710,6 +368641,26 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "surname-couple-haunting",
+      "text": "Surname of the couple haunting their own home in \"Beetlejuice\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The most widely known bearers are the film's ghost couple, but their surname is a detail most viewers must take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Movie trivia used straight: the ghost couple's surname in 'Beetlejuice'."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -369173,6 +372124,26 @@
         "familiarity": 2,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "indian-empire-eclipsed",
+      "text": "Indian empire that eclipsed the Mughals",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight history clue; the word has no second sense or everyday association to play on, so it rests on the fact alone.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight history gloss of the Maratha Empire."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "marathon": [
@@ -371047,6 +374018,46 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "city-morocco-gets",
+      "text": "City from which Morocco gets its name",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact the solver can half-check on the spot, since the consonants of Morocco echo in the city's name once it's filled in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "where-crosby-stills",
+      "text": "Where Crosby, Stills & Nash took an \"Express\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The stock song association: a fair foothold, but recognition rather than surprise.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "marriage": [
@@ -372575,6 +375586,26 @@
         ],
         "familiarity": 2,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "province-surrounding-warsaw",
+      "text": "From the province surrounding Warsaw",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An obscure regional adjective with no second sense; the best available is a plain geographic gloss anchored to Warsaw.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "An obscure administrative gloss with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 4
       }
     }
   ],
@@ -374137,6 +377168,47 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "cries-disgust-algebra",
+      "text": "Cries of disgust in algebra class?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Re-reads the letters as MATH EWS, sidestepping the surname with a silly classroom image that lands as soon as the answer splits.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "braves-slugger-eddie",
+      "text": "Braves slugger Eddie in the Hall of Fame",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight famous-bearer clue that depends on knowing the player.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain sports-trivia identification with no angle."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
+      }
     }
   ],
   "mathias": [
@@ -374193,6 +377265,46 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "bob-won-olympic",
+      "text": "Bob who won Olympic decathlon gold at 17",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surprising fact about the best-known bearer, but most solvers would take it on faith; the name has no ordinary-word reading to play with.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A sports-record identification of a little-known athlete, taken on faith by most solvers."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "matthew-dane",
+      "text": "Matthew, to a Dane",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain name-equivalent frame the solver can check against the answer's resemblance to Matthew, but nothing more is going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain foreign name equivalent, 'Danish Matthew.'"
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
       }
     }
   ],
@@ -374319,6 +377431,49 @@
         ],
         "familiarity": 3,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "master-traded-brushes",
+      "text": "Master who traded brushes for scissors late in life",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The image sounds like a barber or tailor until the famous paper cut-outs come to mind, and it stays within his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "artist-whose-le-bateau",
+      "text": "Artist whose \"Le Bateau\" hung upside down at MoMA for 47 days",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact with a smile in it that points to a modern master once a few letters are in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 2
       }
     }
   ],
@@ -381679,6 +384834,27 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "bay-area-heavy",
+      "text": "Bay Area heavy hitters?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface sells Giants sluggers until \"heavy\" lands as heavy metal and \"hitters\" as a hard-hitting band.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "two_senses"
+        ],
+        "familiarity": 5,
+        "difficulty": 4
+      }
     }
   ],
   "metamorphosis": [
@@ -382896,6 +386072,47 @@
         ],
         "familiarity": 7,
         "difficulty": 4
+      }
+    },
+    {
+      "tag": "saint-whose-norman",
+      "text": "Saint whose Norman mount becomes an island at high tide",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Mount\" briefly suggests a saint's horse before the landmark Mont-Saint-Michel resolves it, and Normandy signals the French spelling.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "montaigne-his-friends",
+      "text": "Montaigne, to his friends?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A playful first-name angle, but it rests on a detail beyond the essayist's main fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The question mark is unearned, since 'X, to his friends' is a straight first-name convention.",
+          "It reduces to 'Montaigne's first name.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
       }
     }
   ],
@@ -394782,6 +397999,47 @@
         "familiarity": 7,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "miles-across-spiderverse",
+      "text": "Miles across the Spider-Verse",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The capitalized first word hides the name Miles, so the clue reads as a distance before landing on Spider-Man Miles Morales, hero of \"Across the Spider-Verse.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses",
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "evo-led-bolivia",
+      "text": "Evo who led Bolivia",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight clue on the former president's main claim to fame, with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain political identification: 'Bolivian president Evo.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "mordor": [
@@ -402746,6 +406004,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "where-snowboarding-made",
+      "text": "Where snowboarding made its Olympic debut",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize-fact route to the 1998 Winter Games host that avoids the stock \"1998 Olympics site\" clue and can be confirmed once the letters are in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "winter-games-host",
+      "text": "Winter Games host four years after Lillehammer",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and fair, but it's the stock Olympic-host clue.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight trivia gloss: 'Site of the 1998 Winter Olympics.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "nagging": [
@@ -402840,6 +406140,26 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "bullet-train-stop",
+      "text": "Bullet train stop between Tokyo and Kyoto",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The city has no second sense to play on, so the best available clue is a fair geographic pointer that seasoned solvers can confirm from a few letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight geography gloss of a Shinkansen stop."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "nagpur": [
@@ -402897,6 +406217,26 @@
           "The clue rests on a city most solvers barely know."
         ],
         "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "indian-metropolis-nicknamed",
+      "text": "Indian metropolis nicknamed the Orange City",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The city is little known to American solvers and its letters offer no wordplay, so a plain identifying fact is the best available.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A nickname fact few solvers know, used straight."
+        ],
+        "qualities": [],
+        "familiarity": 2,
         "difficulty": 3
       }
     }
@@ -404001,6 +407341,26 @@
         ],
         "familiarity": 2,
         "difficulty": 4
+      }
+    },
+    {
+      "tag": "r-k-novelist",
+      "text": "R. K. ___, novelist who set his stories in the fictional Indian town of Malgudi",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The only widely known bearer is the Indian novelist, so the clue is a straight identification that most solvers must take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain fill-in-the-blank built on a literary detail; it reduces to 'R. K. ___, Indian novelist.'"
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
       }
     }
   ],
@@ -406735,6 +410095,46 @@
         "problems": [
           "It's the plain gloss 'required.'"
         ],
+        "familiarity": 7,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "called",
+      "text": "Called for",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads first as summoned or shouted for, then lands exactly as the required sense, in either the past tense or the participle.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "This is just the nearest synonym, 'Required.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "couldnt-do-without",
+      "text": "Couldn't do without",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare, conversational phrase that swaps cleanly for the past-tense verb.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A thesaurus gloss: 'Required.'"
+        ],
+        "qualities": [],
         "familiarity": 7,
         "difficulty": 2
       }
@@ -410656,6 +414056,47 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "boston-shopping-street",
+      "text": "Boston shopping street that sounds like a fresh fruit",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The name has no ordinary-word reading, so the clue leans on local knowledge, with the 'new berry' sound-alike as a checkable foothold.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "boston-boutique-street",
+      "text": "Boston boutique street spelled one letter off from the children's book medal",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The near-miss with the Newbery Medal helps a solver confirm the spelling, but the clue still rests on local geography.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The letter device is announced outright ('spelled one letter off').",
+          "It rests on local Boston knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "newcastle": [
@@ -412515,6 +415956,26 @@
         ],
         "familiarity": 3,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "romanian-dictator-ceausescu",
+      "text": "Romanian dictator Ceaușescu",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A Romanian given name with one famous bearer, so the clue is a straight identification by his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A bare first-name fill; it reduces to 'Ceaușescu's first name.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     }
   ],
@@ -416217,6 +419678,46 @@
         "familiarity": 3,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "thousandth-tenth-power",
+      "text": "A thousandth, to the tenth power",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Spare arithmetic that checks out exactly (10^-3 to the tenth is 10^-30) and avoids any '-illionth' giveaway.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue is an arithmetic restatement of 10^-30 with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "tiny-fraction-29",
+      "text": "Tiny fraction with 29 zeros between the decimal point and the 1",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and checkable, but it is a plain description with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain mathematical definition: 'One over 10 to the 30th.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "nonlinear": [
@@ -416795,6 +420296,46 @@
         ],
         "familiarity": 5,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "naval-station-worlds",
+      "text": "Its naval station is the world's largest",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A mild prize fact that hides the city behind 'Its' and clues the place by its main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "virginia-port-named",
+      "text": "Virginia port named for an English county",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Straight geography; the name invites only place facts, and 'north folk' angles give the answer away.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geography gloss: 'Virginia port city.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     }
   ],
@@ -417552,6 +421093,47 @@
         "problems": [
           "A straight identification by a dog breed; the fact isn't surprising enough to count as a prize fact."
         ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "english-city-despite",
+      "text": "English city that, despite its spelling, rhymes with \"porridge\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surprising pronunciation fact, borne out by the nursery rhyme about the man in the moon, that makes the solver say 'huh, neat.'",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact",
+          "fun"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "terrier-named-english",
+      "text": "Terrier named for an English city",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain identification; the name offers little beyond the city and the dog breed.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain gloss: 'Terrier breed.'"
+        ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 3
       }
@@ -418515,6 +422097,47 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "marked",
+      "text": "Marked",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word doing double duty: it reads first as a past-tense verb (graded, labeled) before landing as the adjective.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "like-new-haircut",
+      "text": "Like a new haircut, one hopes",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A small vignette with gentle humor that the answer completes exactly as an adjective.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
     }
   ],
   "noticeably": [
@@ -418858,6 +422481,47 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "fancy",
+      "text": "Fancy",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word that reads first as an adjective (\"posh\") but fits exactly as the noun, as in \"took a fancy/notion to.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "button-zipper-tailor",
+      "text": "Button or zipper, to a tailor",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Uses the less common sewing-counter sense, so the solver looks for a fastener word before the haberdashery meaning lands.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "two_senses"
+        ],
+        "familiarity": 4,
+        "difficulty": 4
       }
     }
   ],
@@ -424956,6 +428620,48 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "indian-state-whose",
+      "text": "Indian state whose temple chariots gave English the word \"juggernaut\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The Jagannath-to-juggernaut link is a neat fact, but most solvers would take the state itself on faith, so it can't count as satisfying.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "indian-state-bay",
+      "text": "Indian state on the Bay of Bengal, formerly Orissa",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain geographic gloss; the old spelling gives a foothold for a name few solvers know cold.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geography gloss that leans on an obscure renaming."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "odometer": [
@@ -427114,6 +430820,47 @@
         "problems": [
           "It rests on Portuguese and a surname most solvers don't know, and it reads as a gloss of the name's meaning."
         ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "family-tree-portugal",
+      "text": "Family tree in Portugal?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Family tree\" re-parses as a family name that is literally a tree, and the cognate is visible in the answer's own letters, so no bearer needs to be known.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "two_senses"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "portuguese-surname-tree",
+      "text": "Portuguese surname from a tree whose branch means peace",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Leads to the tree through the peace-branch image without naming it, and the surname follows from the visible cognate.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The surface is a clunky etymology note that reduces to 'Portuguese surname meaning olive tree.'"
+        ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 3
       }
@@ -432314,6 +436061,50 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "scottish-archipelago-whose",
+      "text": "Scottish archipelago whose biggest island is called Mainland",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The island-named-Mainland paradox is a pleasing fact (also true of Shetland, which letter count rules out), but most solvers would take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "scottish-archipelago-village",
+      "text": "Scottish archipelago with a village older than the pyramids",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Skara Brae predates Giza, a striking fact, but one most solvers wouldn't recognize, so it stays flat.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "orlando": [
@@ -436837,6 +440628,46 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "square-one",
+      "text": "Square one",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare idiom that reads first as a board-game space and swaps cleanly into \"from the outset.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "opening",
+      "text": "Opening",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word that suggests a gap or a job vacancy before it lands as the beginning.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The nearest synonym, 'Opening,' doesn't point anywhere else in this clue."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
       }
     }
   ],
@@ -454993,6 +458824,26 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "last-big-city",
+      "text": "Last big city before the Khyber Pass",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A place name with no second sense can only be clued by geography; the traveler's-eye framing adds a little image but no real twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geographic gloss: 'Pakistani city near the Khyber Pass.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "pester": [
@@ -456060,6 +459911,46 @@
         "familiarity": 7,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "staged",
+      "text": "Staged",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "One word that reads as theatrical or faked, then lands as \"done in stages,\" as in a staged or phased rollout.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 7,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "done-stages",
+      "text": "Done in stages",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Stages\" hints at theater before resolving to steps, and the clue swaps for the adjective in \"a phased withdrawal.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A dictionary gloss: 'Done in stages.'"
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "pheasant": [
@@ -456824,6 +460715,49 @@
         ],
         "familiarity": 4,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "friend-guitar",
+      "text": "Friend with a guitar",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The capital that every clue starts with hides the sitcom title, so the clue reads as any strumming pal until the Friends character lands.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 6,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "bird-calls-own",
+      "text": "Bird that calls its own name",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat fact with fair breadth (pewee and bobwhite also fit), but too few solvers know the bird for it to land.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
       }
     }
   ],
@@ -483701,6 +487635,47 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "county-whose-spelling-bee",
+      "text": "County whose spelling bee made it to Broadway",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a real local-news oddity until the musical \"The 25th Annual Putnam County Spelling Bee\" comes back, and it needs no fact about any person named Putnam.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "family-name-among",
+      "text": "Family name among the accusers in \"The Crucible\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight reference to the school-canon play; accurate, but only recall with no twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Straight literary trivia below the main claim to fame."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "putter": [
@@ -497591,6 +501566,47 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "jackson-honored-candy",
+      "text": "Jackson honored with a candy bar",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Jackson\" invites Michael or Andrew before Mr. October's Reggie! bar lands as a small prize fact.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "archies-rival-veronica",
+      "text": "Archie's rival for Veronica",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A clean, widely known comics reference, but a direct identification with no twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain character identification: 'Archie Comics rival.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "regift": [
@@ -505899,6 +509915,46 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "north-germanys-most",
+      "text": "North ___ (Germany's most populous state)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The answer is a fragment of a state's name, so an honest fill-in-the-blank with a checkable fact is the only fair route.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain fill-in-the-blank with a factual gloss and nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "north-german-state-thats",
+      "text": "North ___ (German state that's home to Cologne)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The same blank with a more familiar city as the foothold; still a plain geography clue.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain fill-in with a geography gloss and no twist."
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 2
+      }
     }
   ],
   "rhinestone": [
@@ -509045,6 +513101,46 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "pop-star-declared",
+      "text": "Pop star declared a National Hero of Barbados",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surprising honour that the solver can connect to her well-known Barbadian roots once the name appears.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "singer-went-umbrella",
+      "text": "Singer who went from \"Umbrella\" to \"Diamonds\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Two signature hits read as a small rags-to-riches arc, but it's essentially identification by song titles.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "It reduces to 'Singer of Umbrella,' since the 'went from' framing adds no twist."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
     }
   ],
   "ringer": [
@@ -509803,6 +513899,46 @@
         ],
         "familiarity": 3,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "john-kept-company",
+      "text": "John who kept Company with Janet and Chrissy",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Kept Company\" reads as the idiom while the honest capital points to Three's Company, his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "sports-partner-square",
+      "text": "Sport's partner on a square chocolate bar",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Avoids needing any person and hides the brand behind \"Sport,\" but relies on knowing the Ritter Sport brand.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -512756,6 +516892,46 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "queensland-city-whose-name",
+      "text": "Queensland city whose name suggests a boulder on Long Island's East End",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Makes the name checkable from its parts (rock + Hampton), though the city itself remains obscure.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "queenslands-beef-capital",
+      "text": "Queensland's \"Beef Capital,\" on the Tropic of Capricorn",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An Australian regional city few American solvers know, so the facts are taken on faith; ROCK and HAMPTON at least emerge readably from crossing letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue rests on local Australian trivia few solvers could check, and reduces to 'Queensland city.'"
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 3
+      }
     }
   ],
   "rockies": [
@@ -513186,6 +517362,26 @@
           "Straight pop-star trivia with no twist."
         ],
         "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "pop-star-whose",
+      "text": "Pop star whose \"drivers license\" took her straight to No. 1",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Plays the song title as a literal license that \"took her\" somewhere, and it's true: the debut single entered the Hot 100 at No. 1.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -515556,6 +519752,47 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "yorkshire-town-whose-name",
+      "text": "Yorkshire town whose name could spoil a woman's Easter dinner?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Re-reads the answer as ROT HER HAM, so the solver can confirm it from the letters even without knowing the town.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "south-yorkshire-town",
+      "text": "South Yorkshire town just down the Don from Sheffield",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Plain geography for an English town most American solvers would have to take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geographic locator that rests on local knowledge of the Don's course."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "rothschild": [
@@ -517059,6 +521296,26 @@
         ],
         "familiarity": 7,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "cavalier-one",
+      "text": "Cavalier, for one",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The opening capital hides the English Civil War sense, so the clue reads first as an offhand attitude or a Cleveland player before the king's partisan lands.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
       }
     }
   ],
@@ -525306,6 +529563,47 @@
           "Reduces to the plain gloss 'school bag.'"
         ],
         "familiarity": 7,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "bag-shakespeares-whining",
+      "text": "Bag for Shakespeare's whining schoolboy",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A literary frame from the 'All the world's a stage' speech, but many solvers won't recall the satchel detail.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "paige-cooperstown",
+      "text": "Paige in Cooperstown",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Heard aloud it suggests a page in the Hall of Fame's records, then resolves to the pitcher's first name, clued by his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain first-name fill: 'Hall of Famer ___ Paige.'"
+        ],
+        "qualities": [],
+        "familiarity": 4,
         "difficulty": 2
       }
     }
@@ -535565,6 +539863,26 @@
         "familiarity": 4,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "seattle-birds",
+      "text": "Seattle birds",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Standing ambiguity: it reads as local wildlife and resolves to the NFL team, with the plural exact.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A stock clue for the NFL team; it reduces to 'Seattle NFL team.'"
+        ],
+        "qualities": [],
+        "familiarity": 6,
+        "difficulty": 1
+      }
     }
   ],
   "seahorse": [
@@ -541670,6 +545988,48 @@
         "familiarity": 2,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "home-province-confucius",
+      "text": "Home province of Confucius and Tsingtao beer",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Pairing the sage with the beer is a pleasant fact, but most solvers must take the province on faith; the word allows little beyond geography.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "chinese-province-yellow",
+      "text": "Chinese province on the Yellow Sea",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain geographic gloss, since a romanized place name offers no second sense to play on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain geographic gloss: 'Chinese coastal province.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "shanghai": [
@@ -542058,6 +546418,46 @@
         ],
         "familiarity": 7,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "dream-team-member",
+      "text": "Dream Team member alongside Cochran and Kardashian",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Dream Team\" suggests Olympic basketball until the two lawyers' names turn it into O.J. Simpson's defense, where Robert Shapiro's role is his main claim to fame.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "pennsylvania-governor-josh",
+      "text": "Pennsylvania governor Josh",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight identification of the most current famous bearer; the surname has no ordinary-word reading to play with.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain name-and-title gloss with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     }
   ],
@@ -543870,6 +548270,47 @@
         ],
         "familiarity": 5,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "voice-coach-blake",
+      "text": "Voice coach Blake",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The opening capital hides the show title, so it reads as a singing teacher until it lands as Blake Shelton, longtime coach on \"The Voice.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "blake-sings-though",
+      "text": "Blake who sings, though not of innocence and experience",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Plays the country star against William Blake's \"Songs of Innocence and of Experience\", though the surface is a little contrived.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 5,
+        "difficulty": 3
       }
     }
   ],
@@ -549509,6 +553950,26 @@
         ],
         "familiarity": 4,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "english-town-whose-name",
+      "text": "English town whose name suggests a burial ground for tiny mammals",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The solver can check the shrews-plus-bury joke in the answer's own letters, with no knowledge of the town needed.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
       }
     }
   ],
@@ -572277,6 +576738,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "globes-home",
+      "text": "Globe's home",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as the Boston newspaper or the planet before landing on Shakespeare's theatre and its London borough, and the breadth gives fair resistance.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "where-chaucers-pilgrims",
+      "text": "Where Chaucer's pilgrims set out for Canterbury",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A school-canon fact stated straight; the Tabard Inn's location is recognition at best for most solvers.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "southwest": [
@@ -586504,6 +591007,49 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "grand-no-hurry",
+      "text": "Grand and in no hurry",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare description that catches both halves of the word, the grandeur and the slow, dignified pace, and fits a home or a procession alike.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Reduces to the dictionary gloss 'majestic and unhurried' with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "opening-word-ulysses",
+      "text": "Opening word of \"Ulysses\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat fact for those who remember \"Stately, plump Buck Mulligan,\" but most solvers would have to take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact",
+          "fair_resistance"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
     }
   ],
   "staterooms": [
@@ -587976,6 +592522,49 @@
         ],
         "familiarity": 6,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "pros-named-their",
+      "text": "Pros named for their city's mills",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and gently indirect, but it rests on the stock association between Pittsburgh and steel.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 6,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "team-logo-only",
+      "text": "Team with a logo on only one side of its helmets",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A prize fact that football watchers recognize once the answer is in, though it sits below the familiarity floor for general solvers.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact",
+          "fair_resistance"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
       }
     }
   ],
@@ -613364,6 +617953,47 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "keep-up-heckling",
+      "text": "Keep up the heckling?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reading the letters as \"taunt on\" avoids geography, but that isn't a real phrase, so the clue feels forced; the place name offers no widely known angle.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "fun"
+        ],
+        "familiarity": 7,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "somersets-county-town",
+      "text": "Somerset's county town",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight geographic definition that rests on local British knowledge few American solvers have.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain gazetteer gloss that rests on regional knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "taurus": [
@@ -615353,6 +619983,26 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "setting-most-argo",
+      "text": "Setting for most of \"Argo\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight film-setting clue with a reliable foothold but no twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight film-setting fact with no twist: 'Argo locale.'"
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
+      }
     }
   ],
   "telegram": [
@@ -616365,6 +621015,47 @@
         "problems": [
           "A straight encyclopedia fact that needs knowledge below the familiarity floor."
         ],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "tollywood-tongue",
+      "text": "Tollywood tongue",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Looks like a typo for Bollywood, then resolves into the real nickname of the Telugu film industry, in a spare alliterative phrase.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "language-blockbuster-rrr",
+      "text": "Language of the blockbuster \"RRR\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight fact clue; the word offers little beyond its identity as an Indian language.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight trivia gloss: 'Language of a hit Indian film.'"
+        ],
+        "qualities": [],
         "familiarity": 2,
         "difficulty": 3
       }
@@ -620462,6 +625153,47 @@
         "familiarity": 7,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "post",
+      "text": "Post that?",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Reads as a question about sharing something online until \"post\" is re-parsed as \"after\", giving \"after that\".",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "aha",
+          "elegance"
+        ],
+        "familiarity": 6,
+        "difficulty": 5
+      }
+    },
+    {
+      "tag": "then",
+      "text": "From then on",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "An exact, spare synonym phrase with nothing else going on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The dictionary definition of the word."
+        ],
+        "qualities": [],
+        "familiarity": 7,
+        "difficulty": 2
+      }
     }
   ],
   "thereby": [
@@ -622936,6 +627668,49 @@
         ],
         "familiarity": 2,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "olympic-legend-reportedly",
+      "text": "Olympic legend who reportedly answered a royal compliment with \"Thanks, King\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A funny anecdote attached to Jim Thorpe's main claim to fame, which a solver recognizes or can check once the name is in.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact",
+          "fun"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "jim-won-decathlon",
+      "text": "Jim who won the decathlon and pentathlon at the 1912 Olympics",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight biographical clue; a surname leaves little room beyond the famous bearer.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight biographical gloss of his main claim to fame, with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
       }
     }
   ],
@@ -634483,6 +639258,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "french-port-where",
+      "text": "French port where young Napoleon made his name",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A place name with no ordinary-word reading, so the clue rests on a historical fact that many solvers would take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "home-port-frances",
+      "text": "Home port of France's Mediterranean fleet",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight geographic gloss, since the name offers no wordplay; the letters must do most of the confirming.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain gazetteer gloss: 'French naval port.'"
+        ],
+        "qualities": [],
+        "familiarity": 3,
+        "difficulty": 3
+      }
     }
   ],
   "toulouse": [
@@ -637352,18 +642169,9 @@
       },
       "writer_note": "A prize fact that is spare, checkable and recognized with a \"huh, right\" once the answer is in.",
       "review": {
-        "reviewer": {
-          "model": "claude-opus-5-5"
-        },
-        "verdict": "flat",
-        "problems": [
-          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
-        ],
-        "qualities": [
-          "prize_fact"
-        ],
-        "familiarity": 3,
-        "difficulty": 3
+        "reviewer": "person",
+        "verdict": "satisfying",
+        "problems": []
       }
     },
     {
@@ -660295,6 +665103,49 @@
         "familiarity": 5,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "williams-whos-neither",
+      "text": "Williams who's neither Venus nor Serena",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surface summons the tennis sisters, and the answer lands on a third famous Williams whose name also starts with V.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "fun",
+          "aha"
+        ],
+        "familiarity": 5,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "name-jonathan-swift",
+      "text": "Name Jonathan Swift invented for a poem",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat prize fact for those who know it, but most solvers would have to take it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 3 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 3,
+        "difficulty": 4
+      }
     }
   ],
   "vanguard": [
@@ -661148,6 +665999,26 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "jazzs-sarah-bluess-stevie",
+      "text": "Jazz's Sarah or blues's Stevie Ray",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surname with no ordinary-word reading, so two famous bearers, each clued by main claim to fame, pin the spelling without adding wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain two-person name lookup, 'surname shared by Sarah and Stevie Ray,' with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "vaughn": [
@@ -661204,6 +666075,27 @@
         ],
         "familiarity": 5,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "wilsons-partner-wedding",
+      "text": "Wilson's partner in wedding crashing",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A surname with one famous bearer leaves little beyond his best-known role; the bare \"Wilson\" adds a little breadth but no real twist.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "fun"
+        ],
+        "familiarity": 5,
+        "difficulty": 3
       }
     }
   ],
@@ -663030,6 +667922,26 @@
         ],
         "familiarity": 6,
         "difficulty": 2
+      }
+    },
+    {
+      "tag": "red-shares-root",
+      "text": "Red that shares a root with vermicelli",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The surprising kinship of a pigment and a pasta is checkable from the answer's own letters.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 4,
+        "difficulty": 3
       }
     }
   ],
@@ -666679,6 +671591,47 @@
         "familiarity": 4,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "ethel-offscreen",
+      "text": "Ethel, offscreen",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A spare clue with a small aha when Ethel Mertz resolves to the actress Vivian Vance, though it rests on knowing the actress's name.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "aha"
+        ],
+        "familiarity": 4,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "wills-aunt-belair",
+      "text": "Will's aunt in Bel-Air",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight character reference to Aunt Viv of \"The Fresh Prince of Bel-Air\"; this name offers only bearers to clue.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain TV-character gloss with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
     }
   ],
   "vladimir": [
@@ -668777,6 +673730,46 @@
         ],
         "familiarity": 4,
         "difficulty": 3
+      }
+    },
+    {
+      "tag": "diamond-head-overlooks",
+      "text": "Diamond Head overlooks it",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Spare and true, with fair breadth: Honolulu and Oahu come to mind first, and the letter count and a few letters settle it.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain geographic fact, 'beach beneath Diamond Head,' with nothing else going on."
+        ],
+        "qualities": [],
+        "familiarity": 4,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "oahu-stretch-where",
+      "text": "Oahu stretch where modern surfing took off",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Accurate and pleasant, but a direct geographic pointer with only a faint play on \"took off.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight locator, close to the stock association of Waikiki with surfing."
+        ],
+        "qualities": [],
+        "familiarity": 5,
+        "difficulty": 2
       }
     }
   ],
@@ -675669,6 +680662,47 @@
         "familiarity": 3,
         "difficulty": 2
       }
+    },
+    {
+      "tag": "talking-head-bass",
+      "text": "Talking Head on bass",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The opening capital lets \"Talking Head\" read first as a TV pundit before it lands as the band member, but the clue depends on knowing Tina Weymouth by name.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance",
+          "two_senses"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "dorset-resort-town",
+      "text": "Dorset resort town on England's Jurassic Coast",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight geographic gloss; the town is not well known to American solvers and its name offers no wordplay that avoids giving away \"mouth.\"",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain gazetteer gloss that rests on regional knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "whacked": [
@@ -681024,6 +686058,48 @@
         "problems": [
           "A straight fill-in for a poet few solvers know; it amounts to trivia with no twist."
         ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "poet-wrote-laugh",
+      "text": "Poet who wrote \"Laugh, and the world laughs with you; weep, and you weep alone\"",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The line is far more famous than its author, which would make a nice prize fact, but most solvers would have to take the attribution on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "family-owns-howards",
+      "text": "Family that owns Howards End",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight literary reference with no twist; the surname has no ordinary-word reading to play on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain literary gloss: 'Family in Howards End.'"
+        ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 3
       }
@@ -687632,6 +692708,48 @@
         "familiarity": 3,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "london-district-whose",
+      "text": "London district whose munitions works gave Arsenal its name",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A neat origin fact for the famous soccer club, but few American solvers would recognize the district, so it has to be taken on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Its primary quality is a prize fact rated 2 for familiarity, below the floor of 4, so most solvers would take it on faith rather than find it satisfying."
+        ],
+        "qualities": [
+          "prize_fact"
+        ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "thamesside-district-london",
+      "text": "Thames-side district of London with a famous free ferry",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A plain geographic description; the name resists wordplay and the place is little known in the U.S.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A local-knowledge gazetteer gloss with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "worcester": [
@@ -689911,6 +695029,46 @@
         "familiarity": 2,
         "difficulty": 3
       }
+    },
+    {
+      "tag": "high-english-town",
+      "text": "High ___ (English town between London and Oxford)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The blank gives a foothold for the few who know the town, but the name has no other sense to play on.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A fill-in-the-blank plus a location gloss, with no twist or charm."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "english-soccers-wanderers",
+      "text": "English soccer's Wanderers call it home",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight sports reference, and other English clubs are also called Wanderers, so only the letter count settles it.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain sports-locator gloss resting on niche soccer knowledge."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
     }
   ],
   "wyoming": [
@@ -692146,6 +697304,46 @@
         "familiarity": 2,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "somerset-town-whose",
+      "text": "Somerset town whose name is an anagram of I LOVE Y",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A small English town gives no angle beyond geography, so a checkable letter fact is the fairest foothold, though it is only mildly cute.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Announces the anagram outright, and I LOVE Y is a meaningless string, so the fact doesn't delight."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "english-town-whose",
+      "text": "English town whose soccer team is nicknamed the Glovers",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A straight fact clue nodding to the town's glove-making past, which most solvers would have to take on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "The clue rests on an obscure club nickname with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 1,
+        "difficulty": 4
+      }
     }
   ],
   "yeshiva": [
@@ -692886,6 +698084,46 @@
         "problems": [
           "It's a straight trivia fact most solvers would take on faith, with no twist."
         ],
+        "familiarity": 2,
+        "difficulty": 4
+      }
+    },
+    {
+      "tag": "tokyo-bay-port",
+      "text": "Tokyo Bay port that's home to the U.S. Seventh Fleet",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The city's main claim to fame stated straight; the name offers no second sense or wordplay to lift it.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "Plain factual gloss, 'naval base home to the Seventh Fleet,' with no twist."
+        ],
+        "qualities": [],
+        "familiarity": 2,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "japanese-city-where",
+      "text": "Japanese city where Commodore Perry came ashore in 1853",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "A good historical fact, but few solvers could connect Perry's landing to this city without taking it on faith.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A straight historical locator: Perry's 1853 landing at Kurihama, now part of Yokosuka, is a detail few solvers would recognize."
+        ],
+        "qualities": [],
         "familiarity": 2,
         "difficulty": 4
       }
@@ -694067,6 +699305,26 @@
           "This is a plain atlas gloss of the province's borders.",
           "The geography is below the familiarity floor."
         ],
+        "familiarity": 3,
+        "difficulty": 3
+      }
+    },
+    {
+      "tag": "chinese-province-bordering-vietnam",
+      "text": "Chinese province bordering Vietnam, Laos and Myanmar",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "Straight geography that pins the answer fairly; the name offers no wordplay.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "flat",
+        "problems": [
+          "A plain gazetteer gloss listing borders."
+        ],
+        "qualities": [],
         "familiarity": 3,
         "difficulty": 3
       }
