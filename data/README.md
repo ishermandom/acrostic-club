@@ -30,9 +30,9 @@ full scales; in brief:
   it as a word or a name and have a rough idea what it means or refers to. A 1
   means almost no one would, a 4 about half, a 5 most, and a 7 everyone.
 - **Liveliness** says how good an answer the word would make, for a solver who
-  knows it. A 1 is a poor answer, such as junk, an awkward form, or a grim
-  word. A 2 is dull: jargon or a bland inflected form. A 4 is a solid ordinary
-  answer, and a 6 is vivid, concrete, or fun.
+  knows it. A 1 is a poor answer, such as junk, an awkward form, or a grim word.
+  A 2 is dull: jargon or a bland inflected form. A 4 is a solid ordinary answer,
+  and a 6 is vivid, concrete, or fun.
 
 The two are separate on purpose: an obscure word can still be lively, and an
 everyday word can be dull. Each rating is one model's judgment, so expect some
@@ -40,17 +40,17 @@ noise word by word.
 
 ### Name knowledge
 
-`name_knowledge` sorts names by how solvers come to know them. Familiarity is
-an average over solvers, and for some names it hides a split: solvers who
-follow a show or a sport know the name cold, while the rest draw a blank. The
-tag takes one of three values:
+`name_knowledge` sorts names by how solvers come to know them. Familiarity is an
+average over solvers, and for some names it hides a split: solvers who follow a
+show or a sport know the name cold, while the rest draw a blank. The tag takes
+one of three values:
 
-- `pop_culture`: a name solvers know only by following entertainment, sports,
-  or the news, such as an actor, a character, an athlete, or a politician known
+- `pop_culture`: a name solvers know only by following entertainment, sports, or
+  the news, such as an actor, a character, an athlete, or a politician known
   from news coverage.
-- `general`: a name nearly every American picks up from school or everyday
-  life, such as a place, an ordinary first name or surname, a brand, a holiday,
-  or a figure from the history and literature taught in school.
+- `general`: a name nearly every American picks up from school or everyday life,
+  such as a place, an ordinary first name or surname, a brand, a holiday, or a
+  figure from the history and literature taught in school.
 - `none`: not a name. A name that is also an ordinary word, such as `turkey`,
   counts as `none`.
 
@@ -69,8 +69,8 @@ text, such as subtitles, news, books, and Wikipedia. A word that only one kind
 of text favors ranks low, as Wikipedia's markup and taxonomy terms do. The list
 stops at a Zipf frequency of 1, about once per 100 million words.
 
-- **Above Zipf 2**, about once per 10 million words: Claude Opus 5.5 rated
-  every candidate.
+- **Above Zipf 2**, about once per 10 million words: Claude Opus 5.5 rated every
+  candidate.
 - **Between Zipf 1 and 2**: Claude Haiku 5.5 first rated every candidate, with
   the same prompt. Opus then rated the words Haiku scored highly enough: a
   familiarity of 4 or more, or of 3 with a liveliness of 3 or more. Opus also
@@ -122,7 +122,7 @@ then a batch of words, one per line. Replies had to match this JSON schema:
 {
   "type": "object",
   "properties": {
-    "ratings": {"type": "array", "items": {"type": "string"}}
+    "ratings": { "type": "array", "items": { "type": "string" } }
   },
   "required": ["ratings"],
   "additionalProperties": false
