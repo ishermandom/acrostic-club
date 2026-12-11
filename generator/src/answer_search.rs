@@ -17,13 +17,15 @@ use std::time::{Duration, Instant};
 
 use acrostic_core::letter::{Letter, LetterMap, LetterSet};
 use anyhow::{Context, anyhow, bail};
-use highs::{ColProblem, HighsModelStatus, Row, Sense, SolvedModel};
+use highs::{ColProblem, HighsModelStatus, Sense, SolvedModel};
 use itertools::Itertools;
 
 use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::letter_placement::place_letters;
 use crate::puzzle::{Clue, Puzzle};
+use crate::subset_problem::Bound::Exactly;
+use crate::subset_problem::SubsetProblem;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
 // solve needed. A solve that runs out without answers counts as having none. Counting work rather
@@ -144,40 +146,25 @@ impl AnswerSearch {
     }
 }
 
-// Poses the choice of answers among `candidates` as an integer program: one yes-or-no column per
-// candidate, and rows that hold the chosen set to the puzzle's letters.
+// Poses the choice of answers among `candidates` as an integer program.
 fn build_problem(
     source_counts: LetterSet,
     quote_counts: LetterSet,
     candidates: &[&AnswerWord],
 ) -> ColProblem {
-    let mut problem = ColProblem::new();
+    let mut problem = SubsetProblem::new(candidates.iter().copied());
+
     // The answers' first letters are the source's letters, repeats included: the source AYNRAND
     // takes exactly two answers that start with A.
-    let mut initial_rows = LetterMap::<Option<Row>>::new();
     for (letter, count) in source_counts.iter().filter(|(_, count)| *count > 0) {
-        initial_rows[letter] = Some(problem.add_row(count as f64..=count as f64));
-    }
-    // The answers use each of the quote's letters exactly as often as the quote does.
-    let mut letter_rows = LetterMap::<Option<Row>>::new();
-    for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
-        letter_rows[letter] = Some(problem.add_row(count as f64..=count as f64));
+        problem.require_count(Exactly(count), |word| word.first_letter == letter);
     }
 
-    for word in candidates {
-        let initial_row = initial_rows[word.first_letter]
-            .expect("every candidate should start with a source letter");
-        let mut factors = vec![(initial_row, 1.0)];
-        for (letter, count) in word.letters.iter().filter(|(_, count)| *count > 0) {
-            let letter_row =
-                letter_rows[letter].expect("every candidate should fit within the quote's letters");
-            factors.push((letter_row, count as f64));
-        }
-        // A yes-or-no column whose cost is zero: every answer set that fits serves equally well, so
-        // the solver keeps the first set it finds.
-        problem.add_integer_column(0.0, 0..=1, factors);
+    // The answers use each of the quote's letters exactly as often as the quote does.
+    for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
+        problem.require_sum(Exactly(count), |word| word.letters[letter]);
     }
-    problem
+    problem.into_highs_problem()
 }
 
 // What one solve found.

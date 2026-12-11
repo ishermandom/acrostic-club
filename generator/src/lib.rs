@@ -32,6 +32,8 @@ pub mod search;
 pub mod site;
 pub mod string;
 pub mod subseq;
+#[cfg(feature = "highs")]
+pub mod subset_problem;
 pub mod trie;
 pub mod trie_table;
 pub mod turtle;
