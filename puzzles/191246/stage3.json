@@ -5,7 +5,7 @@
   "source_letters": "CONNIEWILLISBELLWETHER",
   "clues": [
     {
-      "clue_tag": "parts-whole",
+      "clue_tag": "some-assembly-requires",
       "answer": "components",
       "answer_letters": "COMPONENTS",
       "indices": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "clue_tag": "relative-scrooge-has",
+      "clue_tag": "hamlet-claudius",
       "answer": "nephew",
       "answer_letters": "NEPHEW",
       "indices": [
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "clue_tag": "focused-if-you",
+      "clue_tag": "thought-counts",
       "answer": "intent",
       "answer_letters": "INTENT",
       "indices": [
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "clue_tag": "english-port-harbored",
+      "clue_tag": "english-town-seen",
       "answer": "ipswich",
       "answer_letters": "IPSWICH",
       "indices": [
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "clue_tag": "vision-aids-often",
+      "clue_tag": "they-help-pupils",
       "answer": "lenses",
       "answer_letters": "LENSES",
       "indices": [
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "clue_tag": "like-bone-eggshell",
+      "clue_tag": "like-oyster-bone",
       "answer": "whitish",
       "answer_letters": "WHITISH",
       "indices": [
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "clue_tag": "measurement-quality-performance",
+      "clue_tag": "g-one",
       "answer": "rating",
       "answer_letters": "RATING",
       "indices": [

@@ -5,7 +5,7 @@
   "source_letters": "IRISBLAIREDARKFRAME",
   "clues": [
     {
-      "clue_tag": "ionian-isle-famous",
+      "clue_tag": "where-penelope-kept",
       "answer": "ithaca",
       "answer_letters": "ITHACA",
       "indices": [
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "clue_tag": "aerospace-giant-whose",
+      "clue_tag": "aero-company-blackbird",
       "answer": "lockheed",
       "answer_letters": "LOCKHEED",
       "indices": [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "clue_tag": "russian-name-thats",
+      "clue_tag": "russian-scientist-stranger",
       "answer": "alexei",
       "answer_letters": "ALEXEI",
       "indices": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "clue_tag": "send-off-finish",
+      "clue_tag": "story-front",
       "answer": "dispatch",
       "answer_letters": "DISPATCH",
       "indices": [
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "clue_tag": "counterattack-often-military",
+      "clue_tag": "answer-kind",
       "answer": "retaliation",
       "answer_letters": "RETALIATION",
       "indices": [
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "clue_tag": "dubai-tower-name",
+      "clue_tag": "name-attached-most",
       "answer": "khalifa",
       "answer_letters": "KHALIFA",
       "indices": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "clue_tag": "photographic-bursts",
+      "clue_tag": "pulls-out-briefly",
       "answer": "flashes",
       "answer_letters": "FLASHES",
       "indices": [
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "clue_tag": "system-where-steam",
+      "clue_tag": "lines-coaches",
       "answer": "railways",
       "answer_letters": "RAILWAYS",
       "indices": [
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "clue_tag": "truly-existing-occurring",
+      "clue_tag": "not-projected-budget",
       "answer": "actual",
       "answer_letters": "ACTUAL",
       "indices": [

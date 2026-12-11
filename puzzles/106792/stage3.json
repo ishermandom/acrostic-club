@@ -44,7 +44,7 @@
       ]
     },
     {
-      "clue_tag": "capacity-logical-thought",
+      "clue_tag": "something-see-listen",
       "answer": "reason",
       "answer_letters": "REASON",
       "indices": [
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "clue_tag": "chance-meetings-may",
+      "clue_tag": "they-may-be",
       "answer": "encounters",
       "answer_letters": "ENCOUNTERS",
       "indices": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "clue_tag": "period-voting-new",
+      "clue_tag": "running-event",
       "answer": "election",
       "answer_letters": "ELECTION",
       "indices": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "clue_tag": "exodus-departure",
+      "clue_tag": "willing",
       "answer": "leaving",
       "answer_letters": "LEAVING",
       "indices": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "clue_tag": "iranian-city-whose",
+      "clue_tag": "persian-city-whose",
       "answer": "isfahan",
       "answer_letters": "ISFAHAN",
       "indices": [
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "clue_tag": "crazed",
+      "clue_tag": "bananas-nuts-crackers",
       "answer": "insane",
       "answer_letters": "INSANE",
       "indices": [
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "clue_tag": "sitcoms-assistant-regional",
+      "clue_tag": "i-like-campaign",
       "answer": "dwight",
       "answer_letters": "DWIGHT",
       "indices": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "clue_tag": "famed-beatle-john",
+      "clue_tag": "dreamer-claimed-he",
       "answer": "lennon",
       "answer_letters": "LENNON",
       "indices": [
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "clue_tag": "name-splits-into",
+      "clue_tag": "name-sounds-like",
       "answer": "ellsworth",
       "answer_letters": "ELLSWORTH",
       "indices": [
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "clue_tag": "what-follows-love-jennifer",
+      "clue_tag": "what-comes-after",
       "answer": "hewitt",
       "answer_letters": "HEWITT",
       "indices": [

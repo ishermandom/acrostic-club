@@ -5,7 +5,7 @@
   "source_letters": "DANIKASTONEEDGEOFWILD",
   "clues": [
     {
-      "clue_tag": "sitcoms-assistant-regional",
+      "clue_tag": "i-like-campaign",
       "answer": "dwight",
       "answer_letters": "DWIGHT",
       "indices": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "clue_tag": "role-often-played",
+      "clue_tag": "first-person-often",
       "answer": "narrator",
       "answer_letters": "NARRATOR",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "hold-back-opposite",
+      "clue_tag": "keep-wallflower-against",
       "answer": "inhibit",
       "answer_letters": "INHIBIT",
       "indices": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "clue_tag": "rough-tumble-drinking",
+      "clue_tag": "scene-many-shots",
       "answer": "saloon",
       "answer_letters": "SALOON",
       "indices": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "clue_tag": "type-chemistry-focused",
+      "clue_tag": "like-some-chemistry",
       "answer": "organic",
       "answer_letters": "ORGANIC",
       "indices": [
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "clue_tag": "sources-charitable-gifts",
+      "clue_tag": "blood-types",
       "answer": "donors",
       "answer_letters": "DONORS",
       "indices": [
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "clue_tag": "fail-irish-political",
+      "clue_tag": "legendary-irish-warrior",
       "answer": "fianna",
       "answer_letters": "FIANNA",
       "indices": [

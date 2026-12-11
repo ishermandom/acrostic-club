@@ -32,7 +32,7 @@
       ]
     },
     {
-      "clue_tag": "measures-east-west",
+      "clue_tag": "degrees-separation-greenwich",
       "answer": "longitude",
       "answer_letters": "LONGITUDE",
       "indices": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "clue_tag": "manhattan-street-corner",
+      "clue_tag": "street-meeting-houston",
       "answer": "ludlow",
       "answer_letters": "LUDLOW",
       "indices": [
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "clue_tag": "surmised-possible-total",
+      "clue_tag": "like-some-arrival",
       "answer": "estimated",
       "answer_letters": "ESTIMATED",
       "indices": [
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "clue_tag": "deli-sandwich-corned",
+      "clue_tag": "deli-order-swiss",
       "answer": "reuben",
       "answer_letters": "REUBEN",
       "indices": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "clue_tag": "she-sat-whistler",
+      "clue_tag": "can-go-before",
       "answer": "mother",
       "answer_letters": "MOTHER",
       "indices": [
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "clue_tag": "juliuss-italian-variant",
+      "clue_tag": "julius-todays-romans",
       "answer": "giulio",
       "answer_letters": "GIULIO",
       "indices": [
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "clue_tag": "confirm-true",
+      "clue_tag": "do-more-than",
       "answer": "verify",
       "answer_letters": "VERIFY",
       "indices": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "clue_tag": "wellknown-name-among",
+      "clue_tag": "father-ismail-ishaq",
       "answer": "ibrahim",
       "answer_letters": "IBRAHIM",
       "indices": [
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "clue_tag": "scottish-island-group",
+      "clue_tag": "scottish-islands-whose",
       "answer": "orkney",
       "answer_letters": "ORKNEY",
       "indices": [

@@ -5,7 +5,7 @@
   "source_letters": "BANANAYOSHIMOTOKITCHEN",
   "clues": [
     {
-      "clue_tag": "considers-true",
+      "clue_tag": "credits",
       "answer": "believes",
       "answer_letters": "BELIEVES",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "reduce-pain-distress",
+      "clue_tag": "dull-ache",
       "answer": "alleviate",
       "answer_letters": "ALLEVIATE",
       "indices": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "clue_tag": "chamberlain-overlooked-evil",
+      "clue_tag": "longsuffering-longbottom",
       "answer": "neville",
       "answer_letters": "NEVILLE",
       "indices": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "clue_tag": "unvarying-without-exception",
+      "clue_tag": "how-often-customer",
       "answer": "always",
       "answer_letters": "ALWAYS",
       "indices": [
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "clue_tag": "partner-mrs-lovett",
+      "clue_tag": "todd-whose-shaves",
       "answer": "sweeney",
       "answer_letters": "SWEENEY",
       "indices": [
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "clue_tag": "don-got-clock",
+      "clue_tag": "jennifer-love-seen",
       "answer": "hewitt",
       "answer_letters": "HEWITT",
       "indices": [
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "clue_tag": "environments-where-administrative",
+      "clue_tag": "some-are-held",
       "answer": "offices",
       "answer_letters": "OFFICES",
       "indices": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "clue_tag": "slain-murder-mystery",
+      "clue_tag": "brought-house-down",
       "answer": "killed",
       "answer_letters": "KILLED",
       "indices": [
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "clue_tag": "english-port-harbored",
+      "clue_tag": "english-town-seen",
       "answer": "ipswich",
       "answer_letters": "IPSWICH",
       "indices": [
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "clue_tag": "votes-representative",
+      "clue_tag": "sends-house-say",
       "answer": "elects",
       "answer_letters": "ELECTS",
       "indices": [

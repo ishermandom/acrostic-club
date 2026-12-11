@@ -25,7 +25,7 @@
       ]
     },
     {
-      "clue_tag": "removed-close-association",
+      "clue_tag": "related-but-not",
       "answer": "estranged",
       "answer_letters": "ESTRANGED",
       "indices": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "clue_tag": "sheriff-forever-outfoxed",
+      "clue_tag": "sherwood-forest-neighbor",
       "answer": "nottingham",
       "answer_letters": "NOTTINGHAM",
       "indices": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "clue_tag": "still-getting-carded",
+      "clue_tag": "like-many-indiscretions",
       "answer": "youthful",
       "answer_letters": "YOUTHFUL",
       "indices": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "clue_tag": "fundamental-idea-modern",
+      "clue_tag": "theory-under-time",
       "answer": "relativity",
       "answer_letters": "RELATIVITY",
       "indices": [
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "clue_tag": "places-where-apples",
+      "clue_tag": "sources-jazz-galas",
       "answer": "orchards",
       "answer_letters": "ORCHARDS",
       "indices": [
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "clue_tag": "legislative-assembly-hindi",
+      "clue_tag": "legislation-hindi-thats",
       "answer": "vidhan",
       "answer_letters": "VIDHAN",
       "indices": [
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "clue_tag": "historic-canadian-city",
+      "clue_tag": "canadian-capital-closer",
       "answer": "halifax",
       "answer_letters": "HALIFAX",
       "indices": [
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "clue_tag": "east-tennessees-largest",
+      "clue_tag": "volunteers-home",
       "answer": "knoxville",
       "answer_letters": "KNOXVILLE",
       "indices": [
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "clue_tag": "toward-rivers-mouth",
+      "clue_tag": "toward-mouth",
       "answer": "downstream",
       "answer_letters": "DOWNSTREAM",
       "indices": [

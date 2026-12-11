@@ -35,7 +35,7 @@
       ]
     },
     {
-      "clue_tag": "wild-cat-rosettes",
+      "clue_tag": "wild-print",
       "answer": "leopard",
       "answer_letters": "LEOPARD",
       "indices": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "clue_tag": "arrange-troops-equipment",
+      "clue_tag": "send-out-soldiers",
       "answer": "deploy",
       "answer_letters": "DEPLOY",
       "indices": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "clue_tag": "not-just-summer",
+      "clue_tag": "no-offseason",
       "answer": "year-round",
       "answer_letters": "YEARROUND",
       "indices": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "clue_tag": "met-face-face",
+      "clue_tag": "bumped-into",
       "answer": "encountered",
       "answer_letters": "ENCOUNTERED",
       "indices": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "clue_tag": "group-specific-purpose",
+      "clue_tag": "outfit",
       "answer": "organization",
       "answer_letters": "ORGANIZATION",
       "indices": [

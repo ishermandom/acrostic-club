@@ -51,7 +51,7 @@
       ]
     },
     {
-      "clue_tag": "zone-surrounding-planet",
+      "clue_tag": "what-candlelit-bistro",
       "answer": "atmosphere",
       "answer_letters": "ATMOSPHERE",
       "indices": [
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "clue_tag": "supermarkets-top-banana",
+      "clue_tag": "top-banana-supermarket",
       "answer": "cavendish",
       "answer_letters": "CAVENDISH",
       "indices": [
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "clue_tag": "surname-thats-roughly",
+      "clue_tag": "most-common-vietnamese",
       "answer": "nguyễn",
       "answer_letters": "NGUYEN",
       "indices": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "clue_tag": "like-daniel-daylewis",
+      "clue_tag": "like-fdr-after",
       "answer": "three-time",
       "answer_letters": "THREETIME",
       "indices": [
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "clue_tag": "she-turns-up",
+      "clue_tag": "moss-found-set",
       "answer": "elisabeth",
       "answer_letters": "ELISABETH",
       "indices": [
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "clue_tag": "computers-goto-setting",
+      "clue_tag": "what-you-choose",
       "answer": "default",
       "answer_letters": "DEFAULT",
       "indices": [

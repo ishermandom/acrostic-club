@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "academic-talks",
+      "clue_tag": "campus-addresses",
       "answer": "lectures",
       "answer_letters": "LECTURES",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "proffering-advice-subtly",
+      "clue_tag": "smacking",
       "answer": "suggesting",
       "answer_letters": "SUGGESTING",
       "indices": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "clue_tag": "like-two-magi",
+      "clue_tag": "different-if-not",
       "answer": "otherwise",
       "answer_letters": "OTHERWISE",
       "indices": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "clue_tag": "tough-guy-partly",
+      "clue_tag": "chuck-kick",
       "answer": "norris",
       "answer_letters": "NORRIS",
       "indices": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "clue_tag": "finished-scenery",
+      "clue_tag": "forest-not-trees",
       "answer": "overview",
       "answer_letters": "OVERVIEW",
       "indices": [
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "clue_tag": "most-likely-get",
+      "clue_tag": "first-all",
       "answer": "earliest",
       "answer_letters": "EARLIEST",
       "indices": [
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "clue_tag": "pennsylvania-valley-spanning",
+      "clue_tag": "university-thats-part",
       "answer": "lehigh",
       "answer_letters": "LEHIGH",
       "indices": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "clue_tag": "spains-answer-tour",
+      "clue_tag": "spains-annual-spin",
       "answer": "vuelta",
       "answer_letters": "VUELTA",
       "indices": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "clue_tag": "singing-cowboy-tex",
+      "clue_tag": "sports-partner-square",
       "answer": "ritter",
       "answer_letters": "RITTER",
       "indices": [
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "clue_tag": "unit-correspondence",
+      "clue_tag": "spirits-counterpart-lawyer",
       "answer": "letter",
       "answer_letters": "LETTER",
       "indices": [
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "clue_tag": "name-follows-whoa",
+      "clue_tag": "worrywarts-name-proverbially",
       "answer": "nellie",
       "answer_letters": "NELLIE",
       "indices": [

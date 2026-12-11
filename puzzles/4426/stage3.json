@@ -20,7 +20,7 @@
       ]
     },
     {
-      "clue_tag": "focused-if-you",
+      "clue_tag": "thought-counts",
       "answer": "intent",
       "answer_letters": "INTENT",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "how-one-might",
+      "clue_tag": "barely-distance",
       "answer": "remotely",
       "answer_letters": "REMOTELY",
       "indices": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "clue_tag": "common-bengali-surname",
+      "clue_tag": "common-bengali-surname-sounds",
       "answer": "chowdhury",
       "answer_letters": "CHOWDHURY",
       "indices": [
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "clue_tag": "madrid-club-locate",
+      "clue_tag": "real-rival-madrid",
       "answer": "atlético",
       "answer_letters": "ATLETICO",
       "indices": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "clue_tag": "country-star-blake",
+      "clue_tag": "voice-coach-blake",
       "answer": "shelton",
       "answer_letters": "SHELTON",
       "indices": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "clue_tag": "act-making-something",
+      "clue_tag": "going-over-important",
       "answer": "highlighting",
       "answer_letters": "HIGHLIGHTING",
       "indices": [
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "clue_tag": "trade-ban-fittingly",
+      "clue_tag": "hold-news-story",
       "answer": "embargo",
       "answer_letters": "EMBARGO",
       "indices": [
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "clue_tag": "name-thats-evenly",
+      "clue_tag": "womans-name-belonged",
       "answer": "evelyn",
       "answer_letters": "EVELYN",
       "indices": [
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "clue_tag": "njs-capital-city",
+      "clue_tag": "target-famous-christmasnight",
       "answer": "trenton",
       "answer_letters": "TRENTON",
       "indices": [
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "clue_tag": "harm-split-two",
+      "clue_tag": "bad-break-one",
       "answer": "injury",
       "answer_letters": "INJURY",
       "indices": [

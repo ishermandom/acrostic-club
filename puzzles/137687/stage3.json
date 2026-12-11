@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "italian-township-seen",
+      "clue_tag": "italian-municipality-hit",
       "answer": "comune",
       "answer_letters": "COMUNE",
       "indices": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "clue_tag": "dramatist-whos-lionel",
+      "clue_tag": "playwright-seen-comforting",
       "answer": "o'neill",
       "answer_letters": "ONEILL",
       "indices": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "clue_tag": "like-good-cause",
+      "clue_tag": "like-opponent-youre",
       "answer": "worthy",
       "answer_letters": "WORTHY",
       "indices": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "clue_tag": "encouraged-increased-activity",
+      "clue_tag": "turned",
       "answer": "stimulated",
       "answer_letters": "STIMULATED",
       "indices": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "clue_tag": "all-come-look",
+      "clue_tag": "gone-plaid-spaceballs",
       "answer": "they've",
       "answer_letters": "THEYVE",
       "indices": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "clue_tag": "didnt-just-pay",
+      "clue_tag": "had-row",
       "answer": "fought",
       "answer_letters": "FOUGHT",
       "indices": [
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "clue_tag": "part-crown-decoration",
+      "clue_tag": "what-some-heard",
       "answer": "laurel",
       "answer_letters": "LAUREL",
       "indices": [
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "clue_tag": "includes-humans-apes",
+      "clue_tag": "archbishops-apes",
       "answer": "primates",
       "answer_letters": "PRIMATES",
       "indices": [
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "clue_tag": "guardians-game-integrity",
+      "clue_tag": "makes-calls-living",
       "answer": "referees",
       "answer_letters": "REFEREES",
       "indices": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "clue_tag": "sports-awards-shelf",
+      "clue_tag": "cups-kept-cases",
       "answer": "trophies",
       "answer_letters": "TROPHIES",
       "indices": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "clue_tag": "honorifics-such-mr",
+      "clue_tag": "theyre-books",
       "answer": "titles",
       "answer_letters": "TITLES",
       "indices": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "clue_tag": "english-port-harbored",
+      "clue_tag": "english-town-seen",
       "answer": "ipswich",
       "answer_letters": "IPSWICH",
       "indices": [
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "clue_tag": "combine-online",
+      "clue_tag": "come-out-ones",
       "answer": "emerge",
       "answer_letters": "EMERGE",
       "indices": [

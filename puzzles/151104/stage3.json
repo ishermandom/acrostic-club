@@ -5,7 +5,7 @@
   "source_letters": "COURTNEYMILANUNCLAIMED",
   "clues": [
     {
-      "clue_tag": "sung-expressions-support",
+      "clue_tag": "gregorian-numbers",
       "answer": "chants",
       "answer_letters": "CHANTS",
       "indices": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "everyone-else-found",
+      "clue_tag": "significant-ones-are",
       "answer": "others",
       "answer_letters": "OTHERS",
       "indices": [
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "clue_tag": "potential-winners-awaiting",
+      "clue_tag": "theyre-honored-just",
       "answer": "nominees",
       "answer_letters": "NOMINEES",
       "indices": [
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "clue_tag": "english-port-harbored",
+      "clue_tag": "english-town-seen",
       "answer": "ipswich",
       "answer_letters": "IPSWICH",
       "indices": [
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "clue_tag": "indian-metropolis-thats",
+      "clue_tag": "indian-city-whose",
       "answer": "ahmedabad",
       "answer_letters": "AHMEDABAD",
       "indices": [

@@ -5,7 +5,7 @@
   "source_letters": "MELODYLEEMOONGYPSY",
   "clues": [
     {
-      "clue_tag": "home-appliance-turntable",
+      "clue_tag": "appliance-born-melted",
       "answer": "microwave",
       "answer_letters": "MICROWAVE",
       "indices": [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "clue_tag": "tall-one-rocks",
+      "clue_tag": "where-keeper-always",
       "answer": "lighthouse",
       "answer_letters": "LIGHTHOUSE",
       "indices": [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "clue_tag": "books-filled-words",
+      "clue_tag": "spell-books",
       "answer": "dictionaries",
       "answer_letters": "DICTIONARIES",
       "indices": [
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "clue_tag": "onebeer-wonder",
+      "clue_tag": "easy-carry-one",
       "answer": "lightweight",
       "answer_letters": "LIGHTWEIGHT",
       "indices": [
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "clue_tag": "english-town-concealed",
+      "clue_tag": "boston-shopping-street",
       "answer": "newbury",
       "answer_letters": "NEWBURY",
       "indices": [
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "clue_tag": "used-reference-expenses",
+      "clue_tag": "opened-up-meeting",
       "answer": "shared",
       "answer_letters": "SHARED",
       "indices": [
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "clue_tag": "southern-chinese-province",
+      "clue_tag": "chinese-province-sounds",
       "answer": "yunnan",
       "answer_letters": "YUNNAN",
       "indices": [

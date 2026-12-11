@@ -5,7 +5,7 @@
   "source_letters": "AYNRANDATLASSHRUGGED",
   "clues": [
     {
-      "clue_tag": "common-american-surname",
+      "clue_tag": "mr-what-agent",
       "answer": "anderson",
       "answer_letters": "ANDERSON",
       "indices": [
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "clue_tag": "assessed-after-storm",
+      "clue_tag": "what-spin-doctor",
       "answer": "damage",
       "answer_letters": "DAMAGE",
       "indices": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "clue_tag": "they-take-things",
+      "clue_tag": "proverbially-thick-group",
       "answer": "thieves",
       "answer_letters": "THIEVES",
       "indices": [
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "clue_tag": "has-lid-often",
+      "clue_tag": "notebook-needs-charging",
       "answer": "laptop",
       "answer_letters": "LAPTOP",
       "indices": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "clue_tag": "dispensings-medicine-justice",
+      "clue_tag": "they-come-cabinets",
       "answer": "administration's",
       "answer_letters": "ADMINISTRATIONS",
       "indices": [
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "clue_tag": "like-nicest-giants",
+      "clue_tag": "how-dylan-thomas",
       "answer": "gentle",
       "answer_letters": "GENTLE",
       "indices": [
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "clue_tag": "combine-online",
+      "clue_tag": "come-out-ones",
       "answer": "emerge",
       "answer_letters": "EMERGE",
       "indices": [

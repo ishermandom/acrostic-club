@@ -5,7 +5,7 @@
   "source_letters": "ROSANNALEOUPINFLAMES",
   "clues": [
     {
-      "clue_tag": "one-calls-foul",
+      "clue_tag": "one-ring-isnt",
       "answer": "referee",
       "answer_letters": "REFEREE",
       "indices": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "clue_tag": "arranging-things-specific",
+      "clue_tag": "giving-server-instructions",
       "answer": "ordering",
       "answer_letters": "ORDERING",
       "indices": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "clue_tag": "olympic-city-whose",
+      "clue_tag": "japanese-olympic-city",
       "answer": "nagano",
       "answer_letters": "NAGANO",
       "indices": [
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "clue_tag": "maneuver-through-challenges",
+      "clue_tag": "follow-stars-say",
       "answer": "navigate",
       "answer_letters": "NAVIGATE",
       "indices": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "clue_tag": "pradesh-indian-state",
+      "clue_tag": "indian-region-found",
       "answer": "andhra",
       "answer_letters": "ANDHRA",
       "indices": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "clue_tag": "goddess-honored-diwali",
+      "clue_tag": "padma-tells-chefs",
       "answer": "lakshmi",
       "answer_letters": "LAKSHMI",
       "indices": [
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "clue_tag": "powers-internal-combustion",
+      "clue_tag": "mini-filler",
       "answer": "petrol",
       "answer_letters": "PETROL",
       "indices": [
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "clue_tag": "complied-directions",
+      "clue_tag": "wasnt-lost",
       "answer": "followed",
       "answer_letters": "FOLLOWED",
       "indices": [
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "clue_tag": "ice-age-creature",
+      "clue_tag": "beast-was-still",
       "answer": "mammoth",
       "answer_letters": "MAMMOTH",
       "indices": [
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "clue_tag": "triggered-event-reaction",
+      "clue_tag": "lit-fire-under",
       "answer": "sparked",
       "answer_letters": "SPARKED",
       "indices": [

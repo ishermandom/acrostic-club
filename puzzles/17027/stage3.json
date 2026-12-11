@@ -5,7 +5,7 @@
   "source_letters": "AVAGARDNERAVAMYSTORY",
   "clues": [
     {
-      "clue_tag": "movement-against-slavery",
+      "clue_tag": "formal-ending",
       "answer": "abolition",
       "answer_letters": "ABOLITION",
       "indices": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "clue_tag": "julio-italy",
+      "clue_tag": "julius-rome-today",
       "answer": "giulio",
       "answer_letters": "GIULIO",
       "indices": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "clue_tag": "science-celestial-bodies",
+      "clue_tag": "subject-goes-over",
       "answer": "astronomy",
       "answer_letters": "ASTRONOMY",
       "indices": [
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "clue_tag": "raphael-spaniards",
+      "clue_tag": "nadal-ruled-french",
       "answer": "rafael",
       "answer_letters": "RAFAEL",
       "indices": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "clue_tag": "characteristics-features",
+      "clue_tag": "chalks-up",
       "answer": "attributes",
       "answer_letters": "ATTRIBUTES",
       "indices": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "clue_tag": "jazzs-sarah-bluess",
+      "clue_tag": "stevie-ray-but",
       "answer": "vaughan",
       "answer_letters": "VAUGHAN",
       "indices": [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "clue_tag": "move-touch",
+      "clue_tag": "touch-feign",
       "answer": "affect",
       "answer_letters": "AFFECT",
       "indices": [
@@ -207,7 +207,7 @@
       ]
     },
     {
-      "clue_tag": "arabian-found-hear",
+      "clue_tag": "mocha-native",
       "answer": "yemeni",
       "answer_letters": "YEMENI",
       "indices": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "clue_tag": "like-cleaning-job",
+      "clue_tag": "missing-nothing",
       "answer": "thorough",
       "answer_letters": "THOROUGH",
       "indices": [
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "clue_tag": "indian-state-thats",
+      "clue_tag": "indian-state-picked",
       "answer": "odisha",
       "answer_letters": "ODISHA",
       "indices": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "clue_tag": "keeping-not-entire",
+      "clue_tag": "holding-companys-concern",
       "answer": "retention",
       "answer_letters": "RETENTION",
       "indices": [

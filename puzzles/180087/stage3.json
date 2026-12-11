@@ -5,7 +5,7 @@
   "source_letters": "LEAHRAEDERUNTEACHABLE",
   "clues": [
     {
-      "clue_tag": "eye-site",
+      "clue_tag": "capital-eye-tube",
       "answer": "london",
       "answer_letters": "LONDON",
       "indices": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "cultural-group-belonging",
+      "clue_tag": "background-information",
       "answer": "ethnicity",
       "answer_letters": "ETHNICITY",
       "indices": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "clue_tag": "striving-hit-mark",
+      "clue_tag": "lining-up-shot",
       "answer": "aiming",
       "answer_letters": "AIMING",
       "indices": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "clue_tag": "model-lauren-somewhat",
+      "clue_tag": "ef-made-people",
       "answer": "hutton",
       "answer_letters": "HUTTON",
       "indices": [
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "clue_tag": "beat",
+      "clue_tag": "like-gymnastics-ribbons",
       "answer": "rhythmic",
       "answer_letters": "RHYTHMIC",
       "indices": [
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "clue_tag": "i-like-campaign",
+      "clue_tag": "sitcoms-assistant-regional",
       "answer": "dwight",
       "answer_letters": "DWIGHT",
       "indices": [
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "clue_tag": "pushing-without-touching",
+      "clue_tag": "pressing-bit-our",
       "answer": "urging",
       "answer_letters": "URGING",
       "indices": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "clue_tag": "location-international-tennis",
+      "clue_tag": "festival-city-where",
       "answer": "newport",
       "answer_letters": "NEWPORT",
       "indices": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "clue_tag": "do-what-sorry",
+      "clue_tag": "do-paper-clips",
       "answer": "attach",
       "answer_letters": "ATTACH",
       "indices": [

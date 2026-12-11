@@ -33,7 +33,7 @@
       ]
     },
     {
-      "clue_tag": "floor-floor-plan",
+      "clue_tag": "qwerty-one",
       "answer": "layout",
       "answer_letters": "LAYOUT",
       "indices": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "clue_tag": "key-empowerment-education",
+      "clue_tag": "skill-youre-using",
       "answer": "literacy",
       "answer_letters": "LITERACY",
       "indices": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "clue_tag": "riders-ready-serve",
+      "clue_tag": "class-whose-service",
       "answer": "yeomanry",
       "answer_letters": "YEOMANRY",
       "indices": [
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "clue_tag": "home-shakespeares-globe",
+      "clue_tag": "globes-home",
       "answer": "southwark",
       "answer_letters": "SOUTHWARK",
       "indices": [

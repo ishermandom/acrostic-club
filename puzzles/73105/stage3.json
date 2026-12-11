@@ -5,7 +5,7 @@
   "source_letters": "EMDENNINGBOOMERANG",
   "clues": [
     {
-      "clue_tag": "what-placebo-isnt",
+      "clue_tag": "ability-work",
       "answer": "efficacy",
       "answer_letters": "EFFICACY",
       "indices": [
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "clue_tag": "theatrical-genre-emphasizing",
+      "clue_tag": "genre-mustachetwirling-villain",
       "answer": "melodrama",
       "answer_letters": "MELODRAMA",
       "indices": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "clue_tag": "target-scrooges-first",
+      "clue_tag": "one-good-reason",
       "answer": "nephew",
       "answer_letters": "NEPHEW",
       "indices": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "clue_tag": "located-west-coast",
+      "clue_tag": "irish-city-bay",
       "answer": "galway",
       "answer_letters": "GALWAY",
       "indices": [
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "clue_tag": "sanitary-facilities",
+      "clue_tag": "vanitys-place",
       "answer": "bathroom",
       "answer_letters": "BATHROOM",
       "indices": [
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "clue_tag": "windows-email-client",
+      "clue_tag": "can-be-sunny",
       "answer": "outlook",
       "answer_letters": "OUTLOOK",
       "indices": [
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "clue_tag": "spanish-surname-you",
+      "clue_tag": "grand-theft-nickname",
       "answer": "alvarado",
       "answer_letters": "ALVARADO",
       "indices": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "clue_tag": "even-so",
+      "clue_tag": "still",
       "answer": "nonetheless",
       "answer_letters": "NONETHELESS",
       "indices": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "clue_tag": "ontario-city-whose",
+      "clue_tag": "ontario-city-buried",
       "answer": "guelph",
       "answer_letters": "GUELPH",
       "indices": [

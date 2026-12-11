@@ -20,7 +20,7 @@
       ]
     },
     {
-      "clue_tag": "first-name-actress",
+      "clue_tag": "popular-girls-name",
       "answer": "ashley",
       "answer_letters": "ASHLEY",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "under-tutelage",
+      "clue_tag": "bound-learn-trade",
       "answer": "apprenticed",
       "answer_letters": "APPRENTICED",
       "indices": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "clue_tag": "model-lauren-somewhat",
+      "clue_tag": "ef-made-people",
       "answer": "hutton",
       "answer_letters": "HUTTON",
       "indices": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "clue_tag": "khrushchev-comes-unassembled",
+      "clue_tag": "first-name-un",
       "answer": "nikita",
       "answer_letters": "NIKITA",
       "indices": [
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "clue_tag": "historic-arab-dynasty",
+      "clue_tag": "dynasty-lost-damascus",
       "answer": "umayyad",
       "answer_letters": "UMAYYAD",
       "indices": [

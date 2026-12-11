@@ -5,7 +5,7 @@
   "source_letters": "ANDRESINCAODORINTA",
   "clues": [
     {
-      "clue_tag": "solutions-problems",
+      "clue_tag": "picks-up",
       "answer": "answers",
       "answer_letters": "ANSWERS",
       "indices": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "clue_tag": "unreal-after-rewiring",
+      "clue_tag": "ones-nerves",
       "answer": "neural",
       "answer_letters": "NEURAL",
       "indices": [
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "clue_tag": "railway-pioneer-whose",
+      "clue_tag": "novelist-gave-us",
       "answer": "stephenson",
       "answer_letters": "STEPHENSON",
       "indices": [
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "clue_tag": "ismails-father-quran",
+      "clue_tag": "father-ismail-ishaq",
       "answer": "ibrahim",
       "answer_letters": "IBRAHIM",
       "indices": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "clue_tag": "used-introduce-clarification",
+      "clue_tag": "word-ushering-specifics",
       "answer": "namely",
       "answer_letters": "NAMELY",
       "indices": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "clue_tag": "cape-cod-town",
+      "clue_tag": "house-rule-against",
       "answer": "chatham",
       "answer_letters": "CHATHAM",
       "indices": [
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "clue_tag": "bold-unreserved-expression",
+      "clue_tag": "generous-pieces-ones",
       "answer": "outspoken",
       "answer_letters": "OUTSPOKEN",
       "indices": [
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "clue_tag": "shaver-brand-needs",
+      "clue_tag": "brand-close-shave",
       "answer": "remington",
       "answer_letters": "REMINGTON",
       "indices": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "clue_tag": "bastard",
+      "clue_tag": "like-william-conqueror",
       "answer": "illegitimate",
       "answer_letters": "ILLEGITIMATE",
       "indices": [
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "clue_tag": "transition-phrase-often",
+      "clue_tag": "still",
       "answer": "nevertheless",
       "answer_letters": "NEVERTHELESS",
       "indices": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "clue_tag": "penny-purchases",
+      "clue_tag": "things-collect-before",
       "answer": "thoughts",
       "answer_letters": "THOUGHTS",
       "indices": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "clue_tag": "aberrations-observed-scientific",
+      "clue_tag": "things-flagged-lab",
       "answer": "abnormalities",
       "answer_letters": "ABNORMALITIES",
       "indices": [

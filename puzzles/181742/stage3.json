@@ -5,7 +5,7 @@
   "source_letters": "DEANKOONTZBROTHERODD",
   "clues": [
     {
-      "clue_tag": "extended-family-reign",
+      "clue_tag": "house-rule",
       "answer": "dynasty",
       "answer_letters": "DYNASTY",
       "indices": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "clue_tag": "gene-when-hes",
+      "clue_tag": "man-home-any",
       "answer": "eugene",
       "answer_letters": "EUGENE",
       "indices": [
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "clue_tag": "nagasakis-island-whose",
+      "clue_tag": "one-japans-big",
       "answer": "kyushu",
       "answer_letters": "KYUSHU",
       "indices": [
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "clue_tag": "island-capital-served",
+      "clue_tag": "capital-you-can",
       "answer": "nassau",
       "answer_letters": "NASSAU",
       "indices": [
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "clue_tag": "scholar-single-kingdom",
+      "clue_tag": "researcher-whose-subjects",
       "answer": "zoologist",
       "answer_letters": "ZOOLOGIST",
       "indices": [
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "clue_tag": "soccer-fans-game",
+      "clue_tag": "nicely-done",
       "answer": "beautiful",
       "answer_letters": "BEAUTIFUL",
       "indices": [
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "clue_tag": "pertaining-labor-employment",
+      "clue_tag": "like-surnames-cooper",
       "answer": "occupational",
       "answer_letters": "OCCUPATIONAL",
       "indices": [
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "clue_tag": "reaction-injustice",
+      "clue_tag": "be-madder-than",
       "answer": "outrage",
       "answer_letters": "OUTRAGE",
       "indices": [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "clue_tag": "computers-goto-setting",
+      "clue_tag": "stiff-bank",
       "answer": "default",
       "answer_letters": "DEFAULT",
       "indices": [

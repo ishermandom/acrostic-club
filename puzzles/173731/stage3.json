@@ -5,7 +5,7 @@
   "source_letters": "KARINAHALLEDARKHOUSE",
   "clues": [
     {
-      "clue_tag": "dubai-tower-name",
+      "clue_tag": "name-attached-most",
       "answer": "khalifa",
       "answer_letters": "KHALIFA",
       "indices": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "clue_tag": "draws-without-pencil",
+      "clue_tag": "does-what-opposites",
       "answer": "attracts",
       "answer_letters": "ATTRACTS",
       "indices": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "clue_tag": "organized-groups-such",
+      "clue_tag": "longtime-local-fixtures",
       "answer": "institutions",
       "answer_letters": "INSTITUTIONS",
       "indices": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "clue_tag": "english-city-thats",
+      "clue_tag": "english-city-despite",
       "answer": "norwich",
       "answer_letters": "NORWICH",
       "indices": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "clue_tag": "game-where-icing",
+      "clue_tag": "game-full-sticks",
       "answer": "hockey",
       "answer_letters": "HOCKEY",
       "indices": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "clue_tag": "mr-beans-portrayer",
+      "clue_tag": "hes-been-bean",
       "answer": "atkinson",
       "answer_letters": "ATKINSON",
       "indices": [
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "clue_tag": "fellow-hiding-gentle",
+      "clue_tag": "stanfords-first-name",
       "answer": "leland",
       "answer_letters": "LELAND",
       "indices": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "clue_tag": "good-feast-they",
+      "clue_tag": "what-fedup-person",
       "answer": "enough",
       "answer_letters": "ENOUGH",
       "indices": [
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "clue_tag": "ontario-city-starts",
+      "clue_tag": "british-lord-famously",
       "answer": "kitchener",
       "answer_letters": "KITCHENER",
       "indices": [
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "clue_tag": "citizen-country-known",
+      "clue_tag": "like-setting-last",
       "answer": "ugandan",
       "answer_letters": "UGANDAN",
       "indices": [

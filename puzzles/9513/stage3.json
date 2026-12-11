@@ -5,7 +5,7 @@
   "source_letters": "PHILIPDUKEOFEDINBURGH",
   "clues": [
     {
-      "clue_tag": "what-some-ministers",
+      "clue_tag": "stock-holder",
       "answer": "portfolio",
       "answer_letters": "PORTFOLIO",
       "indices": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "clue_tag": "complex-piece-artwork",
+      "clue_tag": "having-lots-moving",
       "answer": "intricate",
       "answer_letters": "INTRICATE",
       "indices": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "clue_tag": "put-map",
+      "clue_tag": "put-pin-perhaps",
       "answer": "locate",
       "answer_letters": "LOCATE",
       "indices": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "clue_tag": "where-tenyear-commute",
+      "clue_tag": "home-end-tenyear",
       "answer": "ithaca",
       "answer_letters": "ITHACA",
       "indices": [
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "clue_tag": "gave-instructions-orally",
+      "clue_tag": "composed-aloud",
       "answer": "dictated",
       "answer_letters": "DICTATED",
       "indices": [
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "clue_tag": "input-device-typing",
+      "clue_tag": "top-row-can",
       "answer": "keyboard",
       "answer_letters": "KEYBOARD",
       "indices": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "clue_tag": "prophecy-giver-delphi",
+      "clue_tag": "buffett-omaha",
       "answer": "oracle",
       "answer_letters": "ORACLE",
       "indices": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "clue_tag": "ukrainian-city-thats",
+      "clue_tag": "ukrainian-city-whose",
       "answer": "donetsk",
       "answer_letters": "DONETSK",
       "indices": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "clue_tag": "english-city-thats",
+      "clue_tag": "english-city-despite",
       "answer": "norwich",
       "answer_letters": "NORWICH",
       "indices": [
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "clue_tag": "protest-tactic-named",
+      "clue_tag": "not-buy-principle",
       "answer": "boycott",
       "answer_letters": "BOYCOTT",
       "indices": [
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "clue_tag": "dynasty-caliphs-ruled",
+      "clue_tag": "dynasty-lost-damascus",
       "answer": "umayyad",
       "answer_letters": "UMAYYAD",
       "indices": [
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "clue_tag": "serving-food-refreshments",
+      "clue_tag": "having-company",
       "answer": "hosting",
       "answer_letters": "HOSTING",
       "indices": [

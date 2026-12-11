@@ -5,7 +5,7 @@
   "source_letters": "VANNCHOWSHANGHAINOBODY",
   "clues": [
     {
-      "clue_tag": "person-suffers-something",
+      "clue_tag": "one-whos-been",
       "answer": "victim",
       "answer_letters": "VICTIM",
       "indices": [
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "gifts-you-cant",
+      "clue_tag": "cando-list",
       "answer": "abilities",
       "answer_letters": "ABILITIES",
       "indices": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "clue_tag": "name-follows-whoa",
+      "clue_tag": "worrywarts-name-proverbially",
       "answer": "nellie",
       "answer_letters": "NELLIE",
       "indices": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "clue_tag": "spanish-stronghold-localist",
+      "clue_tag": "castle-spain-quite",
       "answer": "castillo",
       "answer_letters": "CASTILLO",
       "indices": [
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "clue_tag": "oregon-river-whose",
+      "clue_tag": "fertile-valley-was",
       "answer": "willamette",
       "answer_letters": "WILLAMETTE",
       "indices": [
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "clue_tag": "simba-scar",
+      "clue_tag": "one-whom-bobs",
       "answer": "nephew",
       "answer_letters": "NEPHEW",
       "indices": [
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "clue_tag": "african-nation-thats",
+      "clue_tag": "country-all-but",
       "answer": "gambia",
       "answer_letters": "GAMBIA",
       "indices": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "clue_tag": "tradition-found-part",
+      "clue_tag": "prophetic-saying",
       "answer": "hadith",
       "answer_letters": "HADITH",
       "indices": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "clue_tag": "puts-gear",
+      "clue_tag": "theyre-often-put",
       "answer": "outfits",
       "answer_letters": "OUTFITS",
       "indices": [
@@ -288,7 +288,7 @@
       ]
     },
     {
-      "clue_tag": "pushed-down-rank",
+      "clue_tag": "busted",
       "answer": "demoted",
       "answer_letters": "DEMOTED",
       "indices": [
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "clue_tag": "tokyo-bay-naval",
+      "clue_tag": "japanese-naval-port",
       "answer": "yokosuka",
       "answer_letters": "YOKOSUKA",
       "indices": [

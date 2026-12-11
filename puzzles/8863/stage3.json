@@ -5,7 +5,7 @@
   "source_letters": "LISIHARRISONTHECLIQUE",
   "clues": [
     {
-      "clue_tag": "metal-powers-your",
+      "clue_tag": "number-three-table",
       "answer": "lithium",
       "answer_letters": "LITHIUM",
       "indices": [
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "clue_tag": "hold-back-opposite",
+      "clue_tag": "keep-wallflower-against",
       "answer": "inhibit",
       "answer_letters": "INHIBIT",
       "indices": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "clue_tag": "marine-predators-often",
+      "clue_tag": "fish-have-been",
       "answer": "sharks",
       "answer_letters": "SHARKS",
       "indices": [
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "clue_tag": "contact-information-communication",
+      "clue_tag": "speak",
       "answer": "address",
       "answer_letters": "ADDRESS",
       "indices": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "clue_tag": "pops-olivia-held",
+      "clue_tag": "pop-star-whose",
       "answer": "rodrigo",
       "answer_letters": "RODRIGO",
       "indices": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "clue_tag": "biblical-source-swords",
+      "clue_tag": "source-swords-into",
       "answer": "isaiah",
       "answer_letters": "ISAIAH",
       "indices": [
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "clue_tag": "ways-organizing-efforts",
+      "clue_tag": "winning-ways",
       "answer": "strategies",
       "answer_letters": "STRATEGIES",
       "indices": [
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "clue_tag": "game-where-icing",
+      "clue_tag": "game-full-sticks",
       "answer": "hockey",
       "answer_letters": "HOCKEY",
       "indices": [
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "clue_tag": "neither-after-losing",
+      "clue_tag": "can-be-pronounced",
       "answer": "either",
       "answer_letters": "EITHER",
       "indices": [
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "clue_tag": "broke-up-fight",
+      "clue_tag": "stopped-being-bystander",
       "answer": "intervened",
       "answer_letters": "INTERVENED",
       "indices": [
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "clue_tag": "mentioned-print",
+      "clue_tag": "borrowed-line",
       "answer": "quoted",
       "answer_letters": "QUOTED",
       "indices": [
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "clue_tag": "having-no-specific",
+      "clue_tag": "like-horse-america",
       "answer": "unnamed",
       "answer_letters": "UNNAMED",
       "indices": [

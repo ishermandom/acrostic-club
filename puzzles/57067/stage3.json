@@ -5,7 +5,7 @@
   "source_letters": "MIKEGAYLEDINNERFORTWO",
   "clues": [
     {
-      "clue_tag": "common-organic-substituent",
+      "clue_tag": "kind-alcohol-thats",
       "answer": "methyl",
       "answer_letters": "METHYL",
       "indices": [
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "clue_tag": "became-member-army",
+      "clue_tag": "serving-without-commission",
       "answer": "enlisted",
       "answer_letters": "ENLISTED",
       "indices": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "clue_tag": "rough-neighborhood-get",
+      "clue_tag": "venetian-coinage-certain",
       "answer": "ghetto",
       "answer_letters": "GHETTO",
       "indices": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "clue_tag": "crime-during-riots",
+      "clue_tag": "sacking",
       "answer": "looting",
       "answer_letters": "LOOTING",
       "indices": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "clue_tag": "where-one-rearranged",
+      "clue_tag": "fivestar-president",
       "answer": "eisenhower",
       "answer_letters": "EISENHOWER",
       "indices": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "clue_tag": "tucked",
+      "clue_tag": "like-splinter-war",
       "answer": "embedded",
       "answer_letters": "EMBEDDED",
       "indices": [
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "clue_tag": "progressive-direction",
+      "clue_tag": "lets-keep-moving",
       "answer": "onward",
       "answer_letters": "ONWARD",
       "indices": [
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "clue_tag": "penny-purchases",
+      "clue_tag": "things-collect-before",
       "answer": "thoughts",
       "answer_letters": "THOUGHTS",
       "indices": [
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "clue_tag": "like-eggshell-say",
+      "clue_tag": "creamy-more-less",
       "answer": "whitish",
       "answer_letters": "WHITISH",
       "indices": [

@@ -5,7 +5,7 @@
   "source_letters": "PHILPHILOSOFREECHENEY",
   "clues": [
     {
-      "clue_tag": "land-grazed-animals",
+      "clue_tag": "low-country",
       "answer": "pasture",
       "answer_letters": "PASTURE",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "pennsylvania-valley-spanning",
+      "clue_tag": "university-thats-part",
       "answer": "lehigh",
       "answer_letters": "LEHIGH",
       "indices": [
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "clue_tag": "md-do",
+      "clue_tag": "one-advised-heal",
       "answer": "physician",
       "answer_letters": "PHYSICIAN",
       "indices": [
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "clue_tag": "not-safe-health",
+      "clue_tag": "like-waste-you",
       "answer": "hazardous",
       "answer_letters": "HAZARDOUS",
       "indices": [
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "clue_tag": "text-etched-engraved",
+      "clue_tag": "inside-information-wedding",
       "answer": "inscription",
       "answer_letters": "INSCRIPTION",
       "indices": [
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "clue_tag": "how-shampoo-if",
+      "clue_tag": "how-snooze-button",
       "answer": "repeatedly",
       "answer_letters": "REPEATEDLY",
       "indices": [
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "clue_tag": "competitive-participations",
+      "clue_tag": "things-logged-blogged",
       "answer": "entries",
       "answer_letters": "ENTRIES",
       "indices": [
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "clue_tag": "mission-but-no",
+      "clue_tag": "not-money",
       "answer": "non-profit",
       "answer_letters": "NONPROFIT",
       "indices": [
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "clue_tag": "genius-comes-out",
+      "clue_tag": "way-go-sarcastic",
       "answer": "einstein",
       "answer_letters": "EINSTEIN",
       "indices": [

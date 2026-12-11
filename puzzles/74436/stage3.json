@@ -5,7 +5,7 @@
   "source_letters": "MOHSINHAMIDMOTHSMOKE",
   "clues": [
     {
-      "clue_tag": "encounter-assembly",
+      "clue_tag": "where-minutes-can",
       "answer": "meeting",
       "answer_letters": "MEETING",
       "indices": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "clue_tag": "typical-setting-wind",
+      "clue_tag": "lowlevel-summit",
       "answer": "hilltop",
       "answer_letters": "HILLTOP",
       "indices": [
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "clue_tag": "aspiring-learner",
+      "clue_tag": "one-many-subjects",
       "answer": "student",
       "answer_letters": "STUDENT",
       "indices": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "clue_tag": "wide-street-city",
+      "clue_tag": "something-explore",
       "answer": "avenue",
       "answer_letters": "AVENUE",
       "indices": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "clue_tag": "type-cereal-crop",
+      "clue_tag": "grain-thats-birds",
       "answer": "millet",
       "answer_letters": "MILLET",
       "indices": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "clue_tag": "like-peter-denier",
+      "clue_tag": "like-loser-whos",
       "answer": "three-time",
       "answer_letters": "THREETIME",
       "indices": [
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "clue_tag": "increased-degree-amplified",
+      "clue_tag": "like-suspense-music",
       "answer": "heightened",
       "answer_letters": "HEIGHTENED",
       "indices": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "clue_tag": "celestial-bodies-orbiting",
+      "clue_tag": "they-go-around",
       "answer": "satellites",
       "answer_letters": "SATELLITES",
       "indices": [
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "clue_tag": "site-longstanding-territorial",
+      "clue_tag": "disputed-region-gave",
       "answer": "kashmir",
       "answer_letters": "KASHMIR",
       "indices": [

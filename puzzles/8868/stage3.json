@@ -5,7 +5,7 @@
   "source_letters": "CARLHIAASENSTRIPTEASE",
   "clues": [
     {
-      "clue_tag": "common-bengali-surname",
+      "clue_tag": "common-bengali-surname-sounds",
       "answer": "chowdhury",
       "answer_letters": "CHOWDHURY",
       "indices": [
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "clue_tag": "change-slightly-improvement",
+      "clue_tag": "fiddle-seat-mirrors",
       "answer": "adjust",
       "answer_letters": "ADJUST",
       "indices": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "clue_tag": "pops-olivia-held",
+      "clue_tag": "pop-star-whose",
       "answer": "rodrigo",
       "answer_letters": "RODRIGO",
       "indices": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "clue_tag": "author-dune-series",
+      "clue_tag": "hoovers-handle",
       "answer": "herbert",
       "answer_letters": "HERBERT",
       "indices": [
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "clue_tag": "site-motorcycle-racing",
+      "clue_tag": "where-drivers-turn",
       "answer": "speedway",
       "answer_letters": "SPEEDWAY",
       "indices": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "clue_tag": "called-like-dough",
+      "clue_tag": "wanted-though-not",
       "answer": "needed",
       "answer_letters": "NEEDED",
       "indices": [
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "clue_tag": "german-name-hiding",
+      "clue_tag": "phil-full-frankfurt",
       "answer": "philipp",
       "answer_letters": "PHILIPP",
       "indices": [

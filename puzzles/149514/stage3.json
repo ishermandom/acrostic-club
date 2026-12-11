@@ -140,7 +140,7 @@
       ]
     },
     {
-      "clue_tag": "shown-have-role",
+      "clue_tag": "tied-job",
       "answer": "implicated",
       "answer_letters": "IMPLICATED",
       "indices": [
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "clue_tag": "island-getaway-tucked",
+      "clue_tag": "pearl-south-seas",
       "answer": "tahiti",
       "answer_letters": "TAHITI",
       "indices": [
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "clue_tag": "occupants-residence",
+      "clue_tag": "has-one-head",
       "answer": "household",
       "answer_letters": "HOUSEHOLD",
       "indices": [
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "clue_tag": "ahha-moment",
+      "clue_tag": "striking-remark",
       "answer": "eureka",
       "answer_letters": "EUREKA",
       "indices": [
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "clue_tag": "temporary-replacement",
+      "clue_tag": "fresh-legs-soccer",
       "answer": "substitute",
       "answer_letters": "SUBSTITUTE",
       "indices": [

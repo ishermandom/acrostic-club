@@ -18,7 +18,7 @@
       ]
     },
     {
-      "clue_tag": "legal-dispute-filed",
+      "clue_tag": "civil-matter-often",
       "answer": "lawsuit",
       "answer_letters": "LAWSUIT",
       "indices": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "clue_tag": "practice-some-sticking",
+      "clue_tag": "dolls-arent-playthings",
       "answer": "voodoo",
       "answer_letters": "VOODOO",
       "indices": [
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "clue_tag": "where-tenyear-commute",
+      "clue_tag": "home-end-tenyear",
       "answer": "ithaca",
       "answer_letters": "ITHACA",
       "indices": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "clue_tag": "like-biography-subject",
+      "clue_tag": "like-personnel-can",
       "answer": "authorized",
       "answer_letters": "AUTHORIZED",
       "indices": [
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "clue_tag": "made-current-new",
+      "clue_tag": "patched-say",
       "answer": "updated",
       "answer_letters": "UPDATED",
       "indices": [
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "clue_tag": "wrought-upon-victim",
+      "clue_tag": "visited-plague",
       "answer": "inflicted",
       "answer_letters": "INFLICTED",
       "indices": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "clue_tag": "grozny-native",
+      "clue_tag": "caucasian-quite-literally",
       "answer": "chechen",
       "answer_letters": "CHECHEN",
       "indices": [
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "clue_tag": "hot-ones-are",
+      "clue_tag": "they-often-have",
       "answer": "potatoes",
       "answer_letters": "POTATOES",
       "indices": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "clue_tag": "indian-metropolis-thats",
+      "clue_tag": "indian-city-whose",
       "answer": "ahmedabad",
       "answer_letters": "AHMEDABAD",
       "indices": [
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "clue_tag": "then-what-leading",
+      "clue_tag": "post",
       "answer": "thereafter",
       "answer_letters": "THEREAFTER",
       "indices": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "clue_tag": "spiky-mammal",
+      "clue_tag": "becomes-ball-when",
       "answer": "hedgehog",
       "answer_letters": "HEDGEHOG",
       "indices": [
