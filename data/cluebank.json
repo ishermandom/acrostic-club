@@ -13707,6 +13707,46 @@
         "familiarity": 4,
         "difficulty": 4
       }
+    },
+    {
+      "tag": "boy-terrible-horrible-no",
+      "text": "Boy with a terrible, horrible, no good, very bad day (var.)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "The beloved picture-book title brings Alexander to mind at once, and the (var.) tag plus the ten squares steer the solver to the Slavic spelling as letters arrive.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
+        ],
+        "familiarity": 5,
+        "difficulty": 2
+      }
+    },
+    {
+      "tag": "great-name-ancient",
+      "text": "Great name in ancient conquest (var.)",
+      "source": {
+        "model": "claude-fable-5-2"
+      },
+      "writer_note": "\"Great name\" reads as praise but literally points to Alexander the Great, with the tag signaling the Balkan spelling.",
+      "review": {
+        "reviewer": {
+          "model": "claude-opus-5-5"
+        },
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "two_senses"
+        ],
+        "familiarity": 6,
+        "difficulty": 3
+      }
     }
   ],
   "aleksandr": [
@@ -379929,7 +379969,7 @@
         },
         "verdict": "flat",
         "problems": [
-          "It is a straight gloss of the apostle, flagged as a variant spelling (as in the Douay Bible)."
+          "Plain biblical gloss, 'Judas's replacement apostle,' with only a variant tag; nothing else going on."
         ],
         "qualities": [],
         "familiarity": 3,
@@ -495414,11 +495454,12 @@
         "reviewer": {
           "model": "claude-opus-5-5"
         },
-        "verdict": "flat",
-        "problems": [
-          "The stock 'masked bandit' image with a variant tag adds nothing beyond the familiar gloss."
+        "verdict": "satisfying",
+        "problems": [],
+        "qualities": [
+          "elegance"
         ],
-        "familiarity": 5,
+        "familiarity": 7,
         "difficulty": 2
       }
     }
@@ -704295,7 +704336,13 @@
           "model": "claude-opus-5-5"
         },
         "verdict": "satisfying",
-        "problems": []
+        "problems": [],
+        "qualities": [
+          "aha",
+          "elegance"
+        ],
+        "familiarity": 5,
+        "difficulty": 4
       }
     },
     {
@@ -704311,9 +704358,11 @@
         },
         "verdict": "flat",
         "problems": [
-          "It's a plain gloss of 'zeroth' with a variant tag, and nothing beyond that."
+          "The ': Var.' tag after a colon reads like a dictionary entry, not a natural sentence.",
+          "It's just the plain definition: 'Before first, counting from zero.'"
         ],
-        "familiarity": 5,
+        "qualities": [],
+        "familiarity": 4,
         "difficulty": 3
       }
     }

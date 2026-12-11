@@ -51,8 +51,10 @@ is flawed, however clever it is.
   not GRACE; "Make a quick exit" is DUCK OUT, not DUCK; and "The cosmic speed
   limit" is the speed of light, not LIGHT.
 - **Exact letters:** the clue must lead to these letters. A spelling variant of
-  a name, such as STEVEN for STEPHEN, is a different answer. A clue that builds
-  the answer from letters must name the exact string it works on: "Cart, turned
+  a name, such as STEVEN for STEPHEN, is a different answer. A clue for a
+  variant must signal it, with "(var.)" or by naming the form, as "in Serbia"
+  does. The quotation's letters then settle the spelling. A clue that builds the
+  answer from letters must name the exact string it works on: "Cart, turned
   back" can't clue YARD, since C-A-R-T reversed is TRAC, and only DRAY reversed
   gives YARD.
 - **True:** every factual claim must hold. A baker's dozen is thirteen, so
