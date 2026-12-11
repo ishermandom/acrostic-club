@@ -1,9 +1,10 @@
-// Tests for `place_letters`: spreading each answer's letters across distinct quote words.
+// Tests for `letter_placement`: spreading each answer's letters across distinct quote words.
 #![cfg(feature = "highs")]
 
 use std::collections::HashSet;
 
-use acrostic_generator::letter_placement::place_letters;
+use acrostic_core::letter::LetterSet;
+use acrostic_generator::letter_placement::{most_copies_in_one_word, place_letters};
 
 // The index of the quote word that holds each cell of `quote_letters`.
 fn word_of_each_cell(quote_letters: &str) -> Vec<usize> {
@@ -62,6 +63,15 @@ fn a_quote_word_that_one_answer_must_crowd_is_counted() {
         place_letters(&["fuzz", "ed"], "FUZZED").expect("the letters should be placeable");
 
     assert_eq!(placement.crowded_letter_count, 4);
+}
+
+#[test]
+fn each_letter_counts_its_most_copies_in_one_quote_word() {
+    // The hyphen splits FUZZ-Z into two words, so Z counts the two copies in FUZZ rather than
+    // three, and every other letter counts one.
+    let most_copies = most_copies_in_one_word("FUZZ-Z ZEN");
+
+    assert_eq!(most_copies, LetterSet::from_str("FUZZEN"));
 }
 
 #[test]
