@@ -2,7 +2,7 @@
 #![cfg(feature = "highs")]
 
 use acrostic_generator::highs_solver::{has_solution, make_deterministic, whole_number};
-use acrostic_generator::subset_problem::Bound::{AtLeast, AtMost, Between, Exactly};
+use acrostic_generator::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use acrostic_generator::subset_problem::SubsetProblem;
 use highs::Sense;
 

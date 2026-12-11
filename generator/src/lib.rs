@@ -17,6 +17,8 @@ pub mod conflict_set;
 pub mod dict;
 #[cfg(feature = "highs")]
 pub mod highs_solver;
+#[cfg(feature = "highs")]
+pub mod integer_program;
 pub mod joined_words;
 pub mod lemma;
 #[cfg(feature = "highs")]

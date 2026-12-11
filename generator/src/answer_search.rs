@@ -24,9 +24,9 @@ use itertools::Itertools;
 
 use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
+use crate::integer_program::Bound::{AtLeast, AtMost, Exactly};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
-use crate::subset_problem::Bound::{AtLeast, AtMost, Exactly};
 use crate::subset_problem::SubsetProblem;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
