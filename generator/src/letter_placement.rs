@@ -7,18 +7,19 @@
 // letter of the same answer.
 //
 // The placement is a small integer program. Spreading depends only on which word each letter lands
-// in, not which of the word's cells, so the program decides only how many copies of each letter
-// each answer puts into each quote word. Where two answers put the same letter into one word, the
-// word's cells holding it go to them left to right, in the order the answers are given. A solver
-// can't see which cells share a letter, so that order gives nothing away.
+// in, not which of the word's cells, so the program decides only each answer's share of each quote
+// word's copies of each letter: how many of them the answer fills. Where two answers put the same
+// letter into one word, the word's cells holding it go to them left to right, in the order the
+// answers are given. Someone solving the puzzle can't see which cells hold the same letter, so that
+// order gives nothing away.
 
 use std::collections::{BTreeMap, HashSet, VecDeque};
 
 use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::{Context, bail};
-use highs::{ColProblem, Row, Sense};
 
-use crate::highs_solver::{has_solution, make_deterministic, whole_number};
+use crate::integer_program::Bound::{Between, Exactly};
+use crate::integer_program::{IntegerProgram, Solution, Variable};
 
 // Where `place_letters` put each answer's letters.
 pub struct Placement {
@@ -37,15 +38,15 @@ struct QuoteCell {
     letter: Letter,
 }
 
-// One of the program's variables: how many copies of `letter` the answer numbered `answer` puts
-// into the quote word numbered `word`.
+// The copies of `letter` that the answer numbered `answer` puts into the quote word numbered
+// `word`. For the answers FUZZ and ED and the quote FUZZED, FUZZ's share of FUZZED's Z's holds both
+// of them.
 struct Share {
     answer: usize,
     word: usize,
     letter: Letter,
-    // The most copies the share can hold: the smaller of the answer's and the word's counts of
-    // `letter`.
-    most: usize,
+    // The variable for how many copies the share holds.
+    copies: Variable,
 }
 
 // Places the letters of `answers` into the cells of `quote_letters`, spreading each answer across
@@ -66,28 +67,25 @@ pub fn place_letters(answers: &[&str], quote_letters: &str) -> anyhow::Result<Pl
     let quote_total = word_counts
         .iter()
         .fold(LetterSet::new(), |total, counts| total + *counts);
+    // The requirements come from the shares, so a letter that no quote word holds would get no
+    // requirement and fail only later, when dealing cells. Comparing the totals reports it plainly.
     if answer_total != quote_total {
         bail!("the answers' letters {answer_total:?} differ from the quote's {quote_total:?}");
     }
 
-    let shares = list_shares(&answer_counts, &word_counts);
-    let problem = build_program(&shares, &answer_counts, &word_counts);
-    let mut model = problem.optimise(Sense::Minimise);
-    make_deterministic(&mut model);
-    let solved = model.solve();
-    if !has_solution(&solved) {
-        bail!(
-            "the solver found no placement of the answers' letters: {:?}",
-            solved.status()
-        );
-    }
-    let solution = solved.get_solution();
-    // `build_program` puts the shares' columns first and the crowded counts' columns after them.
-    let (share_values, crowded_values) = solution.columns().split_at(shares.len());
-    let share_counts: Vec<usize> = share_values.iter().copied().map(whole_number).collect();
-    let crowded_letter_count = crowded_values.iter().copied().map(whole_number).sum();
+    let mut program = IntegerProgram::new();
+    let shares = add_shares(&mut program, &answer_counts, &word_counts);
+    require_every_letter_placed(&mut program, &shares, &answer_counts, &word_counts);
+    let crowded_counts = add_crowded_counts(&mut program, &shares);
+    let solution = program
+        .solve()
+        .context("while placing the answers' letters")?;
+    let crowded_letter_count = crowded_counts
+        .iter()
+        .map(|&crowded_count| solution.value(crowded_count))
+        .sum();
 
-    let indices = deal_cells(answers, &quote_words, &shares, &share_counts)?;
+    let indices = deal_cells(answers, &quote_words, &shares, &solution)?;
     Ok(Placement {
         indices,
         crowded_letter_count,
@@ -135,20 +133,29 @@ fn count_word_letters(quote_words: &[Vec<QuoteCell>]) -> Vec<LetterSet> {
         .collect()
 }
 
-// The program's variables: a share for each answer, quote word, and letter that the answer and the
-// word both hold, listed by answer, then word, then letter.
-fn list_shares(answer_counts: &[LetterSet], word_counts: &[LetterSet]) -> Vec<Share> {
+// Adds a share to `program` for each answer, quote word, and letter that the answer and the word
+// both hold, and returns the shares in order of answer, then word, then letter.
+fn add_shares(
+    program: &mut IntegerProgram,
+    answer_counts: &[LetterSet],
+    word_counts: &[LetterSet],
+) -> Vec<Share> {
+    // Placing a letter costs nothing: the solver weighs only crowded letters.
+    let placing_cost = 0.0;
     let mut shares = vec![];
     for (answer, answer_count) in answer_counts.iter().enumerate() {
         for (word, word_count) in word_counts.iter().enumerate() {
             for (letter, count) in answer_count.iter() {
+                // A share holds at most the smaller of the answer's and the word's copies of the
+                // letter.
                 let most = count.min(word_count[letter] as usize);
                 if most > 0 {
+                    let copies = program.add_variable(Between(0, most), placing_cost);
                     shares.push(Share {
                         answer,
                         word,
                         letter,
-                        most,
+                        copies,
                     });
                 }
             }
@@ -157,82 +164,64 @@ fn list_shares(answer_counts: &[LetterSet], word_counts: &[LetterSet]) -> Vec<Sh
     shares
 }
 
-// Poses the placement as an integer program over `shares`:
-//
-// - Each answer places every copy of each of its letters: its shares of a letter add up to its
-//   count of that letter.
-// - Each quote word receives every copy of each of its letters: the shares of a letter in the word
-//   add up to the word's count of that letter.
-// - An answer's letters in a quote word beyond its first count as crowded: for each answer and
-//   word, the answer's shares in the word add up to at most 1 plus its crowded count there.
-// - Each crowded letter costs 1 and the program minimizes the cost, so it crowds as few letters as
-//   it can.
-//
-// The program's columns are the shares, in order, followed by a crowded count for each answer and
-// quote word that hold a letter in common.
-fn build_program(
+// Requires the shares to account for every letter of the answers and of the quote.
+fn require_every_letter_placed(
+    program: &mut IntegerProgram,
     shares: &[Share],
     answer_counts: &[LetterSet],
     word_counts: &[LetterSet],
-) -> ColProblem {
-    let mut problem = ColProblem::new();
-    let answer_rows = add_count_rows(&mut problem, answer_counts);
-    let word_rows = add_count_rows(&mut problem, word_counts);
-    let mut crowding_rows: BTreeMap<(usize, usize), Row> = BTreeMap::new();
-    for share in shares {
-        crowding_rows
-            .entry((share.answer, share.word))
-            .or_insert_with(|| problem.add_row(..=1.0));
+) {
+    // Each answer places every copy of each of its letters.
+    for ((answer, letter), copies) in copies_by(shares, |share| (share.answer, share.letter)) {
+        program.require_sum(Exactly(answer_counts[answer][letter].into()), copies);
     }
 
-    for share in shares {
-        let factors = [
-            (answer_rows[&(share.answer, share.letter)], 1.0),
-            (word_rows[&(share.word, share.letter)], 1.0),
-            (crowding_rows[&(share.answer, share.word)], 1.0),
-        ];
-        problem.add_integer_column(0.0, 0..=share.most as i32, factors);
+    // Each quote word receives every copy of each of its letters.
+    for ((word, letter), copies) in copies_by(shares, |share| (share.word, share.letter)) {
+        program.require_sum(Exactly(word_counts[word][letter].into()), copies);
     }
-    for row in crowding_rows.values() {
-        problem.add_integer_column(1.0, 0.., [(*row, -1.0)]);
-    }
-    problem
 }
 
-// Adds a row for each letter of each item in `counts`, an answer or a quote word, that holds the
-// item's shares of the letter to the item's count of it. Returns the rows by the item's position in
-// `counts` and the letter.
-fn add_count_rows(
-    problem: &mut ColProblem,
-    counts: &[LetterSet],
-) -> BTreeMap<(usize, Letter), Row> {
-    let mut rows = BTreeMap::new();
-    for (position, letter_counts) in counts.iter().enumerate() {
-        for (letter, count) in letter_counts.iter().filter(|(_, count)| *count > 0) {
-            rows.insert(
-                (position, letter),
-                problem.add_row(count as f64..=count as f64),
-            );
-        }
+// Adds a crowded count to `program` for each answer and quote word that hold a letter in common,
+// and returns them. A crowded count is how many of the answer's letters in the word go beyond the
+// first, as FUZZ crowds three letters into FUZZED. Each crowded letter costs 1, and the solver
+// minimizes the cost, so it crowds as few letters as it can.
+fn add_crowded_counts(program: &mut IntegerProgram, shares: &[Share]) -> Vec<Variable> {
+    let crowding_cost = 1.0;
+    copies_by(shares, |share| (share.answer, share.word))
+        .into_values()
+        .map(|copies| program.penalize_excess(copies, 1, crowding_cost))
+        .collect()
+}
+
+// Each share's copies, grouped by the share's `key` in order of key.
+fn copies_by<Key: Ord>(
+    shares: &[Share],
+    key: impl Fn(&Share) -> Key,
+) -> BTreeMap<Key, Vec<Variable>> {
+    let mut groups: BTreeMap<Key, Vec<Variable>> = BTreeMap::new();
+    for share in shares {
+        groups.entry(key(share)).or_default().push(share.copies);
     }
-    rows
+    groups
 }
 
 // Hands out each quote word's cells to the answers that place letters there, and returns each
-// answer's cells in spelling order. `share_counts[i]` is how many copies of its letter `shares[i]`
-// places. The shares come in answer order, so where two answers put the same letter into one word,
-// the earlier answer takes the leftmost cell.
+// answer's cells in spelling order. `solution` says how many copies each of `shares` holds. The
+// shares come in answer order, so where two answers put the same letter into one word, the earlier
+// answer takes the leftmost cell.
 fn deal_cells(
     answers: &[&str],
     quote_words: &[Vec<QuoteCell>],
     shares: &[Share],
-    share_counts: &[usize],
+    solution: &Solution,
 ) -> anyhow::Result<Vec<Vec<usize>>> {
     // Each answer's cells for each of its letters, in the order dealt.
     let mut cells_by_answer: Vec<BTreeMap<Letter, VecDeque<usize>>> =
         vec![BTreeMap::new(); answers.len()];
     let mut dealt_cells = HashSet::new();
-    for (share, &count) in shares.iter().zip(share_counts) {
+    for share in shares {
+        let count = solution.value(share.copies);
         let cells: Vec<usize> = quote_words[share.word]
             .iter()
             .filter(|cell| cell.letter == share.letter && !dealt_cells.contains(&cell.index))
