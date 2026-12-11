@@ -301,27 +301,26 @@ fn place_answers(
     source: &[Letter],
     quote_letters: &str,
 ) -> anyhow::Result<AnswerChoice> {
-    let answers = order_by_source(chosen.iter().map(|&index| candidates[index]), source)?;
-    let answer_words: Vec<&str> = answers.iter().map(|word| word.word.as_str()).collect();
+    let answers = order_by_source(chosen, candidates, source)?;
+    let answer_words: Vec<&str> = answers.iter().map(String::as_str).collect();
     let placement = place_letters(&answer_words, quote_letters)?;
     Ok(AnswerChoice {
-        answers: answer_words
-            .iter()
-            .map(|word| word.to_string())
-            .zip(placement.indices)
-            .collect(),
+        answers: answers.into_iter().zip(placement.indices).collect(),
         crowded_letter_count: placement.crowded_letter_count,
     })
 }
 
-// Arranges `chosen` answers to follow the source's letters, so that answer `i` starts with source
-// letter `i`.
-fn order_by_source<'a>(
-    chosen: impl IntoIterator<Item = &'a AnswerWord>,
+// The words of the answers that `chosen` picks from `candidates`, arranged to follow the source's
+// letters, so that answer `i` starts with source letter `i`. `chosen` holds indices into
+// `candidates`.
+fn order_by_source(
+    chosen: &[usize],
+    candidates: &[&AnswerWord],
     source: &[Letter],
-) -> anyhow::Result<Vec<&'a AnswerWord>> {
+) -> anyhow::Result<Vec<String>> {
     let mut by_first_letter = LetterMap::<VecDeque<&AnswerWord>>::new();
-    for word in chosen {
+    for &index in chosen {
+        let word = candidates[index];
         by_first_letter[word.first_letter].push_back(word);
     }
     source
@@ -329,6 +328,7 @@ fn order_by_source<'a>(
         .map(|letter| {
             by_first_letter[*letter]
                 .pop_front()
+                .map(|word| word.word.clone())
                 .with_context(|| format!("no chosen answer is left to start with {letter}"))
         })
         .collect()
