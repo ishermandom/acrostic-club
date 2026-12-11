@@ -163,3 +163,31 @@ fn the_answers_leave_room_to_spread_when_any_answers_do() {
     assert_eq!(answers_of(&choice), ["azd", "czb"]);
     assert_eq!(choice.crowded_letter_count, 0);
 }
+
+#[test]
+fn retries_find_answers_that_spread_after_three_crowded_sets() {
+    // Only ADE and CBF put each answer's letters into distinct quote words. The other three answer
+    // sets crowd, so the retries reach ADE and CBF in whatever order the search finds the sets.
+    let search = build_search(&["ab", "cdef", "ae", "cbdf", "adef", "cb", "ade", "cbf"]);
+
+    let choice = search
+        .choose_answers(&build_puzzle("AB CD EF", "AC"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["ade", "cbf"]);
+    assert_eq!(choice.crowded_letter_count, 0);
+}
+
+#[test]
+fn the_least_crowded_answers_are_kept_when_no_retry_spreads_them() {
+    // AB and CDEF crowd 3 letters, and AE and CBDF crowd 1. The search keeps AE and CBDF in
+    // whatever order it finds the two sets.
+    let search = build_search(&["ab", "cdef", "ae", "cbdf"]);
+
+    let choice = search
+        .choose_answers(&build_puzzle("AB CD EF", "AC"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["ae", "cbdf"]);
+    assert_eq!(choice.crowded_letter_count, 1);
+}
