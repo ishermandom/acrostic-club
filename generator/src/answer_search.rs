@@ -1,17 +1,19 @@
 // Stage 2's answer search by integer programming with HiGHS. For each puzzle, the solver chooses
 // one answer per letter of the source, each starting with that letter, so that together the answers
-// use every letter of the quote exactly once. The answers' letters are then placed across distinct
-// quote words.
+// use every letter of the quote exactly once. The answers also follow familiarity and liveliness
+// rating distributions that roughly match those of New York Times acrostics.
 //
-// Unlike a local search such as the annealing search, integer programming can prove that no answers
-// fit a puzzle, rather than only failing to find them.
+// Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
+// than merely failing to find them. When no answers match a puzzle's rating distributions closely,
+// the search progressively loosens the match.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
 // out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
 // possible, the chosen answers must at least naively leave room to spread each word's copies of a
 // letter. When the chosen answers' letters crowd anyway, the search is retried.
 
-use std::collections::{HashSet, VecDeque};
+use std::collections::{BTreeMap, HashSet, VecDeque};
+use std::fmt;
 use std::sync::Arc;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::thread;
@@ -21,10 +23,13 @@ use acrostic_core::letter::{Letter, LetterMap, LetterSet};
 use anyhow::{Context, anyhow, bail};
 use highs::{ColProblem, HighsModelStatus, Sense, SolvedModel};
 use itertools::Itertools;
+use rand::seq::SliceRandom;
+use rand::{Rng, SeedableRng};
+use rand_xorshift::XorShiftRng;
 
 use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
-use crate::integer_program::Bound::{AtLeast, AtMost, Exactly};
+use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
 use crate::subset_problem::SubsetProblem;
@@ -45,6 +50,140 @@ const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
 // every answer set it already chose. Requiring room to spread leaves few puzzles that need a retry,
 // so the retries cost little.
 const PLACEMENT_RETRIES: usize = 3;
+
+// The share of New York Times acrostic answers at one rating.
+struct RatingShare {
+    rating: u8,
+    share: f64,
+}
+
+// How often each liveliness rating occurs among New York Times acrostic answers: 34.5% of them rate
+// 5, for example. Each puzzle uses these shares to draw how many of its answers should take each
+// rating, so that plain answers carry most of a puzzle and an occasional very lively one stands
+// out.
+#[rustfmt::skip]
+const LIVELINESS_SHARES: [RatingShare; 5] = [
+    RatingShare { rating: 3, share: 0.116 },
+    RatingShare { rating: 4, share: 0.291 },
+    RatingShare { rating: 5, share: 0.345 },
+    RatingShare { rating: 6, share: 0.227 },
+    RatingShare { rating: 7, share: 0.021 },
+];
+
+// The same for familiarity.
+#[rustfmt::skip]
+const FAMILIARITY_SHARES: [RatingShare; 5] = [
+    RatingShare { rating: 3, share: 0.08 },
+    RatingShare { rating: 4, share: 0.13 },
+    RatingShare { rating: 5, share: 0.26 },
+    RatingShare { rating: 6, share: 0.35 },
+    RatingShare { rating: 7, share: 0.18 },
+];
+
+// How many of a puzzle's answers should take each familiarity rating and each liveliness rating,
+// drawn for the puzzle from the shares above. For 20 answers, the liveliness targets might read
+// `{3: 2, 4: 6, 5: 7, 6: 5, 7: 0}`: two answers rated 3, six rated 4, and so on.
+#[derive(Debug, PartialEq, Eq, Hash)]
+pub struct RatingTargets {
+    pub liveliness: BTreeMap<u8, usize>,
+    pub familiarity: BTreeMap<u8, usize>,
+}
+
+impl RatingTargets {
+    // Draws the targets for a puzzle of `answer_count` answers. The puzzle's number seeds the draw,
+    // so the puzzle draws the same targets on every run.
+    pub fn draw(puzzle_number: usize, answer_count: usize) -> Self {
+        let mut rng = XorShiftRng::seed_from_u64(puzzle_number as u64);
+        Self {
+            liveliness: draw_rating_targets(&mut rng, &LIVELINESS_SHARES, answer_count),
+            familiarity: draw_rating_targets(&mut rng, &FAMILIARITY_SHARES, answer_count),
+        }
+    }
+}
+
+// Draws a rating for each of `answer_count` answers, weighted by `shares`, and counts how many
+// answers drew each rating. A rating that no answer drew keeps a target of 0, which limits how many
+// answers may take it.
+fn draw_rating_targets(
+    rng: &mut impl Rng,
+    shares: &[RatingShare],
+    answer_count: usize,
+) -> BTreeMap<u8, usize> {
+    let mut targets: BTreeMap<u8, usize> = shares.iter().map(|entry| (entry.rating, 0)).collect();
+    for _ in 0..answer_count {
+        let drawn = shares
+            .choose_weighted(rng, |entry| entry.share)
+            .expect("the shares should be positive");
+        let target = targets
+            .get_mut(&drawn.rating)
+            .expect("the targets should hold every rating in `shares`");
+        *target += 1;
+    }
+    targets
+}
+
+// How far the number of answers at each rating may stray from its rating target. At `Within(1)`, a
+// target of 5 answers allows 4 to 6.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CountRange {
+    // The number of answers at each rating lies within this many of its target.
+    Within(usize),
+    // Any number of answers may take each rating: the rating targets are ignored, as a fallback.
+    Unbounded,
+}
+
+// The count ranges in the order the search tries them, progressively wider. The last ignores the
+// rating targets entirely, as a fallback.
+const COUNT_RANGES: [CountRange; 4] = [
+    CountRange::Within(1),
+    CountRange::Within(2),
+    CountRange::Within(3),
+    CountRange::Unbounded,
+];
+
+impl fmt::Display for CountRange {
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            CountRange::Within(range) => {
+                write!(formatter, "rating counts within {range} of their targets")
+            }
+            CountRange::Unbounded => write!(formatter, "rating targets ignored"),
+        }
+    }
+}
+
+// One step of the search: whether the answers must leave room to spread their letters, and how far
+// they may stray from their rating targets.
+#[derive(Clone, Copy, Debug)]
+struct SearchStep {
+    requires_room_to_spread: bool,
+    count_range: CountRange,
+}
+
+impl fmt::Display for SearchStep {
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        let spreading = if self.requires_room_to_spread {
+            "room to spread required"
+        } else {
+            "room to spread not required"
+        };
+        write!(formatter, "{}, {spreading}", self.count_range)
+    }
+}
+
+// The steps in the order the search tries them: every count range with room to spread, then every
+// count range without it. A puzzle widens its count ranges before it gives up room to spread:
+// crowded letters are a flaw that solvers see, while missing a rating target by 2 or 3 answers is
+// hardly noticeable.
+fn search_steps() -> impl Iterator<Item = SearchStep> {
+    [true, false]
+        .into_iter()
+        .cartesian_product(COUNT_RANGES)
+        .map(|(requires_room_to_spread, count_range)| SearchStep {
+            requires_room_to_spread,
+            count_range,
+        })
+}
 
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
@@ -72,6 +211,38 @@ impl PuzzleText {
     }
 }
 
+// A puzzle's constraints, computed once per puzzle.
+struct PuzzleConstraints {
+    // The source's letters, one per answer, in order.
+    source: Vec<Letter>,
+    source_counts: LetterSet,
+    quote_counts: LetterSet,
+    // For each letter, the most copies of it in any one quote word. Leaving room to spread needs at
+    // least that many answers to contain the letter.
+    most_copies_in_one_word: LetterSet,
+    rating_targets: RatingTargets,
+}
+
+impl PuzzleConstraints {
+    // Computes the constraints for the puzzle numbered `puzzle_number` with `text`.
+    fn new(puzzle_number: usize, text: &PuzzleText) -> anyhow::Result<Self> {
+        let source = text
+            .source_letters
+            .bytes()
+            .map(|byte| {
+                Letter::new(byte).map_err(|byte| anyhow!("`source_letters` holds {byte:?}"))
+            })
+            .collect::<anyhow::Result<Vec<Letter>>>()?;
+        Ok(Self {
+            source_counts: source.iter().copied().collect(),
+            quote_counts: LetterSet::from_str(&text.quote_letters),
+            most_copies_in_one_word: most_copies_in_one_word(&text.quote_letters),
+            rating_targets: RatingTargets::draw(puzzle_number, source.len()),
+            source,
+        })
+    }
+}
+
 // A puzzle's answers, with their letters placed.
 #[derive(Debug)]
 pub struct AnswerChoice {
@@ -80,11 +251,31 @@ pub struct AnswerChoice {
     // `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and ALMOND's entry
     // is `("almond", [0, 3, 6, 9, 12, 15])`.
     pub answers: Vec<(String, Vec<usize>)>,
+    // How closely the answers meet their rating targets: `Within(1)` unless no answers come that
+    // close.
+    pub count_range: CountRange,
     // How many letters are crowded: placed in a quote word that already holds a letter of the same
     // answer. Zero means every answer's letters went to distinct quote words. Placing the answers
     // FUZZ and ED into the one-word quote FUZZED crowds 4 letters: every letter after each answer's
     // first.
     pub crowded_letter_count: usize,
+}
+
+impl AnswerChoice {
+    // How the answers fall short: by missing their rating targets by more than the narrowest count
+    // range allows, or by crowding letters. For example,
+    // `["rating counts within 2 of their targets", "3 crowded letters"]`. Answers that do neither
+    // have no shortfalls.
+    pub fn shortfalls(&self) -> Vec<String> {
+        let mut shortfalls = vec![];
+        if self.count_range != COUNT_RANGES[0] {
+            shortfalls.push(self.count_range.to_string());
+        }
+        if self.crowded_letter_count > 0 {
+            shortfalls.push(format!("{} crowded letters", self.crowded_letter_count));
+        }
+        shortfalls
+    }
 }
 
 // The answer search, holding the lexicon it shares across puzzles.
@@ -102,77 +293,42 @@ impl AnswerSearch {
         Self { lexicon }
     }
 
-    // Chooses answers for the puzzle with `text`, and places their letters.
-    pub fn choose_answers(&self, text: &PuzzleText) -> anyhow::Result<AnswerChoice> {
-        let source = text
-            .source_letters
-            .bytes()
-            .map(|byte| {
-                Letter::new(byte).map_err(|byte| anyhow!("`source_letters` holds {byte:?}"))
-            })
-            .collect::<anyhow::Result<Vec<Letter>>>()?;
-        let source_counts: LetterSet = source.iter().copied().collect();
-        let quote_counts = LetterSet::from_str(&text.quote_letters);
+    // Chooses answers for the puzzle, and places their letters. The puzzle's number seeds the
+    // random draw of its rating targets.
+    pub fn choose_answers(
+        &self,
+        puzzle_number: usize,
+        text: &PuzzleText,
+    ) -> anyhow::Result<AnswerChoice> {
+        let constraints = PuzzleConstraints::new(puzzle_number, text)?;
         // The words that suit the puzzle: they start with a source letter and fit within the
         // quote's letters.
         let candidates: Vec<&AnswerWord> = self
             .lexicon
             .words()
             .iter()
-            .filter(|word| source_counts[word.first_letter] > 0)
-            .filter(|word| word.letters.is_subset(quote_counts))
+            .filter(|word| constraints.source_counts[word.first_letter] > 0)
+            .filter(|word| word.letters.is_subset(constraints.quote_counts))
             .collect();
+        // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
+        // should keep every candidate within that span, since a candidate rated outside it would
+        // escape the targets unchecked.
+        let rating_targets = &constraints.rating_targets;
+        let candidate_without_target = candidates.iter().find(|word| {
+            !rating_targets.liveliness.contains_key(&word.liveliness)
+                || !rating_targets.familiarity.contains_key(&word.familiarity)
+        });
+        if let Some(word) = candidate_without_target {
+            bail!(
+                "{:?} has a rating that no rating target covers: familiarity {}, liveliness {}",
+                word.word,
+                word.familiarity,
+                word.liveliness
+            );
+        }
 
-        // The first solve requires room to spread. When no answers leave that room, as when FUZZ
-        // and ED are the only answers that fit the one-word quote FUZZED, the search solves again
-        // without the rule.
-        let requirements = [
-            most_copies_in_one_word(&text.quote_letters),
-            LetterSet::new(),
-        ];
-        for required_answer_counts in requirements {
-            // Each answer set already chosen whose letters crowd.
-            let mut excluded_sets: Vec<HashSet<&str>> = vec![];
-            // The answers placed with the fewest crowded letters so far, kept for when no retry
-            // finds answers that spread.
-            let mut least_crowded: Option<AnswerChoice> = None;
-            loop {
-                let problem = build_problem(
-                    source_counts,
-                    quote_counts,
-                    required_answer_counts,
-                    &candidates,
-                    &excluded_sets,
-                );
-                let chosen = match solve(problem)? {
-                    SolveOutcome::Chosen(indices) => indices,
-                    // The allowance stops only a solve that has gone wrong, so the search reports
-                    // it rather than keeping or trying other answers.
-                    SolveOutcome::SearchRanOut => bail!(
-                        "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers \
-                         for the source {:?} among {} candidates",
-                        text.source_letters,
-                        candidates.len()
-                    ),
-                    // After a solve that finds no answers, the search keeps the least crowded
-                    // answers so far, or moves on to the next requirement when it has none.
-                    SolveOutcome::NoneExist => break,
-                };
-                let choice = place_answers(&chosen, &candidates, &source, &text.quote_letters)?;
-                let is_spread = choice.crowded_letter_count == 0;
-                let is_least_crowded = least_crowded
-                    .as_ref()
-                    .is_none_or(|least| choice.crowded_letter_count < least.crowded_letter_count);
-                if is_least_crowded {
-                    least_crowded = Some(choice);
-                }
-                if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
-                    break;
-                }
-                let chosen_words = chosen.iter().map(|&index| candidates[index].word.as_str());
-                excluded_sets.push(chosen_words.collect());
-            }
-            if let Some(choice) = least_crowded {
+        for step in search_steps() {
+            if let Some(choice) = choose_at_step(&constraints, text, step, &candidates)? {
                 return Ok(choice);
             }
         }
@@ -184,16 +340,74 @@ impl AnswerSearch {
     }
 }
 
-// Poses the choice of answers among `candidates` as an integer program. `required_answer_counts`
-// gives the fewest answers that must contain each letter, and `excluded_sets` holds answer sets to
-// rule out.
+// Chooses answers among `candidates` at `step`, and chooses again when their letters crowd: up to
+// `PLACEMENT_RETRIES` more times, each time excluding every answer set already chosen. Returns the
+// least crowded answers found, or `None` when no answers exist at the step.
+fn choose_at_step(
+    constraints: &PuzzleConstraints,
+    text: &PuzzleText,
+    step: SearchStep,
+    candidates: &[&AnswerWord],
+) -> anyhow::Result<Option<AnswerChoice>> {
+    // Each answer set already chosen whose letters crowd.
+    let mut excluded_sets: Vec<HashSet<&str>> = vec![];
+    // The answers placed with the fewest crowded letters so far, kept for when no retry finds
+    // answers that spread.
+    let mut least_crowded: Option<AnswerChoice> = None;
+    loop {
+        let problem = build_problem(constraints, step, candidates, &excluded_sets);
+        let chosen = match solve(problem)? {
+            SolveOutcome::Chosen(indices) => indices,
+            // The allowance stops only a solve that has gone wrong, so the search reports it rather
+            // than keeping or trying other answers.
+            SolveOutcome::SearchRanOut => bail!(
+                "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
+                 source {:?} among {} candidates, at the step with {step}",
+                text.source_letters,
+                candidates.len()
+            ),
+            // After a solve that finds no answers, the search keeps the least crowded answers so
+            // far, or moves on to the next step when it has none.
+            SolveOutcome::NoneExist => break,
+        };
+        let choice = place_answers(
+            &chosen,
+            candidates,
+            &constraints.source,
+            &text.quote_letters,
+            step.count_range,
+        )?;
+        let is_spread = choice.crowded_letter_count == 0;
+        let is_least_crowded = least_crowded
+            .as_ref()
+            .is_none_or(|least| choice.crowded_letter_count < least.crowded_letter_count);
+        if is_least_crowded {
+            least_crowded = Some(choice);
+        }
+        if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
+            break;
+        }
+        let chosen_words = chosen.iter().map(|&index| candidates[index].word.as_str());
+        excluded_sets.push(chosen_words.collect());
+    }
+    Ok(least_crowded)
+}
+
+// Poses the choice of answers among `candidates` at `step` as an integer program, ruling out the
+// answer sets in `excluded_sets`.
 fn build_problem(
-    source_counts: LetterSet,
-    quote_counts: LetterSet,
-    required_answer_counts: LetterSet,
+    constraints: &PuzzleConstraints,
+    step: SearchStep,
     candidates: &[&AnswerWord],
     excluded_sets: &[HashSet<&str>],
 ) -> ColProblem {
+    let PuzzleConstraints {
+        source_counts,
+        quote_counts,
+        most_copies_in_one_word,
+        rating_targets,
+        ..
+    } = constraints;
     let mut problem = SubsetProblem::new(candidates.iter().copied());
 
     // The answers' first letters are the source's letters, repeats included: the source AYNRAND
@@ -207,9 +421,9 @@ fn build_problem(
         problem.require_sum(Exactly(count), |word| word.letters[letter]);
     }
 
-    // At least `required_answer_counts[letter]` answers contain each letter. With the counts set to
-    // the most copies of each letter in one quote word, the rule leaves room to spread each word's
-    // letters across different answers: FUZZED holds Z twice, so two answers must contain Z.
+    // At the steps that require room to spread: when a quote word holds a letter more than once, at
+    // least that many answers must contain the letter. FUZZED holds two Z's, so two answers must
+    // contain Z, and each can place one Z in FUZZED.
     //
     // Without the rule, the search could choose answers that no placement can spread, such as
     // BLIZZARD for a quote whose only Z's are the two in FUZZED: both of BLIZZARD's Z's would have
@@ -217,11 +431,26 @@ fn build_problem(
     //
     // Counts below 2 take no requirement, since matching the quote's letters already puts each of
     // them into some answer.
-    for (letter, count) in required_answer_counts
-        .iter()
-        .filter(|(_, count)| *count >= 2)
-    {
-        problem.require_count(AtLeast(count), |word| word.letters[letter] > 0);
+    if step.requires_room_to_spread {
+        for (letter, count) in most_copies_in_one_word
+            .iter()
+            .filter(|(_, count)| *count >= 2)
+        {
+            problem.require_count(AtLeast(count), |word| word.letters[letter] > 0);
+        }
+    }
+
+    // For each rating, the number of answers with that rating must lie within the step's count
+    // range around its target: with a target of 5 and a range of 1, 4 to 6 answers must take the
+    // rating. An `Unbounded` range sets no requirement.
+    if let CountRange::Within(range) = step.count_range {
+        let within_range = |target: usize| Between(target.saturating_sub(range), target + range);
+        for (&rating, &target) in &rating_targets.liveliness {
+            problem.require_count(within_range(target), |word| word.liveliness == rating);
+        }
+        for (&rating, &target) in &rating_targets.familiarity {
+            problem.require_count(within_range(target), |word| word.familiarity == rating);
+        }
     }
 
     // Each excluded set loses at least one of its answers.
@@ -294,18 +523,21 @@ fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
 }
 
 // Orders the answers that `chosen` picks from `candidates` to follow the source's letters, and
-// places their letters in `quote_letters`. `chosen` holds indices into `candidates`.
+// places their letters in `quote_letters`. `chosen` holds indices into `candidates`, and
+// `count_range` is the range at which the search chose them.
 fn place_answers(
     chosen: &[usize],
     candidates: &[&AnswerWord],
     source: &[Letter],
     quote_letters: &str,
+    count_range: CountRange,
 ) -> anyhow::Result<AnswerChoice> {
     let answers = order_by_source(chosen, candidates, source)?;
     let answer_words: Vec<&str> = answers.iter().map(String::as_str).collect();
     let placement = place_letters(&answer_words, quote_letters)?;
     Ok(AnswerChoice {
         answers: answers.into_iter().zip(placement.indices).collect(),
+        count_range,
         crowded_letter_count: placement.crowded_letter_count,
     })
 }
@@ -342,15 +574,20 @@ pub async fn add_answers(puzzle_number: usize, search: &Arc<AnswerSearch>) -> an
         .with_context(|| format!("while reading puzzle {puzzle_number}'s stage1.json"))?;
     let search = search.clone();
     let started = Instant::now();
-    let choice = tokio::task::spawn_blocking(move || search.choose_answers(&text))
+    let choice = tokio::task::spawn_blocking(move || search.choose_answers(puzzle_number, &text))
         .await
         .expect("the answer search should finish without panicking")
         .with_context(|| format!("while choosing answers for puzzle {puzzle_number}"))?;
     let elapsed = started.elapsed();
-    println!(
-        "Puzzle {puzzle_number}: answers in {elapsed:.1?}, {} crowded letters",
-        choice.crowded_letter_count
-    );
+    // A puzzle whose answers miss their rating targets widely or crowd letters is worth a look, so
+    // its log line names those shortfalls.
+    let shortfalls = choice.shortfalls();
+    let shortfall_note = if shortfalls.is_empty() {
+        String::new()
+    } else {
+        format!(", with {}", shortfalls.join(" and "))
+    };
+    println!("Puzzle {puzzle_number}: answers in {elapsed:.1?}{shortfall_note}");
     let clues = choice
         .answers
         .into_iter()

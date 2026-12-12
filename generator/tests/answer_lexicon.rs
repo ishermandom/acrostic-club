@@ -180,3 +180,13 @@ fn an_unknown_name_tag_fails_to_parse() {
         .expect("an unknown name tag should fail to parse");
     assert!(error.to_string().contains("unsure"), "{error}");
 }
+
+// --- ratings ---
+
+#[test]
+fn answer_words_keep_their_ratings() {
+    let lexicon = build_lexicon(&[make_entry("rhythm").familiarity(6).liveliness(4)]);
+
+    let rhythm = &lexicon.words()[0];
+    assert_eq!((rhythm.familiarity, rhythm.liveliness), (6, 4));
+}

@@ -74,6 +74,10 @@ pub struct AnswerWord {
     pub word: String,
     pub letters: LetterSet,
     pub first_letter: Letter,
+    // How many American adults know the word, from 1 to 7.
+    pub familiarity: u8,
+    // How good an answer the word makes, from 1 to 7.
+    pub liveliness: u8,
 }
 
 pub struct AnswerLexicon {
@@ -107,13 +111,15 @@ impl AnswerLexicon {
                     && !is_stretched(word)
                     && entry.clears_floors()
             })
-            .map(|(word, _)| {
+            .map(|(word, entry)| {
                 let first_letter = Letter::new(word.as_bytes()[0])
                     .expect("a lexicon word should start with a lowercase letter");
                 AnswerWord {
                     letters: LetterSet::from_str(&word),
                     first_letter,
                     word,
+                    familiarity: entry.familiarity,
+                    liveliness: entry.liveliness,
                 }
             })
             .collect();
