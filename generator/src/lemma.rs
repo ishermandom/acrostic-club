@@ -15,12 +15,12 @@ pub struct Lemma {
 
 impl Lemma {
     pub async fn from_file(path: &Path) -> anyhow::Result<Self> {
-        Ok(Self::parse(
+        Self::parse(
             &fs::read_to_string(path)
                 .await
                 .with_context(|| format!("while reading {path:?}"))?,
         )
-        .with_context(|| format!("while parsing {path:?}"))?)
+        .with_context(|| format!("while parsing {path:?}"))
     }
     pub fn parse(contents: &str) -> anyhow::Result<Self> {
         let mut forward: HashMap<String, Vec<String>> = HashMap::new();
