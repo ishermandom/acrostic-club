@@ -49,6 +49,18 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 - [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs
       one puzzle at a time, which the chat stage needs, but each HiGHS solve
       uses one thread, so the answers stage keeps only one core busy.
+- [ ] **Cap the solves that one puzzle may take** — once the answer search
+      gains its other planned steps, such as relaxed familiarity floors,
+      rethink its steps and retries together under a reasonable cap on each
+      puzzle's total.
+  - Note: one puzzle can now take 32 solves: 8 steps, with or without room to
+    spread at each of 4 count ranges, each solving up to 4 times.
+  - Note: a quote whose words hold no letter twice repeats the same problems
+    in its steps without room to spread.
+  - Open question: do the retries for crowded letters (`excluded_sets` in
+    `answer_search.rs`) still earn their solves? With room to spread
+    required, 2 of the repository's 225 puzzles needed a retry, and both
+    spread on the first.
 - [ ] **Delete the published puzzles outside the length limits** — wait
       until 1,000 or more published puzzles fit the limits, then delete
       `PUBLISHED_PUZZLES_OUTSIDE_LENGTH_LIMITS` in `quote.rs` along with its
