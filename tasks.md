@@ -12,6 +12,12 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     that clear the floors in `answer_lexicon.rs`.
   - Open question: how can search results skew towards the best fitting words?
   - Open question: what is the impact on solvability and search time?
+- [ ] **Set a minimum answer length in the lexicon loader** —
+      `AnswerLexicon::parse` keeps words of any length, so the lexicon's 4-
+      and 5-letter words reach the answer search.
+  - Note: these short words, which hold W, H, F, or Y, were part of a
+    prototype mix that matched the Times' answer reuse, so the floor may
+    want exceptions rather than a flat cut.
 - [ ] **Load `data/phrases.json` in the answer search** — the loader reads
       only `data/lexicon.json`.
   - Open question: how should a puzzle show an answer's word breaks? The

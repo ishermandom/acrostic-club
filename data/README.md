@@ -65,7 +65,7 @@ although few Americans have heard of the city.
 
 ### How the words were chosen and rated
 
-The candidates are the words of six or more letters in wordfreq's English word
+Most candidates are the words of six or more letters in wordfreq's English word
 list, version 3.1.1. wordfreq blends word frequencies from several kinds of
 text, such as subtitles, news, books, and Wikipedia. A word that only one kind
 of text favors ranks low, as Wikipedia's markup and taxonomy terms do. The list
@@ -79,12 +79,20 @@ stops at a Zipf frequency of 1, about once per 100 million words.
   rated a random sample of 2,000 words from this band. The other words that
   Haiku set aside are not in the file.
 
+Two smaller sets complete the lexicon:
+
+- **Short words**: the 4- and 5-letter words in wordfreq's list at Zipf 2.5 or
+  higher that hold W, H, F, or Y, which are hard letters to use up. Each word,
+  or its base form, is also a lowercase entry in macOS's
+  `/usr/share/dict/words`, which keeps out abbreviations and chat spellings.
+- **Single words from the phrase list's sources**, such as `faultfinding`, which
+  one source writes as `fault-finding`.
+
 ### How the names were tagged
 
-Claude Haiku 5.5 screened every word, and Claude Opus 5.5 tagged each word Haiku
-took for a name or couldn't place. Borderline names were tagged several times
-and settled by vote, a few by hand, so expect some noise among them, as with the
-ratings. Haiku's prompt is in
+Claude tagged each word, with a Haiku prefilter pass. Borderline names were
+tagged several times and settled by vote, a few by hand, so expect some noise
+among them, as with the ratings. Haiku's prompt is in
 [`generator/prompts/name_knowledge_prefilter.md`](../generator/prompts/name_knowledge_prefilter.md),
 and Opus's is in
 [`generator/prompts/name_knowledge_decider.md`](../generator/prompts/name_knowledge_decider.md).
