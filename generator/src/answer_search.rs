@@ -35,8 +35,8 @@ use crate::puzzle::{Clue, Puzzle};
 use crate::subset_problem::SubsetProblem;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
-// solve needed. A solve that runs out without answers counts as having none. Counting work rather
-// than time keeps a puzzle's answers the same under any machine load.
+// solve needed. A solve that runs out fails the puzzle. Counting work rather than time keeps a
+// puzzle's answers the same under any machine load.
 const SEARCH_ALLOWANCE: i32 = 100_000;
 
 // How long a solve may run before the search gives up on it as stuck, leaving the puzzle without
