@@ -7,6 +7,8 @@ This folder holds data for the generator:
   [`clue_setter.md`](../generator/prompts/clue_setter.md) and graded with
   [`clue_grading.md`](../generator/prompts/clue_grading.md).
 - `lexicon.json`: candidate answer words, with metadata about each.
+- `phrases.json`: candidate answer phrases, such as `ice cream` and
+  `test-tube baby`, with the same metadata.
 
 ## The lexicon
 
@@ -87,31 +89,6 @@ ratings. Haiku's prompt is in
 and Opus's is in
 [`generator/prompts/name_knowledge_decider.md`](../generator/prompts/name_knowledge_decider.md).
 
-### License and credits
-
-`lexicon.json` adapts the data of
-[wordfreq](https://github.com/rspeer/wordfreq), by Robyn Speer. wordfreq's data
-is licensed under the Creative Commons Attribution-ShareAlike 4.0 license
-([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), so
-`lexicon.json` is licensed under CC BY-SA 4.0 as well. The adaptation changes
-wordfreq's English word list in four ways:
-
-- It keeps only the words chosen above.
-- It drops their frequencies.
-- It adds a few rare number words that wordfreq lacks.
-- It adds metadata about each word.
-
-wordfreq's data draws on these sources, which its authors credit:
-
-- the SUBTLEX word lists by Marc Brysbaert and others, which are freely
-  available at <http://crr.ugent.be/programs-data/subtitle-frequencies>;
-- OpenSubtitles (<http://www.opensubtitles.org/>), through the OPUS
-  OpenSubtitles 2018 corpus;
-- the Google Books Ngram Viewer (<http://books.google.com/ngrams>);
-- Wikipedia, the Leeds Internet Corpus, and ParaCrawl.
-
-The metadata was made with Claude Opus 5.5 and Claude Haiku 5.5, by Anthropic.
-
 ### The rating prompt
 
 Each request sent the system prompt in
@@ -128,3 +105,87 @@ then a batch of words, one per line. Replies had to match this JSON schema:
   "additionalProperties": false
 }
 ```
+
+## The phrase list
+
+`phrases.json` rates phrases and hyphenated compounds as candidate answers. It
+takes the lexicon's layout, ratings, and name tags:
+
+```json
+"test-tube baby": {"familiarity": 5, "liveliness": 5, "name_knowledge": "none"},
+```
+
+Each phrase is spelled in lowercase as a current American dictionary prints it,
+with its spaces, hyphens, and apostrophes. Spellings that differed only in those
+marks, such as `yoga mat` and `yoga-mat`, are merged into one entry.
+
+In some cases, phrases hold the same letters as lexicon entries: for example,
+`ice cream` vs. `icecream` and `drag on` vs. `dragon`. Lexicon entries that are
+simply run-together phrases were dropped, as evaluated by Claude with
+[`generator/prompts/run_together_check.md`](../generator/prompts/run_together_check.md).
+
+### How the phrases were chosen and rated
+
+Answers must use up every letter of their quote, and W, H, F, and Y are the
+hardest letters to use up. Answers that hold two or more of those four letters
+are scarcest at E, A, R, N, O, L, I, and Y, the first letters that puzzle
+sources supply most often. Most candidates come from a broad list. Others fill
+that gap: each starts with one of those eight letters and holds two or more of
+W, H, F, and Y.
+
+- **The Brysbaert, Martínez, and Reviriego list**, which estimates with GPT-4o
+  how familiar 417,118 English words and phrases are. The candidates are its
+  phrases and hyphenated words of six or more letters with an estimated
+  familiarity of 4.5 or higher on its 1-to-7 scale, plus the gap-filling ones
+  from 3.5.
+- **Wiktionary**: the gap-filling titles in its categories of English idioms and
+  English phrasal verbs.
+- **Freshly generated phrases**: phrases that Claude proposed to use up puzzles'
+  hardest letters, or to fill the gap above.
+
+Claude rated every candidate with
+[`generator/prompts/phrase_rating.md`](../generator/prompts/phrase_rating.md),
+the lexicon's rating prompt with a paragraph on phrases. Each batch mixed in
+lexicon words as a check that the phrases' ratings sit on the lexicon's scale;
+most of those words' new ratings fell within a point of their old ones. Claude
+then gave each phrase its spelling and name tag, with
+[`generator/prompts/phrase_labeling.md`](../generator/prompts/phrase_labeling.md).
+A phrase whose standard spelling would change its letters is left out, as
+`armour plate` is, which Claude respelled `armor plate`.
+
+## License and credits
+
+`lexicon.json` and `phrases.json` adapt data from these sources:
+
+- [wordfreq](https://github.com/rspeer/wordfreq), by Robyn Speer, under the
+  Creative Commons Attribution-ShareAlike 4.0 license
+  ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/));
+- the familiarity estimates of Marc Brysbaert, Gonzalo Martínez, and Pedro
+  Reviriego, "Moving beyond word frequency based on tally counting: AI-generated
+  familiarity estimates of words and phrases are an interesting additional index
+  of language knowledge," _Behavior Research Methods_ 57, 28 (2025), available
+  at <https://osf.io/c2yef/> under the Creative Commons Attribution 4.0 license
+  ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/));
+- the page titles in [Wiktionary](https://en.wiktionary.org/)'s categories of
+  English idioms and English phrasal verbs, under CC BY-SA 4.0.
+
+Since wordfreq's and Wiktionary's data are licensed under CC BY-SA 4.0, both
+files are too. The adaptation changes the sources' data in these ways:
+
+- It keeps only the entries chosen above.
+- It drops their frequencies and familiarity estimates.
+- It respells some phrases.
+- It adds a few rare number words that wordfreq lacks.
+- It adds metadata about each entry.
+
+The metadata, and some of the candidate phrases, were made with Claude, by
+Anthropic.
+
+wordfreq's data draws on these sources, which its authors credit:
+
+- the SUBTLEX word lists by Marc Brysbaert and others, which are freely
+  available at <http://crr.ugent.be/programs-data/subtitle-frequencies>;
+- OpenSubtitles (<http://www.opensubtitles.org/>), through the OPUS
+  OpenSubtitles 2018 corpus;
+- the Google Books Ngram Viewer (<http://books.google.com/ngrams>);
+- Wikipedia, the Leeds Internet Corpus, and ParaCrawl.

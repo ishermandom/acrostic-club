@@ -83,6 +83,10 @@ pub struct AnswerLexicon {
 
 impl AnswerLexicon {
     // Reads `data/lexicon.json`.
+    //
+    // TODO: once the search also reads `data/phrases.json`, give a phrase and a lexicon word that
+    // hold the same letters, such as `drag on` and `dragon`, a shared root key, so that no puzzle
+    // holds both.
     pub async fn load() -> anyhow::Result<Self> {
         let path = PACKAGE_PATH.join("data/lexicon.json");
         let lexicon_json = read_path_to_string(&path).await?;

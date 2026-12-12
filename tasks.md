@@ -12,6 +12,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     that clear the floors in `answer_lexicon.rs`.
   - Open question: how can search results skew towards the best fitting words?
   - Open question: what is the impact on solvability and search time?
+- [ ] **Load `data/phrases.json` in the answer search** — the loader reads
+      only `data/lexicon.json`.
+  - Open question: how should a puzzle show an answer's word breaks? The
+    Times marks nearly all of them in the clue, as `(2 wds.)` or `(hyph.)`.
 - [ ] **Revisit the 15,000-word cap on the tries** — the word-pair trie
       likely held the cap down; weigh how many more puzzles a higher cap
       solves against more obscure answers and slower searches.
