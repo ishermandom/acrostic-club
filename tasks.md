@@ -42,10 +42,6 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 
 ## Backlog
 
-- [ ] **Move the answer search to HiGHS 1.16.1** — once a `highs-sys` release
-      builds it, lift the pin in `generator/Cargo.toml`. A model that loops
-      forever under 1.16.0 solved in 76 seconds under 1.16.1, against 115
-      under 1.15.1.
 - [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs
       one puzzle at a time, which the chat stage needs, but each HiGHS solve
       uses one thread, so the answers stage keeps only one core busy.

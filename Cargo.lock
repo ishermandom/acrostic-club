@@ -836,9 +836,9 @@ dependencies = [
 
 [[package]]
 name = "highs-sys"
-version = "1.15.0"
+version = "1.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4da0c52322648e2360a5a8896d23301fa5ed99ed7607c5faf229bd0bbb30d3f"
+checksum = "2c9df567bbaf83df8ac597a7431445a4e1a8fc80b37d90bf36041087a492f23e"
 dependencies = [
  "bindgen",
  "cmake",
