@@ -3,7 +3,7 @@
 // as its ratings and whether it counts as an inflected form. Rules that depend on the puzzle, such
 // as which letters its quote holds, apply in the search.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::Context;
@@ -97,6 +97,9 @@ pub struct AnswerWord {
     pub is_inflected: bool,
     // Whether the word is a name, such as BEYONCE or BOSTON.
     pub is_name: bool,
+    // Every root of the word, counting the word itself: NIGHTLIGHT has the roots NIGHT, LIGHT, and
+    // NIGHTLIGHT.
+    pub roots: BTreeSet<String>,
 }
 
 pub struct AnswerLexicon {
@@ -105,17 +108,15 @@ pub struct AnswerLexicon {
 }
 
 impl AnswerLexicon {
-    // Reads `data/lexicon.json`, with `data/word_relations.json` to tell which words are inflected
-    // forms.
+    // Reads `data/lexicon.json`, with `word_relations` to tell which words are inflected forms and
+    // which share a root.
     //
-    // TODO: once the search also reads `data/phrases.json`, give a phrase and a lexicon word that
-    // hold the same letters, such as `drag on` and `dragon`, a shared root key, so that no puzzle
-    // holds both.
-    pub async fn load() -> anyhow::Result<Self> {
-        let word_relations = WordRelations::load().await?;
+    // TODO: once the search also reads `data/phrases.json`, keep a phrase and a word that differ
+    // only by a space, such as `drag on` and `dragon`, out of the same puzzle.
+    pub async fn load(word_relations: &WordRelations) -> anyhow::Result<Self> {
         let path = PACKAGE_PATH.join("data/lexicon.json");
         let lexicon_json = read_path_to_string(&path).await?;
-        Self::parse(&lexicon_json, &word_relations)
+        Self::parse(&lexicon_json, word_relations)
             .with_context(|| format!("while parsing {path:?}"))
     }
 
@@ -149,6 +150,7 @@ impl AnswerLexicon {
                 first_letter,
                 is_inflected: counts_as_inflected(morphology),
                 is_name: entry.is_name(),
+                roots: word_relations.roots_of(&word),
                 word,
                 familiarity: entry.familiarity,
                 liveliness: entry.liveliness,

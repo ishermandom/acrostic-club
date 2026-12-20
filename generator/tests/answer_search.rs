@@ -29,6 +29,8 @@ struct TestWord {
     name_knowledge: &'static str,
     // The word that this one is a plural of, if any.
     base: Option<&'static str>,
+    // The roots that the word relations list for the word.
+    roots: &'static [&'static str],
 }
 
 fn make_word(word: &'static str) -> TestWord {
@@ -38,6 +40,7 @@ fn make_word(word: &'static str) -> TestWord {
         liveliness: 5,
         name_knowledge: "none",
         base: None,
+        roots: &[],
     }
 }
 
@@ -60,6 +63,10 @@ impl TestWord {
         }
     }
 
+    fn roots(self, roots: &'static [&'static str]) -> Self {
+        Self { roots, ..self }
+    }
+
     fn plural_of(self, base: &'static str) -> Self {
         Self {
             base: Some(base),
@@ -68,8 +75,8 @@ impl TestWord {
     }
 }
 
-// A lexicon that holds `words`.
-fn build_lexicon(words: &[TestWord]) -> AnswerLexicon {
+// A search over `words`, whose puzzles may each hold at most `short_answer_cap` short answers.
+fn build_search_with_short_answer_cap(words: &[TestWord], short_answer_cap: usize) -> AnswerSearch {
     let lexicon_json: Map<String, Value> = words
         .iter()
         .map(|word| {
@@ -87,23 +94,28 @@ fn build_lexicon(words: &[TestWord]) -> AnswerLexicon {
         .map(|word| {
             let morphology = match word.base {
                 Some(base) => {
-                    json!({"inflections": [[base, "plural"]], "use_in_own_right": "none"})
+                    json!({
+                        "inflections": [[base, "plural"]],
+                        "use_in_own_right": "none",
+                        "roots": word.roots,
+                    })
                 }
-                None => json!({"inflections": [], "use_in_own_right": null}),
+                None => json!({"inflections": [], "use_in_own_right": null, "roots": word.roots}),
             };
             (word.word.to_string(), morphology)
         })
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
         .expect("the word relations should parse");
-    AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
-        .expect("the lexicon should parse")
+    let lexicon = AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
+        .expect("the lexicon should parse");
+    AnswerSearch::new(lexicon, word_relations, short_answer_cap)
 }
 
 // A search over `words`, whose puzzles may hold any number of short answers, since most test words
 // are short.
 fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
-    AnswerSearch::new(build_lexicon(words), words.len())
+    build_search_with_short_answer_cap(words, words.len())
 }
 
 // A search over `words`, each rated as `make_word` rates it.
@@ -112,8 +124,11 @@ fn build_search(words: &[&'static str]) -> AnswerSearch {
     build_rated_search(&words)
 }
 
+// A puzzle whose written quote and source are left empty, so that neither rules out any answers.
 fn build_puzzle(quote_letters: &str, source_letters: &str) -> PuzzleText {
     PuzzleText {
+        quote: String::new(),
+        source: String::new(),
         quote_letters: quote_letters.to_string(),
         source_letters: source_letters.to_string(),
     }
@@ -445,13 +460,108 @@ fn a_puzzle_whose_only_answers_hold_three_names_has_no_answers() {
     assert!(error.to_string().contains("no answers"), "{error}");
 }
 
+// --- shared roots ---
+
+#[test]
+fn two_answers_that_share_a_root_are_never_chosen_together() {
+    let search = build_rated_search(&[
+        make_word("thinker").roots(&["think"]),
+        make_word("thought").roots(&["think"]),
+    ]);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Tt Hh Io Nu Kg Eh Rt", "TT"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn two_answers_of_different_roots_may_be_chosen_together() {
+    let search =
+        build_rated_search(&[make_word("thinker").roots(&["think"]), make_word("thought")]);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("Tt Hh Io Nu Kg Eh Rt", "TT"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["thinker", "thought"]);
+}
+
+#[test]
+fn an_answer_that_appears_in_the_quote_is_never_chosen() {
+    // ALERT and ALTER are anagrams, so either would complete the puzzle.
+    let search = build_search(&["alert", "alter"]);
+    let puzzle = PuzzleText {
+        quote: "Alert!".to_string(),
+        ..build_puzzle("ALERT", "A")
+    };
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["alter"]);
+}
+
+#[test]
+fn an_answer_whose_possessive_appears_in_the_quote_is_never_chosen() {
+    // BAKER and BRAKE are anagrams, so either would complete the puzzle.
+    let search = build_search(&["baker", "brake", "soda"]);
+    let puzzle = PuzzleText {
+        quote: "Baker's ado".to_string(),
+        ..build_puzzle("BAKERS ADO", "BS")
+    };
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["brake", "soda"]);
+}
+
+#[test]
+fn an_answer_that_appears_in_the_quote_with_accents_is_never_chosen() {
+    // PATE and PEAT are anagrams, so either would complete the puzzle.
+    let search = build_search(&["pate", "peat"]);
+    let puzzle = PuzzleText {
+        quote: "Pâté!".to_string(),
+        ..build_puzzle("PATE", "P")
+    };
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["peat"]);
+}
+
+#[test]
+fn an_answer_that_shares_a_root_with_the_source_is_never_chosen() {
+    // BEING and BINGE are anagrams, so either would complete the puzzle.
+    let search = build_rated_search(&[
+        make_word("being").roots(&["be"]),
+        make_word("binge"),
+        make_word("elbow"),
+    ]);
+    let puzzle = PuzzleText {
+        source: "Be".to_string(),
+        ..build_puzzle("Be El Ib No Gw", "BE")
+    };
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["binge", "elbow"]);
+}
+
 // --- short answers ---
 
 #[test]
 fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
     // The answers ALMOND, BUTTER, and ART hold one short answer.
     let words = [make_word("almond"), make_word("art"), make_word("butter")];
-    let search = AnswerSearch::new(build_lexicon(&words), 1);
+    let search = build_search_with_short_answer_cap(&words, 1);
 
     let choice = search
         .choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"))
@@ -464,7 +574,7 @@ fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
 fn a_puzzle_whose_only_answers_hold_more_short_answers_than_the_cap_has_no_answers() {
     // Only ALMOND, BUTTER, and ART fit, and ART is short.
     let words = [make_word("almond"), make_word("art"), make_word("butter")];
-    let search = AnswerSearch::new(build_lexicon(&words), 0);
+    let search = build_search_with_short_answer_cap(&words, 0);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
 

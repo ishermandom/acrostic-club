@@ -92,3 +92,35 @@ fn requirements_that_no_choice_meets_leave_no_solution() {
 
     assert_eq!(chosen, None);
 }
+
+#[test]
+fn at_most_one_item_of_each_group_is_chosen() {
+    // APPLE and AVOCADO fall in the same group, the one for their first letter.
+    let chosen = choose_items(&["apple", "avocado"], |problem| {
+        problem.require_count(Exactly(2), |_| true);
+        problem.require_at_most_one_per_group(|fruit| fruit.chars().next());
+    });
+
+    assert_eq!(chosen, None);
+}
+
+#[test]
+fn items_of_different_groups_may_all_be_chosen() {
+    let chosen = choose_items(&["apple", "banana"], |problem| {
+        problem.require_count(Exactly(2), |_| true);
+        problem.require_at_most_one_per_group(|fruit| fruit.chars().next());
+    });
+
+    assert_eq!(chosen, Some(vec!["apple", "banana"]));
+}
+
+#[test]
+fn an_item_falls_in_each_of_its_groups() {
+    // Each item falls in a group for each of its letters, so BC shares B with AB and C with CD.
+    let chosen = choose_items(&["ab", "bc", "cd"], |problem| {
+        problem.require_count(Exactly(2), |_| true);
+        problem.require_at_most_one_per_group(|letters| letters.chars());
+    });
+
+    assert_eq!(chosen, Some(vec!["ab", "cd"]));
+}

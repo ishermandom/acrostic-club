@@ -2,7 +2,7 @@
 // other words. For example, AMASSED is only a past form of AMASS; while GLASSES, a plural of GLASS,
 // also has a meaning of its own. `data/README.md` describes the file.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use anyhow::Context;
 use serde::{Deserialize, Serialize};
@@ -66,6 +66,9 @@ pub struct WordMorphology {
     // How the word is used in its own right, if it's an inflected form, or `None` for a word that
     // isn't one, as TABLE isn't.
     pub use_in_own_right: Option<UseInOwnRight>,
+    // The roots that the file lists for the word: simpler words that it's built from, such as NIGHT
+    // and LIGHT for NIGHTLIGHT. `WordRelations::roots_of` also finds the roots of those roots.
+    pub roots: Vec<String>,
 }
 
 // The morphology of every word in the file.
@@ -99,5 +102,23 @@ impl WordRelations {
     // The morphology of `word`, or `None` for a word that the file leaves out.
     pub fn morphology(&self, word: &str) -> Option<&WordMorphology> {
         self.morphology_by_word.get(word)
+    }
+
+    // Every root of `word`: the roots that its entry lists, the roots that those list in turn, and
+    // `word` itself. For example, KNOWLEDGEABLE lists KNOWLEDGE, which lists KNOW, so all three are
+    // roots of KNOWLEDGEABLE. Counting the word itself lets KNOW share a root with the other two.
+    pub fn roots_of(&self, word: &str) -> BTreeSet<String> {
+        let mut roots = BTreeSet::new();
+        let mut words_to_follow = vec![word];
+        while let Some(root) = words_to_follow.pop() {
+            // Some words list each other, such as SORCERER and SORCERY, so following each word only
+            // once keeps the loop from running forever.
+            if roots.insert(root.to_string())
+                && let Some(morphology) = self.morphology(root)
+            {
+                words_to_follow.extend(morphology.roots.iter().map(String::as_str));
+            }
+        }
+        roots
     }
 }

@@ -2,9 +2,11 @@
 // not, and each requirement bounds a count or a sum over the chosen items. Any choice that meets
 // every requirement serves equally well, so the solver keeps the first it finds.
 
+use std::collections::BTreeMap;
+
 use highs::ColProblem;
 
-use crate::integer_program::Bound::Between;
+use crate::integer_program::Bound::{AtMost, Between};
 use crate::integer_program::{Bound, IntegerProgram, Variable};
 
 // A choice of some of a list of items, built up one requirement at a time.
@@ -46,6 +48,29 @@ impl<Item> SubsetProblem<Item> {
             (added > 0).then_some((*variable, i32::from(added)))
         });
         self.program.require_weighted_sum(bound, terms);
+    }
+
+    // Requires each group to hold at most one chosen item, where `groups_of` gives the groups that
+    // an item belongs to. For example, grouping answers by their roots keeps any two chosen answers
+    // from sharing a root.
+    pub fn require_at_most_one_per_group<Group: Ord, Groups: IntoIterator<Item = Group>>(
+        &mut self,
+        groups_of: impl Fn(&Item) -> Groups,
+    ) {
+        let mut variables_by_group: BTreeMap<Group, Vec<Variable>> = BTreeMap::new();
+        for (item, variable) in &self.items {
+            for group in groups_of(item) {
+                variables_by_group.entry(group).or_default().push(*variable);
+            }
+        }
+        // A group of one item can't hold two, so skipping it keeps the program small.
+        for variables in variables_by_group
+            .into_values()
+            .filter(|variables| variables.len() >= 2)
+        {
+            let terms = variables.into_iter().map(|variable| (variable, 1));
+            self.program.require_weighted_sum(AtMost(1), terms);
+        }
     }
 
     // The finished problem, laid out by column, as HiGHS takes it. Column `i` of a solution says

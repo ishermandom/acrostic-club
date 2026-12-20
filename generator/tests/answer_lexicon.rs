@@ -17,6 +17,8 @@ struct LexiconEntry {
     inflections: Vec<(&'static str, InflectionKind)>,
     // Whether the word is an inflected form, and if so, whether it's also a word in its own right.
     use_in_own_right: Option<UseInOwnRight>,
+    // The roots that the word relations list for the word.
+    roots: Vec<&'static str>,
 }
 
 // An entry for `word` that clears every floor: a familiar, lively word that names nothing and is
@@ -29,6 +31,7 @@ fn make_entry(word: &'static str) -> LexiconEntry {
         name_knowledge: "none",
         inflections: Vec::new(),
         use_in_own_right: None,
+        roots: Vec::new(),
     }
 }
 
@@ -71,6 +74,13 @@ impl LexiconEntry {
         self.inflected_as(base, InflectionKind::Comparative)
     }
 
+    fn roots(self, roots: &[&'static str]) -> Self {
+        Self {
+            roots: roots.to_vec(),
+            ..self
+        }
+    }
+
     fn use_in_own_right(self, use_in_own_right: UseInOwnRight) -> Self {
         Self {
             use_in_own_right: Some(use_in_own_right),
@@ -105,7 +115,11 @@ fn build_lexicon(entries: &[LexiconEntry]) -> AnswerLexicon {
     let word_relations_json: Map<String, Value> = entries
         .iter()
         .map(|entry| {
-            let morphology = json!({"inflections": entry.inflections, "use_in_own_right": entry.use_in_own_right});
+            let morphology = json!({
+                "inflections": entry.inflections,
+                "use_in_own_right": entry.use_in_own_right,
+                "roots": entry.roots,
+            });
             (entry.word.to_string(), morphology)
         })
         .collect();
@@ -120,7 +134,7 @@ fn build_lexicon(entries: &[LexiconEntry]) -> AnswerLexicon {
 fn parse_raw_lexicon(lexicon_json: &str) -> anyhow::Result<AnswerLexicon> {
     let entries: Map<String, Value> =
         serde_json::from_str(lexicon_json).expect("the lexicon JSON should be an object");
-    let plain_word_morphology = json!({"inflections": [], "use_in_own_right": null});
+    let plain_word_morphology = json!({"inflections": [], "use_in_own_right": null, "roots": []});
     let word_relations_json: Map<String, Value> = entries
         .keys()
         .map(|word| (word.clone(), plain_word_morphology.clone()))
@@ -332,6 +346,20 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
         .err()
         .expect("a word missing from the word relations should fail to parse");
     assert!(error.to_string().contains("rhythm"), "{error}");
+}
+
+// --- roots ---
+
+#[test]
+fn an_answer_word_carries_its_roots_along_with_itself() {
+    let lexicon = build_lexicon(&[make_entry("nightlight").roots(&["night", "light"])]);
+
+    let roots: Vec<&str> = lexicon.words()[0]
+        .roots
+        .iter()
+        .map(String::as_str)
+        .collect();
+    assert_eq!(roots, ["light", "night", "nightlight"]);
 }
 
 // --- names ---

@@ -207,9 +207,9 @@ Each word has one entry, in this form:
   inflections, prefixes, suffixes, and compound parts, wherever each one's
   meaning still shows: `nightlight` lists `night` and `light`, while `cashmere`
   lists nothing. A spelling variant lists its standard American spelling, as
-  `theatre` lists `theater`. Some lists also hold a word in between, as `liners`
-  holds both `liner` and `line`, so finding every word that shares a root means
-  following roots through their own entries.
+  `theatre` lists `theater`. Some lists stop at a word in between, as
+  `knowledgeable` lists `knowledge` but not `know`, so finding every word that
+  shares a root means following roots through their own entries.
 
 The file covers every lexicon entry.
 

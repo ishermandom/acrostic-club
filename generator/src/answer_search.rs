@@ -2,7 +2,9 @@
 // one answer per letter of the source, each starting with that letter, so that together the answers
 // use every letter of the quote exactly once. The answers also follow familiarity and liveliness
 // rating distributions that roughly match those of New York Times acrostics, and hold few inflected
-// word forms and few names.
+// word forms and few names. To keep a puzzle from repeating itself, the search never chooses two
+// answers that share a root, such as OAFISH and OAFISHLY, or an answer that shares a root with a
+// word of the quote or source.
 //
 // Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
@@ -13,7 +15,7 @@
 // possible, the chosen answers must at least naively leave room to spread each word's copies of a
 // letter. When the chosen answers' letters crowd anyway, the search is retried.
 
-use std::collections::{BTreeMap, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::fmt;
 use std::sync::Arc;
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -34,6 +36,7 @@ use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
 use crate::subset_problem::SubsetProblem;
+use crate::word_relations::WordRelations;
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
 // solve needed. A solve that runs out fails the puzzle. Counting work rather than time keeps a
@@ -205,6 +208,13 @@ fn search_steps() -> impl Iterator<Item = SearchStep> {
 
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
+    // The quote as the solved puzzle shows it, as in `"I started my life"`. Stage 0 has repaired
+    // its garbled characters and restored its lost spaces. Accented letters and curly quotation
+    // marks remain.
+    pub quote: String,
+    // The source, as in `"Ayn Rand"`. Stage 0 has repaired its characters in the same way, but
+    // doesn't look for lost spaces in a source.
+    pub source: String,
     // The quote laid out as cells by `quote_to_cells`, as in `"I STARTED MY LIFE"`.
     pub quote_letters: String,
     // The source's letters in uppercase, one per answer, as in `"AYNRAND"`.
@@ -223,6 +233,8 @@ impl PuzzleText {
             .clone()
             .context("the puzzle lacks `source_letters`")?;
         Ok(Self {
+            quote: puzzle.quote.clone(),
+            source: puzzle.source.clone(),
             quote_letters,
             source_letters,
         })
@@ -304,25 +316,34 @@ impl AnswerChoice {
     }
 }
 
-// The answer search, holding the lexicon it shares across puzzles.
+// The answer search, holding the data it shares across puzzles.
 pub struct AnswerSearch {
     lexicon: AnswerLexicon,
+    // Gives the roots of the words in each puzzle's quote and source.
+    word_relations: WordRelations,
     // The most short answers that each puzzle's answers may hold.
     short_answer_cap: usize,
 }
 
 impl AnswerSearch {
-    // Reads the lexicon from `data/lexicon.json`, and holds each puzzle to `SHORT_ANSWER_CAP` short
-    // answers.
+    // Reads the lexicon and the word relations from `data/`, and holds each puzzle to
+    // `SHORT_ANSWER_CAP` short answers.
     pub async fn load() -> anyhow::Result<Self> {
-        Ok(Self::new(AnswerLexicon::load().await?, SHORT_ANSWER_CAP))
+        let word_relations = WordRelations::load().await?;
+        let lexicon = AnswerLexicon::load(&word_relations).await?;
+        Ok(Self::new(lexicon, word_relations, SHORT_ANSWER_CAP))
     }
 
     // A search among the words of `lexicon`, whose puzzles may each hold at most `short_answer_cap`
     // short answers.
-    pub fn new(lexicon: AnswerLexicon, short_answer_cap: usize) -> Self {
+    pub fn new(
+        lexicon: AnswerLexicon,
+        word_relations: WordRelations,
+        short_answer_cap: usize,
+    ) -> Self {
         Self {
             lexicon,
+            word_relations,
             short_answer_cap,
         }
     }
@@ -335,14 +356,21 @@ impl AnswerSearch {
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
         let constraints = PuzzleConstraints::new(puzzle_number, text, self.short_answer_cap)?;
-        // The words that suit the puzzle: they start with a source letter and fit within the
-        // quote's letters.
+        // The roots of every word in the quote and source.
+        let text_roots: BTreeSet<String> = [&text.quote, &text.source]
+            .into_iter()
+            .flat_map(|written_text| words_of(written_text))
+            .flat_map(|word| self.word_relations.roots_of(&word))
+            .collect();
+        // The words that suit the puzzle: they start with a source letter, fit within the quote's
+        // letters, and share no root with a word of the quote or source.
         let candidates: Vec<&AnswerWord> = self
             .lexicon
             .words()
             .iter()
             .filter(|word| constraints.source_counts[word.first_letter] > 0)
             .filter(|word| word.letters.is_subset(constraints.quote_counts))
+            .filter(|word| word.roots.is_disjoint(&text_roots))
             .collect();
         // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
         // should keep every candidate within that span, since a candidate rated outside it would
@@ -494,6 +522,9 @@ fn build_problem(
     // At most `NAME_CAP` answers may be names.
     problem.require_count(AtMost(NAME_CAP), |word| word.is_name);
 
+    // No two answers share a root.
+    problem.require_at_most_one_per_group(|word| &word.roots);
+
     // At most `short_answer_cap` answers may be short.
     problem.require_count(AtMost(*short_answer_cap), |word| is_short(word));
 
@@ -509,6 +540,21 @@ fn build_problem(
 // Whether `word` is a short answer: one of fewer than 6 letters, such as GLOBE.
 fn is_short(word: &AnswerWord) -> bool {
     word.letters.count() < 6
+}
+
+// The words of `text` in lowercase and without accents: `cafe`, `au`, and `lait` for
+// `"Café, au lait!"`.
+//
+// Splitting at apostrophes finds `children` in `"children's"`. It also breaks up contractions, at
+// little cost: the `won` in `"won't"` needlessly rules out WINNER, but few words share a root with
+// such a piece.
+fn words_of(text: &str) -> Vec<String> {
+    any_ascii::any_ascii(text)
+        .to_lowercase()
+        .split(|character: char| !character.is_ascii_lowercase())
+        .filter(|word| !word.is_empty())
+        .map(str::to_string)
+        .collect()
 }
 
 // What one solve found.

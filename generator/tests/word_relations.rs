@@ -73,3 +73,43 @@ fn the_morphology_gives_every_way_that_a_word_is_an_inflected_form() {
     };
     assert_eq!(morphology.inflections, [plural, verb_form]);
 }
+
+#[test]
+fn roots_are_followed_through_their_own_entries() {
+    let word_relations = WordRelations::parse(
+        r#"{
+            "knowledgeable": {"inflections": [], "use_in_own_right": null, "roots": ["knowledge"]},
+            "knowledge": {"inflections": [], "use_in_own_right": null, "roots": ["know"]},
+            "know": {"inflections": [], "use_in_own_right": null, "roots": []}
+        }"#,
+    )
+    .expect("the word relations should parse");
+
+    let roots: Vec<String> = word_relations
+        .roots_of("knowledgeable")
+        .into_iter()
+        .collect();
+    assert_eq!(roots, ["know", "knowledge", "knowledgeable"]);
+}
+
+#[test]
+fn a_word_that_the_file_leaves_out_has_no_root_but_itself() {
+    let word_relations = WordRelations::parse("{}").expect("the word relations should parse");
+
+    let roots: Vec<String> = word_relations.roots_of("tired").into_iter().collect();
+    assert_eq!(roots, ["tired"]);
+}
+
+#[test]
+fn following_roots_ends_when_two_words_list_each_other() {
+    let word_relations = WordRelations::parse(
+        r#"{
+            "sorcerer": {"inflections": [], "use_in_own_right": null, "roots": ["sorcery"]},
+            "sorcery": {"inflections": [], "use_in_own_right": null, "roots": ["sorcerer"]}
+        }"#,
+    )
+    .expect("the word relations should parse");
+
+    let roots: Vec<String> = word_relations.roots_of("sorcerer").into_iter().collect();
+    assert_eq!(roots, ["sorcerer", "sorcery"]);
+}
