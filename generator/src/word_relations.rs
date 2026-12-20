@@ -26,10 +26,43 @@ pub enum UseInOwnRight {
     NameOnly,
 }
 
+// The kinds of inflected form.
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum InflectionKind {
+    // A plural, such as BOOKS or MICE.
+    Plural,
+    // A past tense or past participle, such as BAKED or TAKEN.
+    Past,
+    // An -ING form, such as BAKING.
+    #[serde(rename = "ing")]
+    PresentParticiple,
+    // A verb form in -S, such as BAKES in "she bakes".
+    #[serde(rename = "verb_s")]
+    ThirdPersonSingular,
+    // A comparative, such as BIGGER.
+    Comparative,
+    // A superlative, such as BIGGEST.
+    Superlative,
+    // Any other form, such as a possessive.
+    Other,
+}
+
+// One way that a word is an inflected form, as BAKED is the past form of BAKE. The file writes it
+// as a pair, such as `["bake", "past"]`.
+#[derive(Debug, Deserialize, PartialEq, Eq)]
+pub struct Inflection {
+    pub base: String,
+    pub kind: InflectionKind,
+}
+
 // One word's morphology, as the file records it: how the word is formed from other words, and
 // whether an inflected form also stands as a word of its own.
 #[derive(Debug, Deserialize)]
 pub struct WordMorphology {
+    // Every way that the word is an inflected form, as LEAVES is both a plural of LEAF and the verb
+    // form of LEAVE. A word that isn't an inflected form has none.
+    pub inflections: Vec<Inflection>,
     // How the word is used in its own right, if it's an inflected form, or `None` for a word that
     // isn't one, as TABLE isn't.
     pub use_in_own_right: Option<UseInOwnRight>,

@@ -2,7 +2,7 @@
 // needs to know about each, such as whether it counts as an inflected form.
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
-use acrostic_generator::word_relations::{UseInOwnRight, WordRelations};
+use acrostic_generator::word_relations::{InflectionKind, UseInOwnRight, WordRelations};
 use serde_json::{Map, Value, json};
 
 // A lexicon entry for a test to parse. `make_entry` rates it to clear every floor, and each test
@@ -13,8 +13,8 @@ struct LexiconEntry {
     familiarity: u8,
     liveliness: u8,
     name_knowledge: &'static str,
-    // The word's inflections, each a base word and a kind, as `("pear", "plural")` for PEARS.
-    inflections: Vec<(&'static str, &'static str)>,
+    // The word's inflections, each a base word and a kind, such as `("pear", Plural)` for PEARS.
+    inflections: Vec<(&'static str, InflectionKind)>,
     // Whether the word is an inflected form, and if so, whether it's also a word in its own right.
     use_in_own_right: Option<UseInOwnRight>,
 }
@@ -52,11 +52,23 @@ impl LexiconEntry {
     }
 
     fn plural_of(self, base: &'static str) -> Self {
-        self.inflected_as(base, "plural")
+        self.inflected_as(base, InflectionKind::Plural)
     }
 
     fn past_of(self, base: &'static str) -> Self {
-        self.inflected_as(base, "past")
+        self.inflected_as(base, InflectionKind::Past)
+    }
+
+    fn ing_form_of(self, base: &'static str) -> Self {
+        self.inflected_as(base, InflectionKind::PresentParticiple)
+    }
+
+    fn verb_form_in_s_of(self, base: &'static str) -> Self {
+        self.inflected_as(base, InflectionKind::ThirdPersonSingular)
+    }
+
+    fn comparative_of(self, base: &'static str) -> Self {
+        self.inflected_as(base, InflectionKind::Comparative)
     }
 
     fn use_in_own_right(self, use_in_own_right: UseInOwnRight) -> Self {
@@ -68,7 +80,7 @@ impl LexiconEntry {
 
     // Records the word as a `kind` of inflected form of `base`, and as only an inflected form
     // unless `use_in_own_right` says otherwise.
-    fn inflected_as(mut self, base: &'static str, kind: &'static str) -> Self {
+    fn inflected_as(mut self, base: &'static str, kind: InflectionKind) -> Self {
         self.inflections.push((base, kind));
         if self.use_in_own_right.is_none() {
             self.use_in_own_right = Some(UseInOwnRight::NoUse);
@@ -320,4 +332,80 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
         .err()
         .expect("a word missing from the word relations should fail to parse");
     assert!(error.to_string().contains("rhythm"), "{error}");
+}
+
+// --- clumsy inflected forms ---
+
+#[test]
+fn a_clumsy_inflected_form_below_its_higher_liveliness_floor_is_dropped() {
+    let lexicon = build_lexicon(&[
+        make_entry("bake"),
+        make_entry("baking").liveliness(5).ing_form_of("bake"),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["bake"]);
+}
+
+#[test]
+fn an_especially_lively_clumsy_inflected_form_is_kept() {
+    let lexicon = build_lexicon(&[
+        make_entry("bamboozle"),
+        make_entry("bamboozling")
+            .liveliness(6)
+            .ing_form_of("bamboozle"),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["bamboozle", "bamboozling"]);
+}
+
+#[test]
+fn a_plural_needs_only_the_usual_liveliness_floor() {
+    let lexicon = build_lexicon(&[
+        make_entry("pear"),
+        make_entry("pears").liveliness(5).plural_of("pear"),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["pear", "pears"]);
+}
+
+// RUNS is a plural as well as a verb form.
+#[test]
+fn a_form_that_is_also_a_plural_needs_only_the_usual_liveliness_floor() {
+    let lexicon = build_lexicon(&[
+        make_entry("run"),
+        make_entry("runs")
+            .liveliness(5)
+            .verb_form_in_s_of("run")
+            .plural_of("run"),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["run", "runs"]);
+}
+
+// RAINIER names a mountain as well as being a comparative of RAINY.
+#[test]
+fn a_name_that_is_also_a_clumsy_inflected_form_needs_only_the_usual_liveliness_floor() {
+    let lexicon = build_lexicon(&[
+        make_entry("rainy"),
+        make_entry("rainier")
+            .liveliness(5)
+            .name_knowledge("general")
+            .comparative_of("rainy"),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["rainier", "rainy"]);
+}
+
+// BAKING is also a noun, as in "the baking took all day".
+#[test]
+fn a_clumsy_form_that_is_also_a_word_in_its_own_right_needs_only_the_usual_liveliness_floor() {
+    let lexicon = build_lexicon(&[
+        make_entry("bake"),
+        make_entry("baking")
+            .liveliness(5)
+            .ing_form_of("bake")
+            .use_in_own_right(UseInOwnRight::BaseMeaning),
+    ]);
+
+    assert_eq!(words_of(&lexicon), ["bake", "baking"]);
 }

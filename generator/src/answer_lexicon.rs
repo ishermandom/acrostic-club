@@ -9,7 +9,7 @@ use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::Context;
 use serde::Deserialize;
 
-use crate::word_relations::{UseInOwnRight, WordMorphology, WordRelations};
+use crate::word_relations::{InflectionKind, UseInOwnRight, WordMorphology, WordRelations};
 use crate::{PACKAGE_PATH, read_path_to_string};
 
 // Every answer must be at least this lively. This rules out junk, awkward forms, offensive or grim
@@ -26,6 +26,13 @@ const FAMILIARITY_FLOOR: u8 = 3;
 // only by being fun to arrive at: a name rated 5 or higher for familiarity passes on the liveliness
 // floor alone, a name rated 4 must rate 5 or higher for liveliness, and a name rated 3 must rate 7.
 const POP_CULTURE_COMBINED_FLOOR: u8 = 13;
+
+// For our purposes, the "clumsy" kinds of inflected form are -ING forms, verb forms in -S,
+// comparatives, and superlatives. The New York Times' acrostics use these inflected forms
+// sparingly, around an order of magnitude less often than they appear in the lexicon. For our
+// generated puzzles, only allow especially lively words, such as BAMBOOZLING, that fall into this
+// category.
+const CLUMSY_FORM_LIVELINESS_FLOOR: u8 = 6;
 
 // What kind of name a word is, as the lexicon tags it.
 #[derive(Deserialize)]
@@ -66,6 +73,11 @@ impl LexiconEntry {
             }
         };
         clears_familiarity_floor && self.liveliness >= LIVELINESS_FLOOR
+    }
+
+    // Whether the entry is a name of either kind.
+    fn is_name(&self) -> bool {
+        !matches!(self.name_knowledge, NameKnowledge::NotAName)
     }
 }
 
@@ -124,6 +136,10 @@ impl AnswerLexicon {
             let morphology = word_relations
                 .morphology(&word)
                 .with_context(|| format!("no word-relations morphology for `{word}`"))?;
+            if is_clumsy_form(&entry, morphology) && entry.liveliness < CLUMSY_FORM_LIVELINESS_FLOOR
+            {
+                continue;
+            }
             let first_letter = Letter::new(word.as_bytes()[0])
                 .expect("a lexicon word should start with a lowercase letter");
             words.push(AnswerWord {
@@ -152,6 +168,29 @@ fn counts_as_inflected(morphology: &WordMorphology) -> bool {
     matches!(
         morphology.use_in_own_right,
         Some(UseInOwnRight::NoUse | UseInOwnRight::NameOnly)
+    )
+}
+
+// Whether a word with `entry` and `morphology` is a clumsy inflected form: it counts as an
+// inflected form, and each of its inflections is of a clumsy kind. RUNS, a plural as well as a verb
+// form, isn't clumsy. Nor is a name such as RAINIER, though it's also a comparative of RAINY.
+fn is_clumsy_form(entry: &LexiconEntry, morphology: &WordMorphology) -> bool {
+    !entry.is_name()
+        && counts_as_inflected(morphology)
+        && morphology
+            .inflections
+            .iter()
+            .all(|inflection| is_clumsy(inflection.kind))
+}
+
+// Whether inflected forms of `kind` read clumsily as answers.
+fn is_clumsy(kind: InflectionKind) -> bool {
+    matches!(
+        kind,
+        InflectionKind::PresentParticiple
+            | InflectionKind::ThirdPersonSingular
+            | InflectionKind::Comparative
+            | InflectionKind::Superlative
     )
 }
 
