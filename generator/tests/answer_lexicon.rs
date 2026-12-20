@@ -1,25 +1,34 @@
-// Tests for `AnswerLexicon`: which lexicon words may serve as answers.
+// Tests for `AnswerLexicon`: which lexicon words may serve as answers, and what the answer search
+// needs to know about each, such as whether it counts as an inflected form.
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
+use acrostic_generator::word_relations::{UseInOwnRight, WordRelations};
 use serde_json::{Map, Value, json};
 
 // A lexicon entry for a test to parse. `make_entry` rates it to clear every floor, and each test
 // overrides only the ratings it checks, as in `make_entry("rhythm").liveliness(3)`.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct LexiconEntry {
     word: &'static str,
     familiarity: u8,
     liveliness: u8,
     name_knowledge: &'static str,
+    // The word's inflections, each a base word and a kind, as `("pear", "plural")` for PEARS.
+    inflections: Vec<(&'static str, &'static str)>,
+    // Whether the word is an inflected form, and if so, whether it's also a word in its own right.
+    use_in_own_right: Option<UseInOwnRight>,
 }
 
-// An entry for `word` that clears every floor: a familiar, lively word that names nothing.
+// An entry for `word` that clears every floor: a familiar, lively word that names nothing and is
+// not an inflected form of another word.
 fn make_entry(word: &'static str) -> LexiconEntry {
     LexiconEntry {
         word,
         familiarity: 7,
         liveliness: 5,
         name_knowledge: "none",
+        inflections: Vec::new(),
+        use_in_own_right: None,
     }
 }
 
@@ -41,6 +50,31 @@ impl LexiconEntry {
             ..self
         }
     }
+
+    fn plural_of(self, base: &'static str) -> Self {
+        self.inflected_as(base, "plural")
+    }
+
+    fn past_of(self, base: &'static str) -> Self {
+        self.inflected_as(base, "past")
+    }
+
+    fn use_in_own_right(self, use_in_own_right: UseInOwnRight) -> Self {
+        Self {
+            use_in_own_right: Some(use_in_own_right),
+            ..self
+        }
+    }
+
+    // Records the word as a `kind` of inflected form of `base`, and as only an inflected form
+    // unless `use_in_own_right` says otherwise.
+    fn inflected_as(mut self, base: &'static str, kind: &'static str) -> Self {
+        self.inflections.push((base, kind));
+        if self.use_in_own_right.is_none() {
+            self.use_in_own_right = Some(UseInOwnRight::NoUse);
+        }
+        self
+    }
 }
 
 // Parses a lexicon that holds `entries`.
@@ -56,16 +90,51 @@ fn build_lexicon(entries: &[LexiconEntry]) -> AnswerLexicon {
             (entry.word.to_string(), ratings)
         })
         .collect();
-    AnswerLexicon::parse(&Value::Object(lexicon_json).to_string())
+    let word_relations_json: Map<String, Value> = entries
+        .iter()
+        .map(|entry| {
+            let morphology = json!({"inflections": entry.inflections, "use_in_own_right": entry.use_in_own_right});
+            (entry.word.to_string(), morphology)
+        })
+        .collect();
+    let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
+        .expect("the word relations should parse");
+    AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
         .expect("the lexicon should parse")
 }
 
+// Parses raw lexicon JSON, for the tests of malformed input. Gives every word a word-relations
+// entry as a plain word, so that the lexicon JSON holds a test's only defect.
+fn parse_raw_lexicon(lexicon_json: &str) -> anyhow::Result<AnswerLexicon> {
+    let entries: Map<String, Value> =
+        serde_json::from_str(lexicon_json).expect("the lexicon JSON should be an object");
+    let plain_word_morphology = json!({"inflections": [], "use_in_own_right": null});
+    let word_relations_json: Map<String, Value> = entries
+        .keys()
+        .map(|word| (word.clone(), plain_word_morphology.clone()))
+        .collect();
+    let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
+        .expect("the word relations should parse");
+    AnswerLexicon::parse(lexicon_json, &word_relations)
+}
+
+// The lexicon's answer words, in its order.
 fn words_of(lexicon: &AnswerLexicon) -> Vec<&str> {
     lexicon
         .words()
         .iter()
         .map(|word| word.word.as_str())
         .collect()
+}
+
+// Whether the lexicon marks `word`, which it must hold, as an inflected form.
+fn is_marked_inflected(lexicon: &AnswerLexicon, word: &str) -> bool {
+    lexicon
+        .words()
+        .iter()
+        .find(|answer_word| answer_word.word == word)
+        .unwrap_or_else(|| panic!("the lexicon should hold {word}"))
+        .is_inflected
 }
 
 // --- the floors ---
@@ -161,7 +230,7 @@ fn entries_other_than_lowercase_words_are_dropped() {
 
 #[test]
 fn a_missing_name_tag_fails_to_parse() {
-    let result = AnswerLexicon::parse(r#"{"nephew": {"familiarity": 7, "liveliness": 4}}"#);
+    let result = parse_raw_lexicon(r#"{"nephew": {"familiarity": 7, "liveliness": 4}}"#);
 
     let error = result
         .err()
@@ -171,7 +240,7 @@ fn a_missing_name_tag_fails_to_parse() {
 
 #[test]
 fn an_unknown_name_tag_fails_to_parse() {
-    let result = AnswerLexicon::parse(
+    let result = parse_raw_lexicon(
         r#"{"beyonce": {"familiarity": 6, "liveliness": 6, "name_knowledge": "unsure"}}"#,
     );
 
@@ -189,4 +258,66 @@ fn answer_words_keep_their_ratings() {
 
     let rhythm = &lexicon.words()[0];
     assert_eq!((rhythm.familiarity, rhythm.liveliness), (6, 4));
+}
+
+// --- inflected forms ---
+
+#[test]
+fn an_inflected_form_is_marked_as_one() {
+    let lexicon = build_lexicon(&[make_entry("pear"), make_entry("pears").plural_of("pear")]);
+
+    assert!(is_marked_inflected(&lexicon, "pears"));
+}
+
+#[test]
+fn a_form_that_dictionaries_list_as_an_adjective_is_not_marked_inflected() {
+    let lexicon = build_lexicon(&[
+        make_entry("tire"),
+        make_entry("tired")
+            .past_of("tire")
+            .use_in_own_right(UseInOwnRight::BaseMeaning),
+    ]);
+
+    assert!(!is_marked_inflected(&lexicon, "tired"));
+}
+
+// GLASSES also means eyeglasses.
+#[test]
+fn a_form_with_a_meaning_of_its_own_is_not_marked_inflected() {
+    let lexicon = build_lexicon(&[
+        make_entry("glass"),
+        make_entry("glasses")
+            .plural_of("glass")
+            .use_in_own_right(UseInOwnRight::NewMeaning),
+    ]);
+
+    assert!(!is_marked_inflected(&lexicon, "glasses"));
+}
+
+// CARDINALS names teams as well as being a plural of CARDINAL.
+#[test]
+fn a_form_whose_only_meaning_of_its_own_is_a_name_is_marked_inflected() {
+    let lexicon = build_lexicon(&[
+        make_entry("cardinal"),
+        make_entry("cardinals")
+            .plural_of("cardinal")
+            .use_in_own_right(UseInOwnRight::NameOnly),
+    ]);
+
+    assert!(is_marked_inflected(&lexicon, "cardinals"));
+}
+
+#[test]
+fn a_word_missing_from_the_word_relations_fails_to_parse() {
+    let word_relations = WordRelations::parse("{}").expect("the word relations should parse");
+
+    let result = AnswerLexicon::parse(
+        r#"{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}"#,
+        &word_relations,
+    );
+
+    let error = result
+        .err()
+        .expect("a word missing from the word relations should fail to parse");
+    assert!(error.to_string().contains("rhythm"), "{error}");
 }

@@ -7,6 +7,7 @@ use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::answer_search::{
     AnswerChoice, AnswerSearch, CountRange, PuzzleText, RatingTargets,
 };
+use acrostic_generator::word_relations::WordRelations;
 use serde_json::{Map, Value, json};
 
 // The puzzle number that the search tests pass. For two answers, its rating targets call for two
@@ -23,6 +24,8 @@ struct TestWord {
     word: &'static str,
     familiarity: u8,
     liveliness: u8,
+    // The word that this one is a plural of, if any.
+    base: Option<&'static str>,
 }
 
 fn make_word(word: &'static str) -> TestWord {
@@ -30,6 +33,7 @@ fn make_word(word: &'static str) -> TestWord {
         word,
         familiarity: 7,
         liveliness: 5,
+        base: None,
     }
 }
 
@@ -43,6 +47,13 @@ impl TestWord {
 
     fn liveliness(self, liveliness: u8) -> Self {
         Self { liveliness, ..self }
+    }
+
+    fn plural_of(self, base: &'static str) -> Self {
+        Self {
+            base: Some(base),
+            ..self
+        }
     }
 }
 
@@ -59,7 +70,22 @@ fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
             (word.word.to_string(), entry)
         })
         .collect();
-    let lexicon = AnswerLexicon::parse(&Value::Object(lexicon_json).to_string())
+    // The morphology of each word, marking a plural as only an inflected form.
+    let word_relations_json: Map<String, Value> = words
+        .iter()
+        .map(|word| {
+            let morphology = match word.base {
+                Some(base) => {
+                    json!({"inflections": [[base, "plural"]], "use_in_own_right": "none"})
+                }
+                None => json!({"inflections": [], "use_in_own_right": null}),
+            };
+            (word.word.to_string(), morphology)
+        })
+        .collect();
+    let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
+        .expect("the word relations should parse");
+    let lexicon = AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
         .expect("the lexicon should parse");
     AnswerSearch::new(lexicon)
 }
@@ -336,4 +362,37 @@ fn answers_that_miss_their_rating_targets_are_found_at_a_wider_range() {
         .expect("the puzzle should have answers");
 
     assert_eq!(choice.count_range, CountRange::Within(2));
+}
+
+// --- inflected forms ---
+
+#[test]
+fn the_answers_hold_at_most_one_inflected_form() {
+    // PRASE, a green quartz, and BEAKS hold one inflected form, while PEARS and BEAKS hold two.
+    // Without the cap, the solver would choose PEARS, which comes first.
+    let search = build_rated_search(&[
+        make_word("beaks").plural_of("beak"),
+        make_word("pears").plural_of("pear"),
+        make_word("prase"),
+    ]);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("Pb Aa Rk Se Es", "PB"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["prase", "beaks"]);
+}
+
+#[test]
+fn a_puzzle_whose_only_answers_hold_two_inflected_forms_has_no_answers() {
+    // Only PEARS and BEAKS fit, and both are inflected forms.
+    let search = build_rated_search(&[
+        make_word("beaks").plural_of("beak"),
+        make_word("pears").plural_of("pear"),
+    ]);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Pb Aa Rk Se Es", "PB"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
 }

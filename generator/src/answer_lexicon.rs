@@ -1,6 +1,7 @@
 // The words that stage 2 may choose as answers: the entries of `data/lexicon.json` that clear the
-// floors on familiarity and liveliness. Rules that depend on the puzzle, such as which letters its
-// quote holds, apply in the search.
+// floors on familiarity and liveliness. Each word carries the metadata that the search needs, such
+// as its ratings and whether it counts as an inflected form. Rules that depend on the puzzle, such
+// as which letters its quote holds, apply in the search.
 
 use std::collections::BTreeMap;
 
@@ -8,6 +9,7 @@ use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::Context;
 use serde::Deserialize;
 
+use crate::word_relations::{UseInOwnRight, WordMorphology, WordRelations};
 use crate::{PACKAGE_PATH, read_path_to_string};
 
 // Every answer must be at least this lively. This rules out junk, awkward forms, offensive or grim
@@ -78,6 +80,9 @@ pub struct AnswerWord {
     pub familiarity: u8,
     // How good an answer the word makes, from 1 to 7.
     pub liveliness: u8,
+    // Whether the word counts as an inflected form, such as a plural or a past tense, rather than a
+    // word in its own right.
+    pub is_inflected: bool,
 }
 
 pub struct AnswerLexicon {
@@ -86,49 +91,68 @@ pub struct AnswerLexicon {
 }
 
 impl AnswerLexicon {
-    // Reads `data/lexicon.json`.
+    // Reads `data/lexicon.json`, with `data/word_relations.json` to tell which words are inflected
+    // forms.
     //
     // TODO: once the search also reads `data/phrases.json`, give a phrase and a lexicon word that
     // hold the same letters, such as `drag on` and `dragon`, a shared root key, so that no puzzle
     // holds both.
     pub async fn load() -> anyhow::Result<Self> {
+        let word_relations = WordRelations::load().await?;
         let path = PACKAGE_PATH.join("data/lexicon.json");
         let lexicon_json = read_path_to_string(&path).await?;
-        Self::parse(&lexicon_json).with_context(|| format!("while parsing {path:?}"))
+        Self::parse(&lexicon_json, &word_relations)
+            .with_context(|| format!("while parsing {path:?}"))
     }
 
     // Parses the lexicon's JSON, an object mapping each word to its ratings, as in
     // `{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}`. Keeps only the
     // words that may serve as answers: plain lowercase words that clear the floors and aren't
-    // stretched.
-    pub fn parse(lexicon_json: &str) -> anyhow::Result<Self> {
+    // stretched. Fails if any word's morphology is missing, since a word's morphology tells whether
+    // the word is an inflected form.
+    pub fn parse(lexicon_json: &str, word_relations: &WordRelations) -> anyhow::Result<Self> {
         let entries: BTreeMap<String, LexiconEntry> = serde_json::from_str(lexicon_json)?;
-        let words = entries
-            .into_iter()
-            .filter(|(word, entry)| {
-                !word.is_empty()
-                    && word.bytes().all(|byte| byte.is_ascii_lowercase())
-                    && !is_stretched(word)
-                    && entry.clears_floors()
-            })
-            .map(|(word, entry)| {
-                let first_letter = Letter::new(word.as_bytes()[0])
-                    .expect("a lexicon word should start with a lowercase letter");
-                AnswerWord {
-                    letters: LetterSet::from_str(&word),
-                    first_letter,
-                    word,
-                    familiarity: entry.familiarity,
-                    liveliness: entry.liveliness,
-                }
-            })
-            .collect();
+        let mut words = vec![];
+        for (word, entry) in entries {
+            let can_serve_as_answer = !word.is_empty()
+                && word.bytes().all(|byte| byte.is_ascii_lowercase())
+                && !is_stretched(&word)
+                && entry.clears_floors();
+            if !can_serve_as_answer {
+                continue;
+            }
+            let morphology = word_relations
+                .morphology(&word)
+                .with_context(|| format!("no word-relations morphology for `{word}`"))?;
+            let first_letter = Letter::new(word.as_bytes()[0])
+                .expect("a lexicon word should start with a lowercase letter");
+            words.push(AnswerWord {
+                letters: LetterSet::from_str(&word),
+                first_letter,
+                is_inflected: counts_as_inflected(morphology),
+                word,
+                familiarity: entry.familiarity,
+                liveliness: entry.liveliness,
+            });
+        }
         Ok(Self { words })
     }
 
     pub fn words(&self) -> &[AnswerWord] {
         &self.words
     }
+}
+
+// Whether a word with the given morphology counts toward the answer search's cap on inflected
+// forms. An inflected form counts unless it also stands as a word in its own right, such as GLASSES
+// (meaning eyeglasses). A form whose only standalone use is as a name still counts as inflected:
+// for example, CARDINALS is a sports team name, but it's a relatively duller way to use up a spare
+// S, evaluated like any other plural.
+fn counts_as_inflected(morphology: &WordMorphology) -> bool {
+    matches!(
+        morphology.use_in_own_right,
+        Some(UseInOwnRight::NoUse | UseInOwnRight::NameOnly)
+    )
 }
 
 // Whether `word` repeats a letter, or a pair of letters, three times in a row, as SHHHHH and

@@ -1,7 +1,8 @@
 // Stage 2's answer search by integer programming with HiGHS. For each puzzle, the solver chooses
 // one answer per letter of the source, each starting with that letter, so that together the answers
 // use every letter of the quote exactly once. The answers also follow familiarity and liveliness
-// rating distributions that roughly match those of New York Times acrostics.
+// rating distributions that roughly match those of New York Times acrostics, and hold few inflected
+// word forms.
 //
 // Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
@@ -50,6 +51,12 @@ const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
 // every answer set it already chose. Requiring room to spread leaves few puzzles that need a retry,
 // so the retries cost little.
 const PLACEMENT_RETRIES: usize = 3;
+
+// The most inflected forms, such as plurals and past tenses, that one puzzle's answers may hold.
+// Inflected forms use up common letters but are a bit dull as answers. The New York Times'
+// acrostics use a median of 1 inflected form per puzzle. Enforce that as a limit for our generated
+// puzzles as well.
+const INFLECTED_FORM_CAP: usize = 1;
 
 // The share of New York Times acrostic answers at one rating.
 struct RatingShare {
@@ -452,6 +459,9 @@ fn build_problem(
             problem.require_count(within_range(target), |word| word.familiarity == rating);
         }
     }
+
+    // At most `INFLECTED_FORM_CAP` answers may be inflected forms.
+    problem.require_count(AtMost(INFLECTED_FORM_CAP), |word| word.is_inflected);
 
     // Each excluded set loses at least one of its answers.
     for set in excluded_sets {
