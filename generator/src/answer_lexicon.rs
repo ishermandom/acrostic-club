@@ -95,6 +95,8 @@ pub struct AnswerWord {
     // Whether the word counts as an inflected form, such as a plural or a past tense, rather than a
     // word in its own right.
     pub is_inflected: bool,
+    // Whether the word is a name, such as BEYONCE or BOSTON.
+    pub is_name: bool,
 }
 
 pub struct AnswerLexicon {
@@ -146,6 +148,7 @@ impl AnswerLexicon {
                 letters: LetterSet::from_str(&word),
                 first_letter,
                 is_inflected: counts_as_inflected(morphology),
+                is_name: entry.is_name(),
                 word,
                 familiarity: entry.familiarity,
                 liveliness: entry.liveliness,

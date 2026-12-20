@@ -2,7 +2,7 @@
 // one answer per letter of the source, each starting with that letter, so that together the answers
 // use every letter of the quote exactly once. The answers also follow familiarity and liveliness
 // rating distributions that roughly match those of New York Times acrostics, and hold few inflected
-// word forms.
+// word forms and few names.
 //
 // Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
@@ -57,6 +57,11 @@ const PLACEMENT_RETRIES: usize = 3;
 // acrostics use a median of 1 inflected form per puzzle. Enforce that as a limit for our generated
 // puzzles as well.
 const INFLECTED_FORM_CAP: usize = 1;
+
+// The most names, such as BEYONCE or BOSTON, that one puzzle's answers may hold. Some names make
+// lively answers, but many date quickly, and left free they crowd in. The New York Times' acrostics
+// use a median of 2 names per puzzle.
+const NAME_CAP: usize = 2;
 
 // The most short answers, such as GLOBE, that one puzzle's answer set may hold. For now puzzles
 // hold none, matching the annealing search.
@@ -485,6 +490,9 @@ fn build_problem(
 
     // At most `INFLECTED_FORM_CAP` answers may be inflected forms.
     problem.require_count(AtMost(INFLECTED_FORM_CAP), |word| word.is_inflected);
+
+    // At most `NAME_CAP` answers may be names.
+    problem.require_count(AtMost(NAME_CAP), |word| word.is_name);
 
     // At most `short_answer_cap` answers may be short.
     problem.require_count(AtMost(*short_answer_cap), |word| is_short(word));

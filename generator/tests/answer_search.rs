@@ -24,6 +24,9 @@ struct TestWord {
     word: &'static str,
     familiarity: u8,
     liveliness: u8,
+    // What kind of name the word is, as the lexicon tags it: `"pop_culture"`, `"general"`, or
+    // `"none"`.
+    name_knowledge: &'static str,
     // The word that this one is a plural of, if any.
     base: Option<&'static str>,
 }
@@ -33,6 +36,7 @@ fn make_word(word: &'static str) -> TestWord {
         word,
         familiarity: 7,
         liveliness: 5,
+        name_knowledge: "none",
         base: None,
     }
 }
@@ -47,6 +51,13 @@ impl TestWord {
 
     fn liveliness(self, liveliness: u8) -> Self {
         Self { liveliness, ..self }
+    }
+
+    fn name_knowledge(self, name_knowledge: &'static str) -> Self {
+        Self {
+            name_knowledge,
+            ..self
+        }
     }
 
     fn plural_of(self, base: &'static str) -> Self {
@@ -65,7 +76,7 @@ fn build_lexicon(words: &[TestWord]) -> AnswerLexicon {
             let entry = json!({
                 "familiarity": word.familiarity,
                 "liveliness": word.liveliness,
-                "name_knowledge": "none",
+                "name_knowledge": word.name_knowledge,
             });
             (word.word.to_string(), entry)
         })
@@ -397,6 +408,38 @@ fn a_puzzle_whose_only_answers_hold_two_inflected_forms_has_no_answers() {
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Pb Aa Rk Se Es", "PB"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+// --- names ---
+
+#[test]
+fn a_puzzle_may_hold_two_names() {
+    let search = build_rated_search(&[
+        make_word("almond").name_knowledge("general"),
+        make_word("art"),
+        make_word("butter").name_knowledge("pop_culture"),
+    ]);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["almond", "butter", "art"]);
+}
+
+#[test]
+fn a_puzzle_whose_only_answers_hold_three_names_has_no_answers() {
+    // Only ALMOND, BUTTER, and ART fit, and all three are names.
+    let search = build_rated_search(&[
+        make_word("almond").name_knowledge("general"),
+        make_word("art").name_knowledge("general"),
+        make_word("butter").name_knowledge("pop_culture"),
+    ]);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
 
     let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");

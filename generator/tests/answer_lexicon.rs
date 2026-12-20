@@ -334,6 +334,20 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
     assert!(error.to_string().contains("rhythm"), "{error}");
 }
 
+// --- names ---
+
+#[test]
+fn names_of_either_kind_count_as_names() {
+    let lexicon = build_lexicon(&[
+        make_entry("beyonce").name_knowledge("pop_culture"),
+        make_entry("boston").name_knowledge("general"),
+        make_entry("nephew").name_knowledge("none"),
+    ]);
+
+    let names: Vec<bool> = lexicon.words().iter().map(|word| word.is_name).collect();
+    assert_eq!(names, [true, true, false]);
+}
+
 // --- clumsy inflected forms ---
 
 #[test]
