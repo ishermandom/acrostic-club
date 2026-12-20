@@ -58,6 +58,12 @@ const PLACEMENT_RETRIES: usize = 3;
 // puzzles as well.
 const INFLECTED_FORM_CAP: usize = 1;
 
+// The most short answers, such as GLOBE, that one puzzle's answer set may hold. For now puzzles
+// hold none, matching the annealing search.
+//
+// TODO: let puzzles hold a few short answers (`tasks.md` #short-answers).
+const SHORT_ANSWER_CAP: usize = 0;
+
 // The share of New York Times acrostic answers at one rating.
 struct RatingShare {
     rating: u8,
@@ -228,11 +234,18 @@ struct PuzzleConstraints {
     // least that many answers to contain the letter.
     most_copies_in_one_word: LetterSet,
     rating_targets: RatingTargets,
+    // The most short answers that the puzzle's answers may hold.
+    short_answer_cap: usize,
 }
 
 impl PuzzleConstraints {
-    // Computes the constraints for the puzzle numbered `puzzle_number` with `text`.
-    fn new(puzzle_number: usize, text: &PuzzleText) -> anyhow::Result<Self> {
+    // Computes the constraints for the puzzle numbered `puzzle_number` with `text`, whose answers
+    // may hold at most `short_answer_cap` short answers.
+    fn new(
+        puzzle_number: usize,
+        text: &PuzzleText,
+        short_answer_cap: usize,
+    ) -> anyhow::Result<Self> {
         let source = text
             .source_letters
             .bytes()
@@ -246,6 +259,7 @@ impl PuzzleConstraints {
             most_copies_in_one_word: most_copies_in_one_word(&text.quote_letters),
             rating_targets: RatingTargets::draw(puzzle_number, source.len()),
             source,
+            short_answer_cap,
         })
     }
 }
@@ -288,16 +302,24 @@ impl AnswerChoice {
 // The answer search, holding the lexicon it shares across puzzles.
 pub struct AnswerSearch {
     lexicon: AnswerLexicon,
+    // The most short answers that each puzzle's answers may hold.
+    short_answer_cap: usize,
 }
 
 impl AnswerSearch {
-    // Reads the lexicon from `data/lexicon.json`.
+    // Reads the lexicon from `data/lexicon.json`, and holds each puzzle to `SHORT_ANSWER_CAP` short
+    // answers.
     pub async fn load() -> anyhow::Result<Self> {
-        Ok(Self::new(AnswerLexicon::load().await?))
+        Ok(Self::new(AnswerLexicon::load().await?, SHORT_ANSWER_CAP))
     }
 
-    pub fn new(lexicon: AnswerLexicon) -> Self {
-        Self { lexicon }
+    // A search among the words of `lexicon`, whose puzzles may each hold at most `short_answer_cap`
+    // short answers.
+    pub fn new(lexicon: AnswerLexicon, short_answer_cap: usize) -> Self {
+        Self {
+            lexicon,
+            short_answer_cap,
+        }
     }
 
     // Chooses answers for the puzzle, and places their letters. The puzzle's number seeds the
@@ -307,7 +329,7 @@ impl AnswerSearch {
         puzzle_number: usize,
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
-        let constraints = PuzzleConstraints::new(puzzle_number, text)?;
+        let constraints = PuzzleConstraints::new(puzzle_number, text, self.short_answer_cap)?;
         // The words that suit the puzzle: they start with a source letter and fit within the
         // quote's letters.
         let candidates: Vec<&AnswerWord> = self
@@ -413,6 +435,7 @@ fn build_problem(
         quote_counts,
         most_copies_in_one_word,
         rating_targets,
+        short_answer_cap,
         ..
     } = constraints;
     let mut problem = SubsetProblem::new(candidates.iter().copied());
@@ -463,6 +486,9 @@ fn build_problem(
     // At most `INFLECTED_FORM_CAP` answers may be inflected forms.
     problem.require_count(AtMost(INFLECTED_FORM_CAP), |word| word.is_inflected);
 
+    // At most `short_answer_cap` answers may be short.
+    problem.require_count(AtMost(*short_answer_cap), |word| is_short(word));
+
     // Each excluded set loses at least one of its answers.
     for set in excluded_sets {
         problem.require_count(AtMost(set.len() - 1), |word| {
@@ -470,6 +496,11 @@ fn build_problem(
         });
     }
     problem.into_highs_problem()
+}
+
+// Whether `word` is a short answer: one of fewer than 6 letters, such as GLOBE.
+fn is_short(word: &AnswerWord) -> bool {
+    word.letters.count() < 6
 }
 
 // What one solve found.

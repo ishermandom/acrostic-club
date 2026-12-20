@@ -57,8 +57,8 @@ impl TestWord {
     }
 }
 
-// A search over `words`.
-fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
+// A lexicon that holds `words`.
+fn build_lexicon(words: &[TestWord]) -> AnswerLexicon {
     let lexicon_json: Map<String, Value> = words
         .iter()
         .map(|word| {
@@ -85,9 +85,14 @@ fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
         .expect("the word relations should parse");
-    let lexicon = AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
-        .expect("the lexicon should parse");
-    AnswerSearch::new(lexicon)
+    AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
+        .expect("the lexicon should parse")
+}
+
+// A search over `words`, whose puzzles may hold any number of short answers, since most test words
+// are short.
+fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
+    AnswerSearch::new(build_lexicon(words), words.len())
 }
 
 // A search over `words`, each rated as `make_word` rates it.
@@ -392,6 +397,33 @@ fn a_puzzle_whose_only_answers_hold_two_inflected_forms_has_no_answers() {
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Pb Aa Rk Se Es", "PB"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+// --- short answers ---
+
+#[test]
+fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
+    // The answers ALMOND, BUTTER, and ART hold one short answer.
+    let words = [make_word("almond"), make_word("art"), make_word("butter")];
+    let search = AnswerSearch::new(build_lexicon(&words), 1);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["almond", "butter", "art"]);
+}
+
+#[test]
+fn a_puzzle_whose_only_answers_hold_more_short_answers_than_the_cap_has_no_answers() {
+    // Only ALMOND, BUTTER, and ART fit, and ART is short.
+    let words = [make_word("almond"), make_word("art"), make_word("butter")];
+    let search = AnswerSearch::new(build_lexicon(&words), 0);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
 
     let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");
