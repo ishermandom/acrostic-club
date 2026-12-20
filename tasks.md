@@ -78,9 +78,14 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     over the lexicon once, offline.
   - Note: some British spellings, such as `theatre`, are considered acceptable
     in American crosswords even when they are unflagged.
-- [ ] **Take word forms and roots from `data/word_relations.json`** — in place
-      of CatVar and the lemma database, in rules on inflected forms and shared
-      roots.
+- [ ] **Take word forms and roots from `data/word_relations.json`**
+      {#word-relation-roots} — in place of CatVar and the lemma database, in
+      rules on inflected forms and shared roots.
+- [ ] **Keep a clue from sharing a root with the puzzle's other answers** — a
+      clue reading "north" gives away NORTHWARD. Depends on
+      #word-relation-roots.
+- [ ] **Keep clues from naming the puzzle's source** — the answers' first
+      letters spell it out, so a clue naming its author or work gives it away.
 - [ ] **Keep a clue from sharing a long run of letters with its answer** — as
       "cash" would in a clue for CASHMERE, without flagging generic endings
       such as "-tion".
