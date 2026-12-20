@@ -9,6 +9,8 @@ This folder holds data for the generator:
 - `lexicon.json`: candidate answer words, with metadata about each.
 - `phrases.json`: candidate answer phrases, such as `ice cream` and
   `test-tube baby`, with the same metadata.
+- `word_relations.json`: how words relate to one another, such as `leaves` to
+  `leaf` and `leave`.
 
 ## The lexicon
 
@@ -161,9 +163,70 @@ then gave each phrase its spelling and name tag, with
 A phrase whose standard spelling would change its letters is left out, as
 `armour plate` is, which Claude respelled `armor plate`.
 
+## Word relations
+
+`word_relations.json` records how words relate to one another. This serves two
+goals:
+
+- Avoiding relatively less desirable inflected forms in answer words, such as
+  `avoiding` in place of `avoid`.
+- Avoiding near-duplication, such as cluing `avoid` in a puzzle whose quote
+  contains the word `avoided`.
+
+Each word has one entry, in this form:
+
+```json
+"leaves": {
+  "inflections": [["leaf", "plural"], ["leave", "verb_s"]],
+  "use_in_own_right": "none",
+  "roots": ["leaf", "leave"]
+},
+```
+
+- **`inflections`**: every way the word is an inflected form of another word.
+  Each item pairs the base word with the kind of form, as `["leaf", "plural"]`
+  does for `leaves`. A form spelled the same as its base, such as the past tense
+  `put`, lists none. The kinds are:
+  - `plural`
+  - `past`: a past tense or past participle
+  - `ing`
+  - `verb_s`: a verb's -S form, as in "she bakes"
+  - `comparative`
+  - `superlative`
+  - `other`, such as a possessive
+- **`use_in_own_right`**: whether an inflected form is also used as a word in
+  its own right, and how. A word with no inflections reads `null`, and an
+  inflected form reads one of these:
+  - `none`: no use of its own, as for `amassed`
+  - `base_meaning`: also an adjective or noun with its base's meaning, as for
+    `broken`
+  - `new_meaning`: a common meaning of its own, as for `glasses`
+  - `name_only`: a meaning of its own only as a name, as for `orioles`, the
+    baseball team
+- **`roots`**: the simplest English words that the word is built from, through
+  inflections, prefixes, suffixes, and compound parts, wherever each one's
+  meaning still shows: `nightlight` lists `night` and `light`, while `cashmere`
+  lists nothing. A spelling variant lists its standard American spelling, as
+  `theatre` lists `theater`. Some lists also hold a word in between, as `liners`
+  holds both `liner` and `line`, so finding every word that shares a root means
+  following roots through their own entries.
+
+The file covers every lexicon entry, plus 4,145 common words of three to five
+letters that the lexicon lacks, since many longer words are built from them and
+they turn up in quotes and clues. Those short words are wordfreq's words at a
+Zipf frequency of 2.5 or higher that are lowercase entries of macOS's
+`/usr/share/dict/words`.
+
+Claude Opus 5.5 labeled every word at low effort with the system prompt in
+[`generator/prompts/word_relations.md`](../generator/prompts/word_relations.md),
+in batches of 125 words in a shuffled order. Like the ratings, each label is one
+model's judgment, so expect some noise word by word. The least steady call is
+whether a past form such as `nourished` also serves as an adjective.
+
 ## License and credits
 
-`lexicon.json` and `phrases.json` adapt data from these sources:
+`lexicon.json`, `phrases.json`, and `word_relations.json` adapt data from these
+sources:
 
 - [wordfreq](https://github.com/rspeer/wordfreq), by Robyn Speer, under the
   Creative Commons Attribution-ShareAlike 4.0 license

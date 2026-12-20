@@ -78,6 +78,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     over the lexicon once, offline.
   - Note: some British spellings, such as `theatre`, are considered acceptable
     in American crosswords even when they are unflagged.
+- [ ] **Take word forms and roots from `data/word_relations.json`** — in place
+      of CatVar and the lemma database, in rules on inflected forms and shared
+      roots.
 - [ ] **Keep a clue from sharing a long run of letters with its answer** — as
       "cash" would in a clue for CASHMERE, without flagging generic endings
       such as "-tion".
