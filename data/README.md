@@ -83,9 +83,9 @@ stops at a Zipf frequency of 1, about once per 100 million words.
 
 Two smaller sets complete the lexicon:
 
-- **Short words**: the 4- and 5-letter words in wordfreq's list at Zipf 2.5 or
-  higher that hold W, H, F, or Y, which are hard letters to use up. Each word,
-  or its base form, is also a lowercase entry in macOS's
+- **Short words**: the words of five or fewer letters in wordfreq's list at
+  Zipf 2.5 or higher, spelled with plain letters and no letter three times in a
+  row. Each word, or its base form, is also a lowercase entry in macOS's
   `/usr/share/dict/words`, which keeps out abbreviations and chat spellings.
 - **Single words from the phrase list's sources**, such as `faultfinding`, which
   one source writes as `fault-finding`.
@@ -211,11 +211,7 @@ Each word has one entry, in this form:
   holds both `liner` and `line`, so finding every word that shares a root means
   following roots through their own entries.
 
-The file covers every lexicon entry, plus 4,145 common words of three to five
-letters that the lexicon lacks, since many longer words are built from them and
-they turn up in quotes and clues. Those short words are wordfreq's words at a
-Zipf frequency of 2.5 or higher that are lowercase entries of macOS's
-`/usr/share/dict/words`.
+The file covers every lexicon entry.
 
 Claude Opus 5.5 labeled every word at low effort with the system prompt in
 [`generator/prompts/word_relations.md`](../generator/prompts/word_relations.md),
