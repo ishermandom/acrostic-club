@@ -1,10 +1,9 @@
 use crate::cluebank::{BankedClue, ClueBank, ClueSource, clue_bank_path};
 use crate::cluedb::{CLUE_DB, ClueDb};
-use crate::lemma::{LEMMA, Lemma};
+use crate::giveaway::GiveawayCheck;
 use crate::llm::chat_client::ChatClient;
 use crate::llm::new_client;
 use crate::llm::rpcs::{AnswerRequest, ClueRequest};
-use crate::ontology::{ONTOLOGY, Ontology};
 use anyhow::ensure;
 use ordered_float::NotNan;
 use std::path::Path;
@@ -20,8 +19,7 @@ pub struct ClueClient {
     client: Arc<dyn ChatClient>,
     // The Ollama model that writes and checks clues.
     model: String,
-    ontology: Arc<Ontology>,
-    lemma: Arc<Lemma>,
+    giveaway_check: GiveawayCheck,
     clue_db: Arc<ClueDb>,
 }
 
@@ -31,43 +29,22 @@ impl ClueClient {
         Ok(ClueClient {
             client,
             model: model.to_string(),
-            ontology: ONTOLOGY.get().await.clone_error_static()?.clone(),
-            lemma: LEMMA.get().await.clone_error_static()?.clone(),
+            giveaway_check: GiveawayCheck::load().await?,
             clue_db: CLUE_DB.get().await.clone_error_static()?.clone(),
         })
     }
+    // Scores a clue for the answer `word`, or returns `None` for a clue that gives the answer away.
+    // The longer the run of letters that the clue shares with the answer, the lower the score.
     pub fn score(&self, word: &str, clue: &str) -> Option<NotNan<f64>> {
+        if self.giveaway_check.gives_away(word, clue) {
+            return None;
+        }
         let word_letters = LetterString::from_str(word);
         let clue_letters = LetterString::from_str(clue);
-        let mut is_banned = false;
-
-        for banned in self
-            .lemma
-            .alternates(word)
-            .iter()
-            .chain(self.lemma.canonicals(word).iter())
-            .chain(self.ontology.get_conflicts(word).iter())
-        {
-            let banned_letters = LetterString::from_str(&banned);
-            if banned_letters.len() >= 3 {
-                if clue_letters
-                    .windows(banned_letters.len())
-                    .any(|x| x == &*banned_letters)
-                {
-                    // eprintln!("clue {:?} contains {:?} which is banned for {:?}", clue, banned,
-                    // word);
-                    is_banned = true;
-                }
-            }
-        }
-        if is_banned {
-            None
-        } else {
-            Some(
-                -(NotNan::new(longest_subsequence(&word_letters, &clue_letters) as f64)
-                    .expect("a length should never be NaN")),
-            )
-        }
+        Some(
+            -(NotNan::new(longest_subsequence(&word_letters, &clue_letters) as f64)
+                .expect("a length should never be NaN")),
+        )
     }
     // Returns the tag of a clue for `answer` in the puzzle with index `puzzle_index`: one of
     // `bank`'s clues when it has any, picked by `ClueBank::clue_for_puzzle`, or else a new clue,

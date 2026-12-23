@@ -13,8 +13,8 @@ pub mod cluebank;
 pub mod cluedb;
 pub mod clues;
 pub mod command_line;
-pub mod conflict_set;
 pub mod dict;
+pub mod giveaway;
 #[cfg(feature = "highs")]
 pub mod highs_solver;
 #[cfg(feature = "highs")]
@@ -25,7 +25,6 @@ pub mod lemma;
 pub mod letter_placement;
 pub mod llm;
 pub mod maintenance;
-pub mod ontology;
 pub mod puzzle;
 pub mod puzzle_stage;
 pub mod quote;
@@ -38,7 +37,6 @@ pub mod subseq;
 pub mod subset_problem;
 pub mod trie;
 pub mod trie_table;
-pub mod turtle;
 pub mod util;
 pub mod word_relations;
 pub mod words_and_marks;

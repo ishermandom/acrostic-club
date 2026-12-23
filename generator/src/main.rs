@@ -15,7 +15,6 @@ use acrostic_generator::llm::{DEFAULT_MODEL_NAME, new_client};
 use acrostic_generator::puzzle_stage::LoadedPuzzleStage;
 use acrostic_generator::quote::build_quotes;
 use acrostic_generator::site::build_site;
-use acrostic_generator::turtle::db::build_ontolex_turtle;
 use acrostic_generator::util::interrupt::{CleanupSender, run_with_interrupts};
 
 #[global_allocator]
@@ -35,7 +34,6 @@ async fn main_impl(cleanup: CleanupSender) -> anyhow::Result<()> {
             Some("quotes") => build_quotes().await?,
             Some("dict") => build_dict().await?,
             Some("site") => build_site().await?,
-            Some("turtle") => build_ontolex_turtle().await?,
             // Records a person's edit of one clue's text, along with the person's satisfying review
             // of it, renaming the clue's tag in the puzzles too when the tag changes. Only people
             // run this command, since it credits every edit to a person: a model's edits go through

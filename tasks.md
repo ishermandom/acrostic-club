@@ -23,6 +23,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       only `data/lexicon.json`.
   - Open question: how should a puzzle show an answer's word breaks? The
     Times marks nearly all of them in the clue, as `(2 wds.)` or `(hyph.)`.
+  - Note: `GiveawayCheck` rejects a clue when one of its words shares a root
+    with the answer. For a phrase that holds "the" or "of", it would reject
+    every clue that holds the same word.
 - [ ] **Revisit the 15,000-word cap on the tries** — the word-pair trie
       likely held the cap down; weigh how many more puzzles a higher cap
       solves against more obscure answers and slower searches.
@@ -40,10 +43,6 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       stages on each quote that stage 0 now accepts but has no puzzle, leaving
       the existing puzzles untouched. Then write clues for the answers new to
       the clue bank, ideally with Fable as the setter and Opus as the grader.
-- [ ] **Use the lemma list during the ontology walk** — for example, to also
-      ban words related to a plural or past-tense answer's base word. The
-      approach is open; see `generator/banned-word-findings.md`, and delete
-      that file once this is done.
 
 ## Backlog
 

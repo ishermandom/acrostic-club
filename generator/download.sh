@@ -34,23 +34,6 @@ publish() {
   mv "$scratch/$1" "$shared_build/$1" || exit 1
 }
 
-dbnary=http://kaiko.getalp.org/static/ontolex/latest
-for part in ontolex etymology; do
-  dictionary="en_dbnary_$part.ttl"
-  if [ ! -e "$shared_build/$dictionary" ]; then
-    fetch "$dbnary/$dictionary.bz2" "$dictionary.bz2"
-    bzip2 --decompress "$scratch/$dictionary.bz2" || exit 1
-    if [ "$part" = etymology ]; then
-      # Turtle allows one language tag per label, but DBnary gives some labels
-      # several, as in `"pincil"@xno,fro`, so the parser rejects the file. The
-      # generator never reads labels, so drop them all.
-      grep -v rdfs:label "$scratch/$dictionary" > "$scratch/filtered" || exit 1
-      mv "$scratch/filtered" "$scratch/$dictionary" || exit 1
-    fi
-    publish "$dictionary"
-  fi
-done
-
 if [ ! -e "$shared_build/lemma.en.txt" ]; then
   lemma_repository=https://raw.githubusercontent.com/skywind3000/lemma.en
   fetch "$lemma_repository/refs/heads/master/lemma.en.txt" lemma.en.txt
@@ -69,8 +52,7 @@ fi
 # In a worktree, link each shared file into the worktree's own `build/`.
 if [ "$checkout_root" != "$main_root" ]; then
   mkdir -p "$checkout_root/build/xd" || exit 1
-  for name in en_dbnary_ontolex.ttl en_dbnary_etymology.ttl lemma.en.txt \
-    xd/clues.tsv; do
+  for name in lemma.en.txt xd/clues.tsv; do
     # `-f` replaces whatever the worktree held under that name.
     ln -sf "$shared_build/$name" "$checkout_root/build/$name" || exit 1
   done

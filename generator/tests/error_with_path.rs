@@ -7,10 +7,10 @@ use acrostic_generator::error_with_path;
 fn test_error_names_the_action_and_path() {
     let error = io::Error::from(io::ErrorKind::NotFound);
 
-    let message = error_with_path("read", Path::new("build/turtle.dat"))(error).to_string();
+    let message = error_with_path("read", Path::new("build/dict.dat"))(error).to_string();
 
     assert!(message.contains("read"), "{message}");
-    assert!(message.contains("build/turtle.dat"), "{message}");
+    assert!(message.contains("build/dict.dat"), "{message}");
 }
 
 #[test]

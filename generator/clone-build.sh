@@ -1,9 +1,9 @@
 #!/bin/sh
 # Gives a worktree the main checkout's `build/` files as copy-on-write clones,
 # so the generator can run there without rebuilding its outputs or storing a
-# second copy of their many gigabytes. A clone shares its disk blocks with the
-# original until either copy changes, so cloning costs almost no disk. `du`
-# counts each clone at full size; `df` shows the disk actually free.
+# second copy of them. A clone shares its disk blocks with the original until
+# either copy changes, so cloning costs almost no disk. `du` counts each clone
+# at full size; `df` shows the disk actually free.
 #
 # Clones serve better than links here because the generator overwrites its
 # outputs in place. Through a link, rerunning a stage in one worktree would

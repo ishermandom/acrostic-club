@@ -165,13 +165,15 @@ A phrase whose standard spelling would change its letters is left out, as
 
 ## Word relations
 
-`word_relations.json` records how words relate to one another. This serves two
+`word_relations.json` records how words relate to one another. This serves three
 goals:
 
 - Avoiding relatively less desirable inflected forms in answer words, such as
   `avoiding` in place of `avoid`.
 - Avoiding near-duplication, such as cluing `avoid` in a puzzle whose quote
   contains the word `avoided`.
+- Keeping a clue from giving its answer away with a related word, such as
+  `title` in a clue for `retitled`.
 
 Each word has one entry, in this form:
 
