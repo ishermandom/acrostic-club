@@ -359,8 +359,7 @@ impl AnswerSearch {
         // The roots of every word in the quote and source.
         let text_roots: BTreeSet<String> = [&text.quote, &text.source]
             .into_iter()
-            .flat_map(|written_text| words_of(written_text))
-            .flat_map(|word| self.word_relations.roots_of(&word))
+            .flat_map(|written_text| self.word_relations.roots_of_text(written_text))
             .collect();
         // The words that suit the puzzle: they start with a source letter, fit within the quote's
         // letters, and share no root with a word of the quote or source.
@@ -540,21 +539,6 @@ fn build_problem(
 // Whether `word` is a short answer: one of fewer than 6 letters, such as GLOBE.
 fn is_short(word: &AnswerWord) -> bool {
     word.letters.count() < 6
-}
-
-// The words of `text` in lowercase and without accents: `cafe`, `au`, and `lait` for
-// `"Café, au lait!"`.
-//
-// Splitting at apostrophes finds `children` in `"children's"`. It also breaks up contractions, at
-// little cost: the `won` in `"won't"` needlessly rules out WINNER, but few words share a root with
-// such a piece.
-fn words_of(text: &str) -> Vec<String> {
-    any_ascii::any_ascii(text)
-        .to_lowercase()
-        .split(|character: char| !character.is_ascii_lowercase())
-        .filter(|word| !word.is_empty())
-        .map(str::to_string)
-        .collect()
 }
 
 // What one solve found.

@@ -1,5 +1,7 @@
 // Tests for `WordRelations`: reading each word's morphology from `data/word_relations.json`.
 
+use std::collections::BTreeSet;
+
 use acrostic_generator::word_relations::{
     Inflection, InflectionKind, UseInOwnRight, WordRelations,
 };
@@ -123,4 +125,61 @@ fn following_roots_ends_when_two_words_list_each_other() {
 
     let roots: Vec<String> = word_relations.roots_of("sorcerer").into_iter().collect();
     assert_eq!(roots, ["sorcerer", "sorcery"]);
+}
+
+#[test]
+fn the_roots_of_a_text_cover_each_of_its_words() {
+    let word_relations = WordRelations::parse(
+        r#"{"nightlight": {"inflections": [], "use_in_own_right": null, "roots": ["night", "light"]}}"#,
+    )
+    .expect("the word relations should parse");
+
+    let roots = word_relations.roots_of_text("A nightlight!");
+
+    let expected_roots = ["a", "light", "night", "nightlight"].map(str::to_string);
+    assert_eq!(roots, BTreeSet::from(expected_roots));
+}
+
+#[test]
+fn a_contraction_that_the_file_holds_is_not_split() {
+    let word_relations = WordRelations::parse(
+        r#"{"they've": {"inflections": [], "use_in_own_right": null, "roots": ["they", "have"]}}"#,
+    )
+    .expect("the word relations should parse");
+
+    let roots = word_relations.roots_of_text("they've");
+
+    let expected_roots = ["have", "they", "they've"].map(str::to_string);
+    assert_eq!(roots, BTreeSet::from(expected_roots));
+}
+
+#[test]
+fn a_curly_apostrophe_matches_the_straight_one_in_the_file() {
+    let word_relations = WordRelations::parse(
+        r#"{"they've": {"inflections": [], "use_in_own_right": null, "roots": ["they", "have"]}}"#,
+    )
+    .expect("the word relations should parse");
+
+    assert_eq!(
+        word_relations.roots_of_text("they’ve"),
+        word_relations.roots_of_text("they've")
+    );
+}
+
+#[test]
+fn a_possessive_that_the_file_leaves_out_loses_its_ending() {
+    let word_relations = WordRelations::parse("{}").expect("the word relations should parse");
+
+    let roots = word_relations.roots_of_text("pizzeria's");
+
+    assert_eq!(roots, BTreeSet::from(["pizzeria".to_string()]));
+}
+
+#[test]
+fn an_accented_word_that_the_file_leaves_out_loses_its_accents() {
+    let word_relations = WordRelations::parse("{}").expect("the word relations should parse");
+
+    let roots = word_relations.roots_of_text("Café");
+
+    assert_eq!(roots, BTreeSet::from(["cafe".to_string()]));
 }

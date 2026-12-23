@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use anyhow::Context;
 use serde::{Deserialize, Serialize};
+use unicode_segmentation::UnicodeSegmentation;
 
 use crate::{PACKAGE_PATH, read_path_to_string};
 
@@ -127,4 +128,36 @@ impl WordRelations {
         }
         roots
     }
+
+    // Every root of each word in `text`. For example, `"They've nightlights"` has the roots
+    // `they've`, `they`, `have`, `nightlights`, `nightlight`, `night`, and `light`. A word that the
+    // file leaves out is first reduced to plain words, as `café` is to `cafe`.
+    pub fn roots_of_text(&self, text: &str) -> BTreeSet<String> {
+        // Match how `data/word_relations.json` writes words: in lowercase, with straight
+        // apostrophes.
+        let text = text.to_lowercase().replace('’', "'");
+        let mut roots = BTreeSet::new();
+        for word in text.unicode_words() {
+            if self.morphology(word).is_some() {
+                roots.extend(self.roots_of(word));
+            } else {
+                for plain_word in plain_words_of(word) {
+                    roots.extend(self.roots_of(&plain_word));
+                }
+            }
+        }
+        roots
+    }
+}
+
+// The unaccented words, without apostrophes, that `word` holds: `cafe` for `café`, `pizzeria` for
+// `pizzeria's`, and `rock`, `n`, and `roll` for `rock'n'roll`. `data/word_relations.json` may have
+// entries for these when it has none for `word` itself.
+fn plain_words_of(word: &str) -> Vec<String> {
+    any_ascii::any_ascii(word.strip_suffix("'s").unwrap_or(word))
+        .to_lowercase()
+        .split(|character: char| !character.is_ascii_lowercase())
+        .filter(|plain_word| !plain_word.is_empty())
+        .map(str::to_string)
+        .collect()
 }
