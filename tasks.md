@@ -96,6 +96,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 - [ ] **Keep answers without a satisfying clue out of new puzzles** — a few
       little-known names and terms in published puzzles, such as `bromwich`
       and `sahitya`, resisted every kind of clue.
+- [ ] **Weed out banked clues that give their answer away** — such as "Stones
+      set by the calendar" for `birthstones`. `GiveawayCheck` finds them, but
+      judge each by hand, since it also flags some fair clues.
 
 ### Tidy-ups
 
