@@ -109,7 +109,7 @@ impl ClueClient {
                 println!("    candidate clue {clue}");
                 let answers = AnswerRequest {
                     clue: clue.clone(),
-                    letter_count: answer.len(),
+                    letter_count: LetterString::from_text(answer).len(),
                     answer_count: 10,
                 }
                 .build()?

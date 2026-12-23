@@ -1,6 +1,7 @@
 // Tests for `AnswerLexicon`: which entries may serve as answers, and what the answer search needs
 // to know about each, such as whether it counts as an inflected form.
 
+use acrostic_core::letter::{Letter, LetterSet};
 use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::word_relations::{InflectionKind, UseInOwnRight, WordRelations};
 use serde_json::{Map, Value, json};
@@ -99,9 +100,14 @@ impl TestEntry {
     }
 }
 
-// Parses a lexicon file that holds `entries`.
+// Parses a lexicon file that holds `entries`, with an empty phrase list.
 fn build_lexicon(entries: &[TestEntry]) -> AnswerLexicon {
-    let lexicon_json: Map<String, Value> = entries
+    build_lexicon_with_phrases(entries, &[])
+}
+
+// The metadata of `entries` as the lexicon and the phrase list store them.
+fn to_metadata_json(entries: &[TestEntry]) -> String {
+    let metadata_by_spelling: Map<String, Value> = entries
         .iter()
         .map(|entry| {
             let metadata = json!({
@@ -112,6 +118,12 @@ fn build_lexicon(entries: &[TestEntry]) -> AnswerLexicon {
             (entry.spelling.to_string(), metadata)
         })
         .collect();
+    Value::Object(metadata_by_spelling).to_string()
+}
+
+// Parses a lexicon file that holds `entries` and a phrase list that holds `phrases`. As in the
+// data, the word relations cover only the lexicon's words.
+fn build_lexicon_with_phrases(entries: &[TestEntry], phrases: &[TestEntry]) -> AnswerLexicon {
     let word_relations_json: Map<String, Value> = entries
         .iter()
         .map(|entry| {
@@ -125,8 +137,12 @@ fn build_lexicon(entries: &[TestEntry]) -> AnswerLexicon {
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
         .expect("the word relations should parse");
-    AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
-        .expect("the lexicon should parse")
+    AnswerLexicon::parse(
+        &to_metadata_json(entries),
+        &to_metadata_json(phrases),
+        &word_relations,
+    )
+    .expect("the lexicon and phrases should parse")
 }
 
 // Parses raw lexicon JSON, for the tests of malformed input. Gives every word a word-relations
@@ -141,7 +157,7 @@ fn parse_raw_lexicon(lexicon_json: &str) -> anyhow::Result<AnswerLexicon> {
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
         .expect("the word relations should parse");
-    AnswerLexicon::parse(lexicon_json, &word_relations)
+    AnswerLexicon::parse(lexicon_json, "{}", &word_relations)
 }
 
 // The spelling of each of the lexicon's entries, in the lexicon's order.
@@ -153,14 +169,23 @@ fn spellings_of(lexicon: &AnswerLexicon) -> Vec<&str> {
         .collect()
 }
 
+// Where the lexicon holds `spelling`, which it must hold.
+fn index_of(lexicon: &AnswerLexicon, spelling: &str) -> usize {
+    spellings_of(lexicon)
+        .iter()
+        .position(|held_spelling| *held_spelling == spelling)
+        .unwrap_or_else(|| panic!("the lexicon should hold {spelling}"))
+}
+
 // Whether the lexicon marks `spelling`, which it must hold, as an inflected form.
 fn is_marked_inflected(lexicon: &AnswerLexicon, spelling: &str) -> bool {
-    lexicon
-        .entries()
-        .iter()
-        .find(|entry| entry.spelling == spelling)
-        .unwrap_or_else(|| panic!("the lexicon should hold {spelling}"))
-        .is_inflected
+    lexicon.entries()[index_of(lexicon, spelling)].is_inflected
+}
+
+// The roots of `spelling`, which the lexicon must hold.
+fn roots_of(lexicon: &AnswerLexicon, spelling: &str) -> Vec<String> {
+    let roots = &lexicon.entries()[index_of(lexicon, spelling)].roots;
+    roots.iter().cloned().collect()
 }
 
 // --- the floors ---
@@ -241,15 +266,33 @@ fn doubled_letters_and_pairs_are_kept() {
 }
 
 #[test]
-fn entries_other_than_lowercase_words_are_dropped() {
+fn entries_that_hold_digits_or_dots_are_dropped() {
     let lexicon = build_lexicon(&[
         make_entry("0.0million"),
         make_entry("www.npr.org"),
-        make_entry("Nephew"),
         make_entry("nephew"),
     ]);
 
     assert_eq!(spellings_of(&lexicon), ["nephew"]);
+}
+
+#[test]
+fn words_with_accents_or_apostrophes_are_kept() {
+    let lexicon = build_lexicon(&[make_entry("frappé"), make_entry("s'mores").liveliness(6)]);
+
+    assert_eq!(spellings_of(&lexicon), ["frappé", "s'mores"]);
+}
+
+#[test]
+fn only_the_livelier_of_two_words_with_the_same_letters_is_kept() {
+    let lexicon = build_lexicon(&[
+        make_entry("chateau").liveliness(6),
+        make_entry("château").liveliness(5),
+        make_entry("smores").liveliness(6),
+        make_entry("s'mores").liveliness(7),
+    ]);
+
+    assert_eq!(spellings_of(&lexicon), ["chateau", "s'mores"]);
 }
 
 // --- name tags ---
@@ -261,7 +304,7 @@ fn a_missing_name_tag_fails_to_parse() {
     let error = result
         .err()
         .expect("an entry without a name tag should fail to parse");
-    assert!(error.to_string().contains("name_knowledge"), "{error}");
+    assert!(format!("{error:#}").contains("name_knowledge"), "{error:#}");
 }
 
 #[test]
@@ -273,7 +316,7 @@ fn an_unknown_name_tag_fails_to_parse() {
     let error = result
         .err()
         .expect("an unknown name tag should fail to parse");
-    assert!(error.to_string().contains("unsure"), "{error}");
+    assert!(format!("{error:#}").contains("unsure"), "{error:#}");
 }
 
 // --- ratings ---
@@ -339,13 +382,14 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
 
     let result = AnswerLexicon::parse(
         r#"{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}"#,
+        "{}",
         &word_relations,
     );
 
     let error = result
         .err()
         .expect("a word missing from the word relations should fail to parse");
-    assert!(error.to_string().contains("rhythm"), "{error}");
+    assert!(format!("{error:#}").contains("rhythm"), "{error:#}");
 }
 
 // --- roots ---
@@ -354,12 +398,10 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
 fn an_entrys_roots_include_the_entry_itself() {
     let lexicon = build_lexicon(&[make_entry("nightlight").roots(&["night", "light"])]);
 
-    let roots: Vec<&str> = lexicon.entries()[0]
-        .roots
-        .iter()
-        .map(String::as_str)
-        .collect();
-    assert_eq!(roots, ["light", "night", "nightlight"]);
+    assert_eq!(
+        roots_of(&lexicon, "nightlight"),
+        ["light", "night", "nightlight"]
+    );
 }
 
 // --- names ---
@@ -454,4 +496,146 @@ fn a_clumsy_form_that_is_also_a_word_in_its_own_right_needs_only_the_usual_livel
     ]);
 
     assert_eq!(spellings_of(&lexicon), ["bake", "baking"]);
+}
+
+#[test]
+fn a_word_with_an_apostrophe_below_its_higher_liveliness_floor_is_dropped() {
+    let lexicon = build_lexicon(&[
+        make_entry("couldn't").liveliness(5),
+        make_entry("lizard's").liveliness(5),
+        make_entry("hershey's").liveliness(6),
+    ]);
+
+    assert_eq!(spellings_of(&lexicon), ["hershey's"]);
+}
+
+#[test]
+fn a_phrase_with_an_apostrophe_needs_only_the_usual_liveliness_floor() {
+    let lexicon = build_lexicon_with_phrases(&[], &[make_entry("devil's advocate").liveliness(4)]);
+
+    assert_eq!(spellings_of(&lexicon), ["devil's advocate"]);
+}
+
+#[test]
+fn a_clumsy_inflected_phrase_below_its_higher_liveliness_floor_is_dropped() {
+    let lexicon = build_lexicon_with_phrases(
+        &[
+            make_entry("pay"),
+            make_entry("paying").liveliness(6).ing_form_of("pay"),
+        ],
+        &[
+            make_entry("pay attention"),
+            make_entry("paying attention").liveliness(5),
+        ],
+    );
+
+    assert_eq!(spellings_of(&lexicon), ["pay", "pay attention", "paying"]);
+}
+
+// --- phrases ---
+
+#[test]
+fn phrases_that_clear_the_floors_join_the_words_in_alphabetical_order() {
+    let lexicon = build_lexicon_with_phrases(
+        &[make_entry("rhythm"), make_entry("icicle")],
+        &[
+            make_entry("ice cream"),
+            make_entry("as per usual").liveliness(2),
+            make_entry("quid pro quo").familiarity(2),
+        ],
+    );
+
+    assert_eq!(spellings_of(&lexicon), ["ice cream", "icicle", "rhythm"]);
+}
+
+#[test]
+fn only_the_livelier_of_a_word_and_a_phrase_with_the_same_letters_is_kept() {
+    let lexicon = build_lexicon_with_phrases(
+        &[
+            make_entry("dragon").liveliness(7),
+            make_entry("carwash").liveliness(5),
+        ],
+        &[
+            make_entry("drag on").liveliness(4),
+            make_entry("car wash").liveliness(6),
+        ],
+    );
+
+    assert_eq!(spellings_of(&lexicon), ["car wash", "dragon"]);
+}
+
+#[test]
+fn a_phrases_spaces_and_apostrophes_are_left_out_of_its_letters() {
+    let lexicon = build_lexicon_with_phrases(&[], &[make_entry("'nuff said")]);
+
+    let phrase = &lexicon.entries()[0];
+    assert_eq!(phrase.letters, LetterSet::from_text("NUFFSAID"));
+    assert_eq!(
+        phrase.first_letter,
+        Letter::new(b'n').expect("n should be a letter")
+    );
+}
+
+#[test]
+fn accented_letters_count_as_their_plain_letters() {
+    let lexicon = build_lexicon_with_phrases(
+        &[make_entry("cafe")],
+        &[make_entry("à la mode"), make_entry("cat café")],
+    );
+
+    let phrase = &lexicon.entries()[index_of(&lexicon, "à la mode")];
+    assert_eq!(phrase.letters, LetterSet::from_text("ALAMODE"));
+    assert_eq!(
+        phrase.first_letter,
+        Letter::new(b'a').expect("a should be a letter")
+    );
+    assert_eq!(roots_of(&lexicon, "cat café"), ["cafe", "cat", "catcafe"]);
+}
+
+#[test]
+fn a_phrase_has_the_roots_of_its_words() {
+    let lexicon = build_lexicon_with_phrases(
+        &[make_entry("flashy").roots(&["flash"])],
+        &[make_entry("flashy car")],
+    );
+
+    assert_eq!(
+        roots_of(&lexicon, "flashy car"),
+        ["car", "flash", "flashy", "flashycar"]
+    );
+}
+
+#[test]
+fn a_phrase_has_each_stretch_of_adjacent_words_run_together_as_a_root() {
+    let lexicon = build_lexicon_with_phrases(&[], &[make_entry("i dig it")]);
+
+    assert_eq!(
+        roots_of(&lexicon, "i dig it"),
+        ["dig", "digit", "i", "idig", "idigit", "it"]
+    );
+}
+
+#[test]
+fn a_phrase_listed_with_its_base_form_is_marked_inflected() {
+    let lexicon = build_lexicon_with_phrases(
+        &[make_entry("swan"), make_entry("swans").plural_of("swan")],
+        &[make_entry("black swan"), make_entry("black swans")],
+    );
+
+    assert!(is_marked_inflected(&lexicon, "black swans"));
+    assert!(!is_marked_inflected(&lexicon, "black swan"));
+}
+
+// No one says MEAT AND POTATO, so the plural stands on its own.
+#[test]
+fn a_phrase_listed_without_a_base_form_is_not_marked_inflected() {
+    let lexicon = build_lexicon_with_phrases(
+        &[
+            make_entry("potato"),
+            make_entry("potatoes").plural_of("potato"),
+        ],
+        &[make_entry("meat and potatoes")],
+    );
+
+    assert!(!is_marked_inflected(&lexicon, "meat and potatoes"));
 }

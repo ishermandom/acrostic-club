@@ -2,9 +2,9 @@
 // one answer per letter of the source, each starting with that letter, so that together the answers
 // use every letter of the quote exactly once. The answers also follow familiarity and liveliness
 // rating distributions that roughly match those of New York Times acrostics, and hold few inflected
-// word forms and few names. To keep a puzzle from repeating itself, the search never chooses two
-// answers that share a root, such as OAFISH and OAFISHLY, or an answer that shares a root with a
-// word of the quote or source.
+// word forms, few names, and few phrases. To keep a puzzle from repeating itself, the search never
+// chooses two answers that share a root, such as OAFISH and OAFISHLY. Nor does it choose an answer
+// that shares a root with the quote or source, unless that root is a small word such as THE.
 //
 // Three terms mark how far the choice has come: the lexicon holds entries, the entries that suit a
 // puzzle are its candidates, and the candidates chosen are its answers.
@@ -33,13 +33,19 @@ use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_xorshift::XorShiftRng;
 
-use crate::answer_lexicon::{AnswerLexicon, LexiconEntry};
+use crate::answer_lexicon::{AnswerLexicon, LexiconEntry, letters_of};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
 use crate::subset_problem::SubsetProblem;
 use crate::word_relations::WordRelations;
+
+// Small words that an answer may share with the quote or source as a root, though never with
+// another answer: a quote that holds THE and IN doesn't rule out ON THE OTHER HAND or INBOX. Nearly
+// every quote holds some of these words, so without this exception a puzzle would lose about 1 in 8
+// of the phrases that fit it.
+const REPEATABLE_QUOTE_ROOTS: [&str; 7] = ["a", "an", "and", "in", "of", "the", "to"];
 
 // How many search nodes a solve may explore: about 3 times the most that any prototype puzzle's
 // solve needed. A solve that runs out fails the puzzle. Counting work rather than time keeps a
@@ -68,6 +74,12 @@ const INFLECTED_FORM_CAP: usize = 1;
 // lively answers, but many date quickly, and left free they crowd in. The New York Times' acrostics
 // use a median of 2 names per puzzle.
 const NAME_CAP: usize = 2;
+
+// The most phrases, such as ICE CREAM, that one puzzle's answers may hold. Phrases make lively
+// answers, and choosing among them as well keeps the search from leaning on the same few answers in
+// every puzzle. The search tends to use as many as it may, so the cap keeps most of a puzzle's
+// answers single words. The New York Times' acrostics use a median of 5 phrases per puzzle.
+const PHRASE_CAP: usize = 5;
 
 // The most short answers, such as GLOBE, that one puzzle's answer set may hold. For now puzzles
 // hold none, matching the annealing search.
@@ -290,10 +302,10 @@ impl PuzzleConstraints {
 // A puzzle's answers, with their letters placed.
 #[derive(Debug)]
 pub struct AnswerChoice {
-    // The answers in the source's order, each paired with the cells its letters fill, in spelling
-    // order. A cell is an index into `quote_letters`. For example, the quote letters
-    // `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and ALMOND is
-    // stored as `("almond", [0, 3, 6, 9, 12, 15])`.
+    // The answers in the source's order, each as its file spells it and paired with the cells its
+    // letters fill, in spelling order. A cell is an index into `quote_letters`. For example, the
+    // quote letters `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and
+    // ALMOND is stored as `("almond", [0, 3, 6, 9, 12, 15])`.
     pub answers: Vec<(String, Vec<usize>)>,
     // How closely the answers meet their rating targets: `Within(1)` unless no answers come that
     // close.
@@ -332,8 +344,8 @@ pub struct AnswerSearch {
 }
 
 impl AnswerSearch {
-    // Reads the lexicon and the word relations from `data/`, and holds each puzzle to
-    // `SHORT_ANSWER_CAP` short answers.
+    // Reads the lexicon, the phrase list, and the word relations from `data/`, and holds each
+    // puzzle to `SHORT_ANSWER_CAP` short answers.
     pub async fn load() -> anyhow::Result<Self> {
         let word_relations = WordRelations::load().await?;
         let lexicon = AnswerLexicon::load(&word_relations).await?;
@@ -362,13 +374,14 @@ impl AnswerSearch {
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
         let constraints = PuzzleConstraints::new(puzzle_number, text, self.short_answer_cap)?;
-        // The roots of every word in the quote and source.
+        // The roots that no answer may have.
         let text_roots: BTreeSet<String> = [&text.quote, &text.source]
             .into_iter()
             .flat_map(|written_text| self.word_relations.roots_of_text(written_text))
+            .filter(|root| !REPEATABLE_QUOTE_ROOTS.contains(&root.as_str()))
             .collect();
         // The entries that suit the puzzle: they start with a source letter, fit within the quote's
-        // letters, and share no root with a word of the quote or source.
+        // letters, and share no root with the quote or source, apart from `REPEATABLE_QUOTE_ROOTS`.
         let candidates: Vec<&LexiconEntry> = self
             .lexicon
             .entries()
@@ -532,6 +545,9 @@ fn build_problem(
     // No two answers share a root.
     problem.require_at_most_one_per_group(|entry| &entry.roots);
 
+    // At most `PHRASE_CAP` answers may be phrases.
+    problem.require_count(AtMost(PHRASE_CAP), |entry| entry.is_phrase);
+
     // At most `short_answer_cap` answers may be short.
     problem.require_count(AtMost(*short_answer_cap), |entry| is_short(entry));
 
@@ -620,8 +636,11 @@ fn place_answers(
     count_range: CountRange,
 ) -> anyhow::Result<AnswerChoice> {
     let answers = order_by_source(chosen, candidates, source)?;
-    let answer_spellings: Vec<&str> = answers.iter().map(String::as_str).collect();
-    let placement = place_letters(&answer_spellings, quote_letters)?;
+    let answer_letters: Vec<String> = answers.iter().map(|answer| letters_of(answer)).collect();
+    let placement = place_letters(
+        &answer_letters.iter().map(String::as_str).collect_vec(),
+        quote_letters,
+    )?;
     Ok(AnswerChoice {
         answers: answers.into_iter().zip(placement.indices).collect(),
         count_range,
@@ -680,7 +699,7 @@ pub async fn add_answers(puzzle_number: usize, search: &Arc<AnswerSearch>) -> an
         .into_iter()
         .map(|(answer, indices)| Clue {
             clue_tag: None,
-            answer_letters: answer.to_uppercase(),
+            answer_letters: letters_of(&answer),
             answer,
             indices,
         })

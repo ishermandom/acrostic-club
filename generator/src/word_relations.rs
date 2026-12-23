@@ -150,11 +150,11 @@ impl WordRelations {
     }
 }
 
-// The unaccented words, without apostrophes, that `word` holds: `cafe` for `café`, `pizzeria` for
+// The unaccented words, without apostrophes, that `text` holds: `cafe` for `café`, `pizzeria` for
 // `pizzeria's`, and `rock`, `n`, and `roll` for `rock'n'roll`. `data/word_relations.json` may have
-// entries for these when it has none for `word` itself.
-fn plain_words_of(word: &str) -> Vec<String> {
-    any_ascii::any_ascii(word.strip_suffix("'s").unwrap_or(word))
+// entries for these when it has none for `text` itself.
+pub fn plain_words_of(text: &str) -> Vec<String> {
+    any_ascii::any_ascii(text.strip_suffix("'s").unwrap_or(text))
         .to_lowercase()
         .split(|character: char| !character.is_ascii_lowercase())
         .filter(|plain_word| !plain_word.is_empty())

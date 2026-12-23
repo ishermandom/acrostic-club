@@ -1,15 +1,20 @@
-// The entries of `data/lexicon.json` that stage 2 may choose as answers. Each clears the floors on
-// familiarity and liveliness, and carries the metadata that the search needs, such as its ratings
-// and whether it counts as an inflected form. Rules that depend on the puzzle, such as which
-// letters its quote holds, apply in the search.
+// The entries of `data/lexicon.json` and `data/phrases.json` that stage 2 may choose as answers.
+// Each clears the floors on familiarity and liveliness, and carries the metadata that the search
+// needs, such as its ratings and whether it counts as an inflected form. Rules that depend on the
+// puzzle, such as which letters its quote holds, apply in the search.
 
+use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
 use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::Context;
+use itertools::Itertools;
 use serde::Deserialize;
 
-use crate::word_relations::{InflectionKind, UseInOwnRight, WordMorphology, WordRelations};
+use crate::string::LetterString;
+use crate::word_relations::{
+    InflectionKind, UseInOwnRight, WordMorphology, WordRelations, plain_words_of,
+};
 use crate::{PACKAGE_PATH, read_path_to_string};
 
 // Every answer must be at least this lively. This rules out junk, awkward forms, offensive or grim
@@ -27,11 +32,10 @@ const FAMILIARITY_FLOOR: u8 = 3;
 // floor alone, a name rated 4 must rate 5 or higher for liveliness, and a name rated 3 must rate 7.
 const POP_CULTURE_COMBINED_FLOOR: u8 = 13;
 
-// For our purposes, the "clumsy" kinds of inflected form are -ING forms, verb forms in -S,
-// comparatives, and superlatives. The New York Times' acrostics use these inflected forms
-// sparingly, around an order of magnitude less often than they appear in the lexicon. For our
-// generated puzzles, only allow especially lively words, such as BAMBOOZLING, that fall into this
-// category.
+// Every clumsy form must be at least this lively, as BAMBOOZLING and S'MORES are. For our purposes,
+// the clumsy forms are -ING forms, verb forms in -S, comparatives, superlatives, and single words
+// with an apostrophe, such as LIZARD'S and COULDN'T. The New York Times' acrostics use all of these
+// far less often than they appear in the lexicon.
 const CLUMSY_FORM_LIVELINESS_FLOOR: u8 = 6;
 
 // What kind of name an entry is, as the lexicon tags it.
@@ -50,8 +54,8 @@ enum NameKnowledge {
     NotAName,
 }
 
-// What `data/lexicon.json` records about one entry: its ratings, and what kind of name it is, if
-// any.
+// What the lexicon or the phrase list records about one entry: its ratings, and what kind of name
+// it is, if any.
 #[derive(Deserialize)]
 struct EntryMetadata {
     // How many American adults know the entry, from 1 to 7.
@@ -83,10 +87,10 @@ impl EntryMetadata {
     }
 }
 
-// An entry that may be an answer in any puzzle it suits.
+// An entry that may be an answer in any puzzle it suits: a word, or a phrase such as ICE CREAM.
 #[derive(Debug)]
 pub struct LexiconEntry {
-    // The entry in lowercase, as the lexicon spells it.
+    // The entry in lowercase, as its file spells it, such as `rhythm` or `test-tube baby`.
     pub spelling: String,
     pub letters: LetterSet,
     pub first_letter: Letter,
@@ -99,8 +103,12 @@ pub struct LexiconEntry {
     pub is_inflected: bool,
     // Whether the entry is a name, such as BEYONCE or BOSTON.
     pub is_name: bool,
+    // Whether the entry is a phrase or hyphenated compound, such as ICE CREAM, rather than a single
+    // word.
+    pub is_phrase: bool,
     // Every root of the entry, counting the entry itself: NIGHTLIGHT has the roots NIGHT, LIGHT,
-    // and NIGHTLIGHT.
+    // and NIGHTLIGHT. A phrase has the roots of its words, and every stretch of adjacent words run
+    // together: I DIG IT has the root DIGIT, which keeps it out of a puzzle that uses DIGIT.
     pub roots: BTreeSet<String>,
 }
 
@@ -110,61 +118,161 @@ pub struct AnswerLexicon {
 }
 
 impl AnswerLexicon {
-    // Reads `data/lexicon.json`, with `word_relations` to tell which entries are inflected forms
-    // and which share a root.
-    //
-    // TODO: once the search also reads `data/phrases.json`, keep a phrase and a word that differ
-    // only by a space, such as `drag on` and `dragon`, out of the same puzzle.
+    // Reads `data/lexicon.json` and `data/phrases.json`, with `word_relations` to tell which
+    // entries are inflected forms and which share a root.
     pub async fn load(word_relations: &WordRelations) -> anyhow::Result<Self> {
-        let path = PACKAGE_PATH.join("data/lexicon.json");
-        let lexicon_json = read_path_to_string(&path).await?;
-        Self::parse(&lexicon_json, word_relations)
-            .with_context(|| format!("while parsing {path:?}"))
+        let lexicon_path = PACKAGE_PATH.join("data/lexicon.json");
+        let lexicon_json = read_path_to_string(&lexicon_path).await?;
+        let phrases_path = PACKAGE_PATH.join("data/phrases.json");
+        let phrases_json = read_path_to_string(&phrases_path).await?;
+        Self::parse(&lexicon_json, &phrases_json, word_relations)
+            .with_context(|| format!("while parsing {lexicon_path:?} and {phrases_path:?}"))
     }
 
-    // Parses the lexicon's JSON, an object mapping each word to its metadata, as in
+    // Parses the JSON of the lexicon and of the phrase list. Each is an object mapping every entry
+    // to its metadata, as in
     // `{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}`. Keeps only the
-    // entries that may serve as answers: plain lowercase words that clear the floors and aren't
-    // stretched. Fails if any such word's morphology is missing, since a word's morphology tells
-    // whether the word is an inflected form.
-    pub fn parse(lexicon_json: &str, word_relations: &WordRelations) -> anyhow::Result<Self> {
-        let metadata_by_word: BTreeMap<String, EntryMetadata> = serde_json::from_str(lexicon_json)?;
-        let mut entries = vec![];
-        for (word, metadata) in metadata_by_word {
-            let can_serve_as_answer = !word.is_empty()
-                && word.bytes().all(|byte| byte.is_ascii_lowercase())
-                && !is_stretched(&word)
-                && metadata.clears_floors();
-            if !can_serve_as_answer {
-                continue;
-            }
-            let morphology = word_relations
-                .morphology(&word)
-                .with_context(|| format!("no word-relations morphology for `{word}`"))?;
-            if is_clumsy_form(&metadata, morphology)
-                && metadata.liveliness < CLUMSY_FORM_LIVELINESS_FLOOR
-            {
-                continue;
-            }
-            let first_letter = Letter::new(word.as_bytes()[0])
-                .expect("a lexicon word should start with a lowercase letter");
-            entries.push(LexiconEntry {
-                letters: LetterSet::from_text(&word),
-                first_letter,
-                is_inflected: counts_as_inflected(morphology),
-                is_name: metadata.is_name(),
-                roots: word_relations.roots_of(&word),
-                spelling: word,
-                familiarity: metadata.familiarity,
-                liveliness: metadata.liveliness,
-            });
-        }
+    // entries that may serve as answers. Fails if the morphology of any such word is missing, since
+    // a word's morphology tells whether the word is an inflected form.
+    pub fn parse(
+        lexicon_json: &str,
+        phrases_json: &str,
+        word_relations: &WordRelations,
+    ) -> anyhow::Result<Self> {
+        let mut entries = parse_entries(lexicon_json, word_relations).context("in the lexicon")?;
+        entries.extend(parse_entries(phrases_json, word_relations).context("in the phrase list")?);
+        // Where entries have the same letters, as DRAGON and DRAG ON do, keep only the livelier, or
+        // if they tie, the more familiar. The puzzle's cells look the same with either.
+        entries.sort_by_cached_key(|entry| {
+            let ratings = (entry.liveliness, entry.familiarity);
+            (letters_of(&entry.spelling), Reverse(ratings))
+        });
+        entries.dedup_by_key(|entry| letters_of(&entry.spelling));
+        entries.sort_by(|left, right| left.spelling.cmp(&right.spelling));
         Ok(Self { entries })
     }
 
     pub fn entries(&self) -> &[LexiconEntry] {
         &self.entries
     }
+}
+
+// Parses the JSON of the lexicon or of the phrase list into the entries that may serve as answers.
+fn parse_entries(json: &str, word_relations: &WordRelations) -> anyhow::Result<Vec<LexiconEntry>> {
+    let metadata_by_spelling: BTreeMap<String, EntryMetadata> = serde_json::from_str(json)?;
+    let mut entries = vec![];
+    for (spelling, metadata) in &metadata_by_spelling {
+        let letters = letters_of(spelling);
+        if !has_ordinary_spelling(spelling) || is_stretched(&letters) || !metadata.clears_floors() {
+            continue;
+        }
+        let is_phrase = spelling.contains([' ', '-']);
+        let inflections = if is_phrase {
+            phrase_inflections(spelling, &metadata_by_spelling, word_relations)
+        } else {
+            word_inflections(spelling, word_relations)?
+        };
+        let is_word_with_apostrophe = !is_phrase && spelling.contains('\'');
+        let is_clumsy = is_word_with_apostrophe || is_clumsily_inflected(metadata, &inflections);
+        if is_clumsy && metadata.liveliness < CLUMSY_FORM_LIVELINESS_FLOOR {
+            continue;
+        }
+        let first_letter = letters
+            .bytes()
+            .next()
+            .and_then(|byte| Letter::new(byte).ok())
+            .with_context(|| format!("the entry {spelling:?} holds no letters"))?;
+        let mut roots = word_relations.roots_of_text(spelling);
+        roots.extend(run_together_stretches(spelling));
+        entries.push(LexiconEntry {
+            spelling: spelling.clone(),
+            letters: LetterSet::from_text(&letters),
+            first_letter,
+            familiarity: metadata.familiarity,
+            liveliness: metadata.liveliness,
+            is_inflected: !inflections.is_empty(),
+            is_name: metadata.is_name(),
+            is_phrase,
+            roots,
+        });
+    }
+    Ok(entries)
+}
+
+// Whether `spelling` holds only lowercase letters and the marks that ordinary words and phrases
+// use, as `s'mores` and `crème brûlée` do, unlike `7eleven` and `amazon.com`.
+fn has_ordinary_spelling(spelling: &str) -> bool {
+    spelling
+        .chars()
+        .all(|character| character.is_lowercase() || matches!(character, ' ' | '-' | '\''))
+}
+
+// Every stretch of adjacent words in `spelling`, run together: `i`, `idig`, `idigit`, `dig`,
+// `digit`, and `it` for `i dig it`. A single word is its own only stretch, as `smores` is for
+// `s'mores`.
+fn run_together_stretches(spelling: &str) -> BTreeSet<String> {
+    let words = spelling
+        .split([' ', '-'])
+        .map(|word| letters_of(word).to_lowercase())
+        .collect_vec();
+    // A stretch runs from any word boundary to any later one.
+    (0..=words.len())
+        .array_combinations()
+        .map(|[start, end]| words[start..end].concat())
+        .collect()
+}
+
+// The kinds of inflected form that `word` counts as, or none if it doesn't count as inflected.
+fn word_inflections(
+    word: &str,
+    word_relations: &WordRelations,
+) -> anyhow::Result<Vec<InflectionKind>> {
+    let morphology = word_relations
+        .morphology(word)
+        .with_context(|| format!("no word-relations morphology for `{word}`"))?;
+    if !counts_as_inflected(morphology) {
+        return Ok(vec![]);
+    }
+    let kinds = morphology.inflections.iter().map(|form| form.kind);
+    Ok(kinds.collect())
+}
+
+// The kinds of inflected form that `phrase` counts as, or none if it doesn't count as inflected.
+// The word relations cover only single words, so a phrase counts when `metadata_by_phrase` also
+// holds its base form: BLACK SWANS counts as a plural because BLACK SWAN is there too. MEAT AND
+// POTATOES has no base form there, since no one says MEAT AND POTATO.
+//
+// TODO: the word relations leave out some inflected forms that only phrases use, such as `limos`.
+// STRETCH LIMOS therefore doesn't count as inflected, and may appear beside LIMO (`tasks.md`
+// #phrase-word-relations).
+fn phrase_inflections(
+    phrase: &str,
+    metadata_by_phrase: &BTreeMap<String, EntryMetadata>,
+    word_relations: &WordRelations,
+) -> Vec<InflectionKind> {
+    let mut kinds = vec![];
+    for word in plain_words_of(phrase) {
+        let Some(morphology) = word_relations.morphology(&word) else {
+            continue;
+        };
+        if !counts_as_inflected(morphology) {
+            continue;
+        }
+        for inflection in &morphology.inflections {
+            let base_phrase = phrase.replace(&word, &inflection.base);
+            // The replacement changes nothing when `phrase` spells the word with accents.
+            if base_phrase != phrase && metadata_by_phrase.contains_key(&base_phrase) {
+                kinds.push(inflection.kind);
+            }
+        }
+    }
+    kinds
+}
+
+// The letters of `spelling` in uppercase and without accents, as they fill the puzzle's cells:
+// `CREMEBRULEE` for `crème brûlée`.
+pub fn letters_of(spelling: &str) -> String {
+    LetterString::from_text(spelling).iter().join("")
 }
 
 // Whether a word with the given morphology counts toward the answer search's cap on inflected
@@ -179,16 +287,12 @@ fn counts_as_inflected(morphology: &WordMorphology) -> bool {
     )
 }
 
-// Whether a word with `metadata` and `morphology` is a clumsy inflected form: it counts as an
-// inflected form, and each of its inflections is of a clumsy kind. RUNS, a plural as well as a verb
-// form, isn't clumsy. Nor is a name such as RAINIER, though it's also a comparative of RAINY.
-fn is_clumsy_form(metadata: &EntryMetadata, morphology: &WordMorphology) -> bool {
+// Whether an entry's `inflections` are all of a clumsy kind. RUNS, a plural as well as a verb form,
+// isn't clumsy. Nor is a name such as RAINIER, though it's also a comparative of RAINY.
+fn is_clumsily_inflected(metadata: &EntryMetadata, inflections: &[InflectionKind]) -> bool {
     !metadata.is_name()
-        && counts_as_inflected(morphology)
-        && morphology
-            .inflections
-            .iter()
-            .all(|inflection| is_clumsy(inflection.kind))
+        && !inflections.is_empty()
+        && inflections.iter().all(|kind| is_clumsy(*kind))
 }
 
 // Whether inflected forms of `kind` read clumsily as answers.

@@ -1,7 +1,7 @@
 // Tests for `AnswerSearch`: choosing a puzzle's answers by integer programming.
 #![cfg(feature = "highs")]
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::answer_search::{
@@ -80,7 +80,8 @@ fn build_search_with_short_answer_cap(
     entries: &[TestEntry],
     short_answer_cap: usize,
 ) -> AnswerSearch {
-    let lexicon_json: Map<String, Value> = entries
+    // Splits the phrases, such as `ice cream`, from the words, as the two files do.
+    let (phrases_json, lexicon_json): (Vec<_>, Vec<_>) = entries
         .iter()
         .map(|entry| {
             let metadata = json!({
@@ -90,7 +91,9 @@ fn build_search_with_short_answer_cap(
             });
             (entry.spelling.to_string(), metadata)
         })
-        .collect();
+        .partition(|(spelling, _)| spelling.contains(' '));
+    let phrases_json = Map::from_iter(phrases_json);
+    let lexicon_json = Map::from_iter(lexicon_json);
     // The morphology of each entry, marking a plural as only an inflected form.
     let word_relations_json: Map<String, Value> = entries
         .iter()
@@ -110,8 +113,12 @@ fn build_search_with_short_answer_cap(
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
         .expect("the word relations should parse");
-    let lexicon = AnswerLexicon::parse(&Value::Object(lexicon_json).to_string(), &word_relations)
-        .expect("the lexicon should parse");
+    let lexicon = AnswerLexicon::parse(
+        &Value::Object(lexicon_json).to_string(),
+        &Value::Object(phrases_json).to_string(),
+        &word_relations,
+    )
+    .expect("the lexicon and phrases should parse");
     AnswerSearch::new(lexicon, word_relations, short_answer_cap)
 }
 
@@ -461,6 +468,119 @@ fn a_puzzle_whose_only_answers_hold_three_names_has_no_answers() {
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+// --- phrases ---
+
+#[test]
+fn a_phrase_fills_one_cell_for_each_of_its_letters() {
+    let search = build_search(&["ad lib"]);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("B D I L A", "A"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(
+        choice.answers,
+        [("ad lib".to_string(), vec![8, 2, 6, 4, 0])]
+    );
+}
+
+#[test]
+fn a_phrases_accented_letters_fill_cells() {
+    let search = build_search(&["rosé wine"]);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("R O S E W I N E", "R"))
+        .expect("the puzzle should have answers");
+
+    let filled_cells: BTreeSet<usize> = choice.answers[0].1.iter().copied().collect();
+    assert_eq!(filled_cells, BTreeSet::from([0, 2, 4, 6, 8, 10, 12, 14]));
+}
+
+#[test]
+fn a_phrase_that_the_quote_holds_is_never_chosen() {
+    let search = build_search(&["after all"]);
+    let puzzle = PuzzleText {
+        quote: "After all...".to_string(),
+        ..build_puzzle("A F T E R A L L", "A")
+    };
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &puzzle);
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn a_phrase_may_share_a_small_word_with_the_quote() {
+    let search = build_search(&["on the go"]);
+    let puzzle = PuzzleText {
+        quote: "The goon".to_string(),
+        ..build_puzzle("T H E G O O N", "O")
+    };
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["on the go"]);
+}
+
+#[test]
+fn two_phrases_that_share_a_small_word_are_never_chosen_together() {
+    let search = build_search(&["over the moon", "to the side"]);
+
+    let result = search.choose_answers(
+        PUZZLE_NUMBER,
+        &build_puzzle("O V E R T H E M O O N T O T H E S I D E", "OT"),
+    );
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn a_puzzle_may_hold_five_phrases() {
+    let search = build_search(&["b n", "c o", "f p", "g q", "h r", "ku"]);
+
+    let choice = search
+        .choose_answers(
+            PUZZLE_NUMBER,
+            &build_puzzle("B C F G H K N O P Q R U", "BCFGHK"),
+        )
+        .expect("the puzzle should have answers");
+
+    assert_eq!(
+        answers_of(&choice),
+        ["b n", "c o", "f p", "g q", "h r", "ku"]
+    );
+}
+
+#[test]
+fn a_puzzle_whose_only_answers_hold_six_phrases_has_no_answers() {
+    let search = build_search(&["b n", "c o", "f p", "g q", "h r", "k u"]);
+
+    let result = search.choose_answers(
+        PUZZLE_NUMBER,
+        &build_puzzle("B C F G H K N O P Q R U", "BCFGHK"),
+    );
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn a_phrase_that_spells_a_word_across_a_break_is_never_chosen_with_it() {
+    let search = build_search(&["tic-tac-toe", "tictac"]);
+
+    let result = search.choose_answers(
+        PUZZLE_NUMBER,
+        &build_puzzle("Tt Ii Cc Tt Aa Cc T O E", "TT"),
+    );
 
     let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");

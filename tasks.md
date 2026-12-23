@@ -25,13 +25,28 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
   - Note: the lexicon lacks the rarer short words, even familiar ones such as
     `yodel` and `zesty`. Lowering wordfreq's cutoff for them from Zipf 2.5 to 2
     would add about 11,000 words, most of them junk.
-- [ ] **Load `data/phrases.json` in the answer search** — the loader reads only
-      `data/lexicon.json`.
-  - Open question: how should a puzzle show an answer's word breaks? The Times
-    marks nearly all of them in the clue, as `(2 wds.)` or `(hyph.)`.
-  - Note: `GiveawayCheck` rejects a clue when one of its words shares a root
-    with the answer. For a phrase that holds "the" or "of", it would reject
-    every clue that holds the same word.
+- [ ] **Show a phrase answer's word breaks** {#phrase-word-breaks} — the answer
+      search chooses phrases such as ICE CREAM, but a puzzle shows solvers only
+      the letters. The New York Times marks nearly every break in the clue, as
+      `(2 wds.)` or `(hyph.)`.
+- [ ] **Label the words that only phrases use** {#phrase-word-relations} — about
+      220 words, such as `limos`, lack an entry in `data/word_relations.json`.
+      About 40 of the phrases that use them are inflected forms such as STRETCH
+      LIMOS, which may appear beside LIMO and escapes the cap on inflected
+      forms.
+- [ ] **Find an answer's clues by its letters** — the clue bank looks up an
+      answer's exact spelling, so about 300 answers miss clues listed under
+      another one: BUBBLE WRAP's are under `bubblewrap`, and FABERGÉ's under
+      `faberge`.
+- [ ] **[maybe] Keep out words that the quote spells across a space** — the
+      answer I DIG IT keeps out the answer DIGIT, but a quote that says "I dig
+      it" doesn't. `run_together_stretches` in `answer_lexicon.rs` finds such
+      words.
+- [ ] **Let a phrase's clue hold the phrase's small words** {#phrase-giveaways}
+      — `GiveawayCheck` rejects a clue when one of its words shares a root with
+      the answer. For a phrase that holds "the" or "of", it rejects every clue
+      that holds the same word. `REPEATABLE_QUOTE_ROOTS` in `answer_search.rs`
+      lists the commonest of them.
 - [ ] **Revisit the 15,000-word cap on the tries** — the word-pair trie likely
       held the cap down; weigh how many more puzzles a higher cap solves against
       more obscure answers and slower searches.
