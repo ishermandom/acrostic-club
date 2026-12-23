@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::answer_search::{
-    AnswerChoice, AnswerSearch, CountRange, PuzzleText, RatingTargets,
+    AnswerChoice, AnswerSearch, CountRange, LengthLimits, PuzzleText, RatingTargets,
 };
 use acrostic_generator::word_relations::WordRelations;
 use serde_json::{Map, Value, json};
@@ -75,10 +75,10 @@ impl TestEntry {
     }
 }
 
-// A search over `entries`, whose puzzles may each hold at most `short_answer_cap` short answers.
-fn build_search_with_short_answer_cap(
+// A search over `entries`, which holds each puzzle's answers to `length_limits`.
+fn build_search_with_length_limits(
     entries: &[TestEntry],
-    short_answer_cap: usize,
+    length_limits: LengthLimits,
 ) -> AnswerSearch {
     // Splits the phrases, such as `ice cream`, from the words, as the two files do.
     let (phrases_json, lexicon_json): (Vec<_>, Vec<_>) = entries
@@ -119,13 +119,17 @@ fn build_search_with_short_answer_cap(
         &word_relations,
     )
     .expect("the lexicon and phrases should parse");
-    AnswerSearch::new(lexicon, word_relations, short_answer_cap)
+    AnswerSearch::new(lexicon, word_relations, length_limits)
 }
 
-// A search over `entries`, whose puzzles may hold any number of short answers, since most test
-// entries are short.
+// A search over `entries`, whose puzzles may hold answers of any length, since most test entries
+// are short.
 fn build_rated_search(entries: &[TestEntry]) -> AnswerSearch {
-    build_search_with_short_answer_cap(entries, entries.len())
+    let any_length = LengthLimits {
+        shortest_answer: 1,
+        short_answer_cap: entries.len(),
+    };
+    build_search_with_length_limits(entries, any_length)
 }
 
 // A search over entries with the given `spellings`, each rated as `make_entry` rates it.
@@ -693,7 +697,11 @@ fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
         make_entry("art"),
         make_entry("butter"),
     ];
-    let search = build_search_with_short_answer_cap(&entries, 1);
+    let length_limits = LengthLimits {
+        shortest_answer: 3,
+        short_answer_cap: 1,
+    };
+    let search = build_search_with_length_limits(&entries, length_limits);
 
     let choice = search
         .choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"))
@@ -710,7 +718,31 @@ fn a_puzzle_whose_only_answers_hold_more_short_answers_than_the_cap_has_no_answe
         make_entry("art"),
         make_entry("butter"),
     ];
-    let search = build_search_with_short_answer_cap(&entries, 0);
+    let length_limits = LengthLimits {
+        shortest_answer: 3,
+        short_answer_cap: 0,
+    };
+    let search = build_search_with_length_limits(&entries, length_limits);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn an_entry_with_too_few_letters_is_never_chosen() {
+    // Only ALMOND, BUTTER, and ART fit, and ART has just three letters.
+    let entries = [
+        make_entry("almond"),
+        make_entry("art"),
+        make_entry("butter"),
+    ];
+    let length_limits = LengthLimits {
+        shortest_answer: 4,
+        short_answer_cap: 1,
+    };
+    let search = build_search_with_length_limits(&entries, length_limits);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
 

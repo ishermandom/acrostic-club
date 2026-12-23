@@ -1,10 +1,11 @@
 // Stage 2's answer search by integer programming with HiGHS. For each puzzle, the solver chooses
 // one answer per letter of the source, each starting with that letter, so that together the answers
 // use every letter of the quote exactly once. The answers also follow familiarity and liveliness
-// rating distributions that roughly match those of New York Times acrostics, and hold few inflected
-// word forms, few names, and few phrases. To keep a puzzle from repeating itself, the search never
-// chooses two answers that share a root, such as OAFISH and OAFISHLY. Nor does it choose an answer
-// that shares a root with the quote or source, unless that root is a small word such as THE.
+// rating distributions that roughly match those of New York Times acrostics, and stay within limits
+// on inflected word forms, names, phrases, and short words. To keep a puzzle from repeating itself,
+// the search never chooses two answers that share a root, such as OAFISH and OAFISHLY. Nor does it
+// choose an answer that shares a root with the quote or source, unless that root is a small word
+// such as THE.
 //
 // Three terms mark how far the choice has come: the lexicon holds entries, the entries that suit a
 // puzzle are its candidates, and the candidates chosen are its answers.
@@ -81,11 +82,22 @@ const NAME_CAP: usize = 2;
 // answers single words. The New York Times' acrostics use a median of 5 phrases per puzzle.
 const PHRASE_CAP: usize = 5;
 
-// The most short answers, such as GLOBE, that one puzzle's answer set may hold. For now puzzles
-// hold none, matching the annealing search.
-//
-// TODO: let puzzles hold a few short answers (`tasks.md` #short-answers).
-const SHORT_ANSWER_CAP: usize = 0;
+// How short a puzzle's answers may be.
+#[derive(Clone, Copy, Debug)]
+pub struct LengthLimits {
+    // The fewest letters that any answer may have.
+    pub shortest_answer: usize,
+    // The most answers of fewer than 6 letters, such as GLOBE, that one puzzle may hold.
+    pub short_answer_cap: usize,
+}
+
+// Short answers give the search more entries to choose from, but the New York Times' acrostics use
+// them sparingly: a median of 1 answer of fewer than 6 letters per puzzle, and almost never one of
+// fewer than 4.
+const LENGTH_LIMITS: LengthLimits = LengthLimits {
+    shortest_answer: 4,
+    short_answer_cap: 1,
+};
 
 // The share of New York Times acrostic answers at one rating.
 struct RatingShare {
@@ -269,17 +281,16 @@ struct PuzzleConstraints {
     // least that many answers to contain the letter.
     most_copies_in_one_word: LetterSet,
     rating_targets: RatingTargets,
-    // The most short answers that the puzzle's answers may hold.
-    short_answer_cap: usize,
+    length_limits: LengthLimits,
 }
 
 impl PuzzleConstraints {
     // Computes the constraints for the puzzle numbered `puzzle_number` with `text`, whose answers
-    // may hold at most `short_answer_cap` short answers.
+    // stay within `length_limits`.
     fn new(
         puzzle_number: usize,
         text: &PuzzleText,
-        short_answer_cap: usize,
+        length_limits: LengthLimits,
     ) -> anyhow::Result<Self> {
         let source = text
             .source_letters
@@ -294,7 +305,7 @@ impl PuzzleConstraints {
             most_copies_in_one_word: most_copies_in_one_word(&text.quote_letters),
             rating_targets: RatingTargets::draw(puzzle_number, source.len()),
             source,
-            short_answer_cap,
+            length_limits,
         })
     }
 }
@@ -339,30 +350,29 @@ pub struct AnswerSearch {
     lexicon: AnswerLexicon,
     // Gives the roots of the words in each puzzle's quote and source.
     word_relations: WordRelations,
-    // The most short answers that each puzzle's answers may hold.
-    short_answer_cap: usize,
+    length_limits: LengthLimits,
 }
 
 impl AnswerSearch {
     // Reads the lexicon, the phrase list, and the word relations from `data/`, and holds each
-    // puzzle to `SHORT_ANSWER_CAP` short answers.
+    // puzzle's answers to `LENGTH_LIMITS`.
     pub async fn load() -> anyhow::Result<Self> {
         let word_relations = WordRelations::load().await?;
         let lexicon = AnswerLexicon::load(&word_relations).await?;
-        Ok(Self::new(lexicon, word_relations, SHORT_ANSWER_CAP))
+        Ok(Self::new(lexicon, word_relations, LENGTH_LIMITS))
     }
 
-    // A search among the entries of `lexicon`, whose puzzles may each hold at most
-    // `short_answer_cap` short answers.
+    // A search among the entries of `lexicon`, which holds each puzzle's answers to
+    // `length_limits`.
     pub fn new(
         lexicon: AnswerLexicon,
         word_relations: WordRelations,
-        short_answer_cap: usize,
+        length_limits: LengthLimits,
     ) -> Self {
         Self {
             lexicon,
             word_relations,
-            short_answer_cap,
+            length_limits,
         }
     }
 
@@ -373,7 +383,7 @@ impl AnswerSearch {
         puzzle_number: usize,
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
-        let constraints = PuzzleConstraints::new(puzzle_number, text, self.short_answer_cap)?;
+        let constraints = PuzzleConstraints::new(puzzle_number, text, self.length_limits)?;
         // The roots that no answer may have.
         let text_roots: BTreeSet<String> = [&text.quote, &text.source]
             .into_iter()
@@ -381,13 +391,15 @@ impl AnswerSearch {
             .filter(|root| !REPEATABLE_QUOTE_ROOTS.contains(&root.as_str()))
             .collect();
         // The entries that suit the puzzle: they start with a source letter, fit within the quote's
-        // letters, and share no root with the quote or source, apart from `REPEATABLE_QUOTE_ROOTS`.
+        // letters, have enough letters, and share no root with the quote or source, apart from
+        // `REPEATABLE_QUOTE_ROOTS`.
         let candidates: Vec<&LexiconEntry> = self
             .lexicon
             .entries()
             .iter()
             .filter(|entry| constraints.source_counts[entry.first_letter] > 0)
             .filter(|entry| entry.letters.is_subset(constraints.quote_counts))
+            .filter(|entry| entry.letters.count() >= self.length_limits.shortest_answer)
             .filter(|entry| entry.roots.is_disjoint(&text_roots))
             .collect();
         // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
@@ -488,7 +500,7 @@ fn build_problem(
         quote_counts,
         most_copies_in_one_word,
         rating_targets,
-        short_answer_cap,
+        length_limits,
         ..
     } = constraints;
     let mut problem = SubsetProblem::new(candidates.iter().copied());
@@ -549,7 +561,9 @@ fn build_problem(
     problem.require_count(AtMost(PHRASE_CAP), |entry| entry.is_phrase);
 
     // At most `short_answer_cap` answers may be short.
-    problem.require_count(AtMost(*short_answer_cap), |entry| is_short(entry));
+    problem.require_count(AtMost(length_limits.short_answer_cap), |entry| {
+        is_short(entry)
+    });
 
     // Each excluded set loses at least one of its answers.
     for set in excluded_sets {

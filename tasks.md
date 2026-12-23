@@ -12,19 +12,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     clear the floors in `answer_lexicon.rs`.
   - Open question: how can search results skew towards the best fitting words?
   - Open question: what is the impact on solvability and search time?
-- [ ] **Reevaluate how puzzles use short words** {#short-answers} — the answer
-      search caps each puzzle's answers of fewer than six letters at
-      `SHORT_ANSWER_CAP`, zero for now, so the lexicon's short words never reach
-      a puzzle. A small cap above zero is the likely direction.
-  - Note: the 4- and 5-letter words that hold W, H, F, or Y were part of a
-    prototype mix that matched the New York Times' answer reuse, so the cap may
-    want room for those words.
-  - Note: the lexicon's short words include abbreviations that clear the answer
-    floors, such as `cfo` and `ufo`. A cap above zero may call for a rule about
-    them.
-  - Note: the lexicon lacks the rarer short words, even familiar ones such as
-    `yodel` and `zesty`. Lowering wordfreq's cutoff for them from Zipf 2.5 to 2
-    would add about 11,000 words, most of them junk.
+- [ ] **[maybe] Add rarer short words to the lexicon** — it lacks familiar ones
+      such as `yodel` and `zesty`. Lowering wordfreq's cutoff for short words
+      from Zipf 2.5 to 2 would add about 11,000 words, most of them junk.
 - [ ] **Show a phrase answer's word breaks** {#phrase-word-breaks} — the answer
       search chooses phrases such as ICE CREAM, but a puzzle shows solvers only
       the letters. The New York Times marks nearly every break in the clue, as
