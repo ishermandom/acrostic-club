@@ -67,7 +67,8 @@ pub struct WordMorphology {
     // isn't one, as TABLE isn't.
     pub use_in_own_right: Option<UseInOwnRight>,
     // The roots that the file lists for the word: simpler words that it's built from, such as NIGHT
-    // and LIGHT for NIGHTLIGHT. `WordRelations::roots_of` also finds the roots of those roots.
+    // and LIGHT for NIGHTLIGHT. This list may leave out some of the word's roots, so call
+    // `WordRelations::roots_of` to find them all.
     pub roots: Vec<String>,
 }
 
@@ -104,9 +105,12 @@ impl WordRelations {
         self.morphology_by_word.get(word)
     }
 
-    // Every root of `word`: the roots that its entry lists, the roots that those list in turn, and
-    // `word` itself. For example, KNOWLEDGEABLE lists KNOWLEDGE, which lists KNOW, so all three are
-    // roots of KNOWLEDGEABLE. Counting the word itself lets KNOW share a root with the other two.
+    // Every root of `word`: `word` itself, the roots that its entry lists, the base words that it's
+    // an inflected form of, and every root of each of those in turn. For example:
+    //
+    // - KNOWLEDGEABLE lists KNOWLEDGE, which lists KNOW, so all three are roots of KNOWLEDGEABLE.
+    //   Counting the word itself lets KNOW share a root with the other two.
+    // - BIKERS lists only BIKE, but it's the plural of BIKER, so that's a root of BIKERS too.
     pub fn roots_of(&self, word: &str) -> BTreeSet<String> {
         let mut roots = BTreeSet::new();
         let mut words_to_follow = vec![word];
@@ -117,6 +121,8 @@ impl WordRelations {
                 && let Some(morphology) = self.morphology(root)
             {
                 words_to_follow.extend(morphology.roots.iter().map(String::as_str));
+                let base_words = morphology.inflections.iter().map(|form| form.base.as_str());
+                words_to_follow.extend(base_words);
             }
         }
         roots

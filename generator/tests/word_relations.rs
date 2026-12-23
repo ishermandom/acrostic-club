@@ -93,6 +93,17 @@ fn roots_are_followed_through_their_own_entries() {
 }
 
 #[test]
+fn the_base_word_of_an_inflected_form_is_a_root() {
+    let word_relations = WordRelations::parse(
+        r#"{"bikers": {"inflections": [["biker", "plural"]], "use_in_own_right": "none", "roots": ["bike"]}}"#,
+    )
+    .expect("the word relations should parse");
+
+    let roots: Vec<String> = word_relations.roots_of("bikers").into_iter().collect();
+    assert_eq!(roots, ["bike", "biker", "bikers"]);
+}
+
+#[test]
 fn a_word_that_the_file_leaves_out_has_no_root_but_itself() {
     let word_relations = WordRelations::parse("{}").expect("the word relations should parse");
 
