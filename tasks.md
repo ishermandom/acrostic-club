@@ -92,6 +92,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 - [ ] **Keep a clue from sharing a long run of letters with its answer** — as
       "cash" would in a clue for CASHMERE, without flagging generic endings
       such as "-tion".
+- [ ] **Tell hidden-word clues from giveaways** — `GiveawayCheck` rejects every
+      clue that spells out its answer, even one that hides it on purpose, as "a
+      saga that baffles" hides AGATHA. `clue_style_guide.md` #no-giveaways says
+      which hidden words are fine.
 
 ### Known data issues {#known-data-issues}
 
