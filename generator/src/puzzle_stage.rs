@@ -70,8 +70,7 @@ impl LoadedPuzzleStage {
                     )?;
                 Self::Answers(trie_table)
             }
-            // Building the clue client loads the lemma list, the word relations, and the clue
-            // database.
+            // Building the clue client loads the word relations and the clue database.
             PuzzleStage::Chat => Self::Chat {
                 client: ClueClient::new(cleanup, model).await?,
                 is_dry_run,

@@ -29,7 +29,7 @@ cargo test -- --include-ignored
 ```
 
 To run one ignored test, name its target and add the flag, as in
-`cargo test --test lemma -- --ignored`.
+`cargo test --test dict -- --ignored`.
 
 ## License
 

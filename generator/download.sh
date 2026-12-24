@@ -34,12 +34,6 @@ publish() {
   mv "$scratch/$1" "$shared_build/$1" || exit 1
 }
 
-if [ ! -e "$shared_build/lemma.en.txt" ]; then
-  lemma_repository=https://raw.githubusercontent.com/skywind3000/lemma.en
-  fetch "$lemma_repository/refs/heads/master/lemma.en.txt" lemma.en.txt
-  publish lemma.en.txt
-fi
-
 if [ ! -e "$shared_build/xd/clues.tsv" ]; then
   fetch https://xd.saul.pw/xd-clues.zip xd-clues.zip
   # The archive holds `xd/clues.tsv`; `-d` sets the folder `unzip` extracts
@@ -49,11 +43,10 @@ if [ ! -e "$shared_build/xd/clues.tsv" ]; then
   publish xd/clues.tsv
 fi
 
-# In a worktree, link each shared file into the worktree's own `build/`.
+# In a worktree, link the shared clue file into the worktree's own `build/`.
 if [ "$checkout_root" != "$main_root" ]; then
   mkdir -p "$checkout_root/build/xd" || exit 1
-  for name in lemma.en.txt xd/clues.tsv; do
-    # `-f` replaces whatever the worktree held under that name.
-    ln -sf "$shared_build/$name" "$checkout_root/build/$name" || exit 1
-  done
+  # `-f` replaces whatever the worktree held under that name.
+  ln -sf "$shared_build/xd/clues.tsv" "$checkout_root/build/xd/clues.tsv" \
+    || exit 1
 fi
