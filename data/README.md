@@ -22,13 +22,14 @@ one word and its metadata:
 ```
 
 Words appear as wordfreq writes them: lowercase, with any accents and
-apostrophes. The file keeps every word that was rated, including the junk and
-the poor answers, so that code can set its own cutoffs.
+apostrophes. The file includes junk and poor answers, so that code can set its
+own cutoffs.
 
 ### The ratings
 
-Both ratings run from 1 to 7. The rating prompt, linked at the end, gives the
-full scales; in brief:
+Both ratings run from 1 to 7.
+[`lexicon_rating.md`](../generator/prompts/lexicon_rating.md) gives the full
+scales; in brief:
 
 - **Familiarity** says how many American adults would know the word: recognize
   it as a word or a name and have a rough idea what it means or refers to. A 1
@@ -63,58 +64,22 @@ floor, pop culture names especially.
 
 Every word carries the tag. Fame doesn't decide it: `clooney` is `pop_culture`
 although nearly everyone knows George Clooney, and `aalborg` is `general`
-although few Americans have heard of the city.
+although few Americans have heard of the city. Expect some noise among the
+borderline names, as with the ratings.
 
-### How the words were chosen and rated
+### Where the words come from
 
-Most candidates are the words of six or more letters in wordfreq's English word
-list, version 3.1.1. wordfreq blends word frequencies from several kinds of
-text, such as subtitles, news, books, and Wikipedia. A word that only one kind
-of text favors ranks low, as Wikipedia's markup and taxonomy terms do. The list
-stops at a Zipf frequency of 1, about once per 100 million words.
+The words come mostly from wordfreq's English word list, which includes names,
+abbreviations, and some junk. A few come from the phrase list's sources.
 
-- **Above Zipf 2**, about once per 10 million words: Claude Opus 5.5 rated every
-  candidate.
-- **Between Zipf 1 and 2**: Claude Haiku 5.5 first rated every candidate, with
-  the same prompt. Opus then rated the words Haiku scored highly enough: a
-  familiarity of 4 or more, or of 3 with a liveliness of 3 or more. Opus also
-  rated a random sample of 2,000 words from this band. The other words that
-  Haiku set aside are not in the file.
+The lexicon leaves out many of wordfreq's rarest words. It is stricter with
+words of five or fewer letters, so it lacks even some familiar ones, such as
+`yodel` and `zesty`.
 
-Two smaller sets complete the lexicon:
-
-- **Short words**: the words of five or fewer letters in wordfreq's list at
-  Zipf 2.5 or higher, spelled with plain letters and no letter three times in a
-  row. Each word, or its base form, is also a lowercase entry in macOS's
-  `/usr/share/dict/words`, which keeps out abbreviations and chat spellings.
-- **Single words from the phrase list's sources**, such as `faultfinding`, which
-  one source writes as `fault-finding`.
-
-### How the names were tagged
-
-Claude tagged each word, with a Haiku prefilter pass. Borderline names were
-tagged several times and settled by vote, a few by hand, so expect some noise
-among them, as with the ratings. Haiku's prompt is in
-[`generator/prompts/name_knowledge_prefilter.md`](../generator/prompts/name_knowledge_prefilter.md),
-and Opus's is in
-[`generator/prompts/name_knowledge_decider.md`](../generator/prompts/name_knowledge_decider.md).
-
-### The rating prompt
-
-Each request sent the system prompt in
-[`generator/prompts/lexicon_rating.md`](../generator/prompts/lexicon_rating.md),
-then a batch of words, one per line. Replies had to match this JSON schema:
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "ratings": { "type": "array", "items": { "type": "string" } }
-  },
-  "required": ["ratings"],
-  "additionalProperties": false
-}
-```
+Claude rated the words, and tagged the names with
+[`name_knowledge_prefilter.md`](../generator/prompts/name_knowledge_prefilter.md)
+and
+[`name_knowledge_decider.md`](../generator/prompts/name_knowledge_decider.md).
 
 ## The phrase list
 
@@ -134,34 +99,27 @@ In some cases, phrases hold the same letters as lexicon entries: for example,
 simply run-together phrases were dropped, as evaluated by Claude with
 [`generator/prompts/run_together_check.md`](../generator/prompts/run_together_check.md).
 
-### How the phrases were chosen and rated
+### Where the phrases come from
 
-Answers must use up every letter of their quote, and W, H, F, and Y are the
-hardest letters to use up. Answers that hold two or more of those four letters
-are scarcest at E, A, R, N, O, L, I, and Y, the first letters that puzzle
-sources supply most often. Most candidates come from a broad list. Others fill
-that gap: each starts with one of those eight letters and holds two or more of
-W, H, F, and Y.
+The phrases are meant to give puzzles more answers to choose from, above all
+where single words fall short. A puzzle's answers must use up every letter of
+its quote, and W, H, F, and Y are the hardest letters to use up. Answers that
+hold two or more of those letters are scarce, especially ones that start with a
+letter that puzzles often need, such as E or A.
 
-- **The Brysbaert, Martínez, and Reviriego list**, which estimates with GPT-4o
-  how familiar 417,118 English words and phrases are. The candidates are its
-  phrases and hyphenated words of six or more letters with an estimated
-  familiarity of 4.5 or higher on its 1-to-7 scale, plus the gap-filling ones
-  from 3.5.
-- **Wiktionary**: the gap-filling titles in its categories of English idioms and
-  English phrasal verbs.
-- **Freshly generated phrases**: phrases that Claude proposed to use up puzzles'
-  hardest letters, or to fill the gap above.
+Three sources supply the phrases:
 
-Claude rated every candidate with
-[`generator/prompts/phrase_rating.md`](../generator/prompts/phrase_rating.md),
-the lexicon's rating prompt with a paragraph on phrases. Each batch mixed in
-lexicon words as a check that the phrases' ratings sit on the lexicon's scale;
-most of those words' new ratings fell within a point of their old ones. Claude
-then gave each phrase its spelling and name tag, with
-[`generator/prompts/phrase_labeling.md`](../generator/prompts/phrase_labeling.md).
-A phrase whose standard spelling would change its letters is left out, as
-`armour plate` is, which Claude respelled `armor plate`.
+- **A list by Brysbaert, Martínez, and Reviriego** supplies familiar phrases of
+  every kind, plus some less familiar ones that hold two or more of the hard
+  letters.
+- **Wiktionary** supplies idioms and phrasal verbs that hold two or more of the
+  hard letters.
+- **Claude** proposed more phrases that use up the hard letters.
+
+Claude rated all of the phrases on the lexicon's scale with
+[`phrase_rating.md`](../generator/prompts/phrase_rating.md), then gave each its
+spelling and name tag with
+[`phrase_labeling.md`](../generator/prompts/phrase_labeling.md).
 
 ## Word relations
 
@@ -271,7 +229,7 @@ sources:
 Since wordfreq's and Wiktionary's data are licensed under CC BY-SA 4.0, both
 files are too. The adaptation changes the sources' data in these ways:
 
-- It keeps only the entries chosen above.
+- It keeps only some of their entries.
 - It drops their frequencies and familiarity estimates.
 - It respells some phrases.
 - It adds a few rare number words that wordfreq lacks.
