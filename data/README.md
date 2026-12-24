@@ -3,8 +3,9 @@
 This folder holds data for the generator:
 
 - `cluebank.json`: every clue written for each answer word. Its format is
-  described in `generator/src/cluebank.rs`. Its newest clues were written with
-  [`clue_setter.md`](../generator/prompts/clue_setter.md) and graded with
+  described in `generator/src/cluebank.rs`. Its newest clues were written and
+  graded with earlier versions of
+  [`clue_setter.md`](../generator/prompts/clue_setter.md) and
   [`clue_grading.md`](../generator/prompts/clue_grading.md).
 - `lexicon.json`: candidate answer words, with metadata about each.
 - `phrases.json`: candidate answer phrases, such as `ice cream` and

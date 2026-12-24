@@ -64,8 +64,28 @@ is flawed, however clever it is.
   "Appliance that turns the kitchen into a battlefield" claims combat for a
   blender, where only the noise survives. Comic exaggeration is fine when it
   encodes something true.
-- **No giveaways:** the clue must not contain the answer, a substantial piece of
-  it, or a word sharing its root. NORTHWARD can't be clued through "north."
+- **No giveaways** {#no-giveaways}: the clue must not contain the answer, nor
+  any word that does one of these:
+
+  - Shares a substantial run of letters with the answer, even if the two words
+    are unrelated: "cash" can't appear in a clue for CASHMERE.
+  - Shares a root or a stem with the answer: "north" can't clue NORTHWARD, and
+    "gastric" can't clue GASTRITIS.
+  - Gives a longer or shorter form of the answer's name: "Liz" can't clue
+    ELIZABETH, and "Elizabeth" can't clue LIZ.
+
+  None of these gives an answer away:
+
+  - A common prefix or suffix, such as "un-" or "-tion."
+  - The same name in another language, unless the answer spells it out, give or
+    take a letter: "John, in Juárez" is fine for JUAN, but "Robert" can't clue
+    ROBERTO.
+  - A link that shows only in the words' history, not in their letters. Such a
+    link can even make a prize fact (#prize-facts): "Utter chaos, from a
+    slurring of 'Bethlehem'" for BEDLAM.
+  - A hidden word (#letter-devices), which spells out the whole answer on
+    purpose inside unrelated words: "Woman of mystery hiding in a saga that
+    baffles?" for AGATHA.
 - **Self-contained:** the clue doesn't refer to other clues or to the quotation.
 
 A clue must be true of the answer, but it needn't be true of the answer alone.

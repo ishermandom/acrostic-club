@@ -27,9 +27,16 @@ lowers the clue's familiarity rating (#familiarity), never its verdict.
   claim true? Recall each fact as you know it before comparing the clue's claim
   with it, and count a claim you can't confirm from your own knowledge as a
   problem.
+- **No giveaways:** does any word of the clue give the answer away
+  (#no-giveaways)? Check each word against the answer for shared runs of
+  letters, shared roots, and forms of the same name. A synonym is no giveaway,
+  and neither is a hidden word, whose unrelated words spell out the whole answer
+  on purpose. A clue with a giveaway is flawed, however good it is otherwise:
+  "Pain that's all in your head?" gives away HEADACHE. Name the word in
+  `problems`.
 - **Fair:** would a solver with the needed knowledge recognize the answer as
-  right once it's in? Does the clue avoid giving the answer away, and does it
-  follow the conventions? Judge truth, not uniqueness.
+  right once it's in? Does the clue follow the conventions? Judge truth, not
+  uniqueness.
 - **Natural:** does the surface read as something a person would say or write?
 - **Delight:** would a seasoned solver be glad to meet this clue in a good
   Wednesday puzzle? Name each quality it lands (#satisfying), or else the plain
