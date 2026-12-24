@@ -191,7 +191,9 @@ Each word has one entry, in this form:
   word that shares a root therefore means following both `roots` and the base
   words under `inflections` through their own entries.
 
-The file covers every lexicon entry.
+The file covers every lexicon entry, plus the answers in `cluebank.json` that
+the lexicon lacks, such as `pokerface`. It leaves out hyphenated answers, so
+look up each part of one separately.
 
 Claude labeled the words with
 [`generator/prompts/word_relations.md`](../generator/prompts/word_relations.md),
