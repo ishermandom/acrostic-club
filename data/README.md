@@ -191,8 +191,7 @@ Each word has one entry, in this form:
   word that shares a root therefore means following both `roots` and the base
   words under `inflections` through their own entries.
 
-The file covers every lexicon entry, plus the common words of three to five
-letters that the lexicon lacks, such as `hands` and `john`.
+The file covers every lexicon entry.
 
 Claude labeled the words with
 [`generator/prompts/word_relations.md`](../generator/prompts/word_relations.md),

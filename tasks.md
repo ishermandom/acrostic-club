@@ -19,6 +19,12 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
   - Note: the 4- and 5-letter words that hold W, H, F, or Y were part of a
     prototype mix that matched the New York Times' answer reuse, so the cap
     may want room for those words.
+  - Note: the lexicon's short words include abbreviations that clear the
+    answer floors, such as `cfo` and `ufo`. A cap above zero may call for a
+    rule about them.
+  - Note: the lexicon lacks the rarer short words, even familiar ones such as
+    `yodel` and `zesty`. Lowering wordfreq's cutoff for them from Zipf 2.5 to 2
+    would add about 11,000 words, most of them junk.
 - [ ] **Load `data/phrases.json` in the answer search** — the loader reads
       only `data/lexicon.json`.
   - Open question: how should a puzzle show an answer's word breaks? The
