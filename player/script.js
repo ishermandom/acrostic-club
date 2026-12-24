@@ -289,7 +289,10 @@ class Puzzle {
                     : null,
             );
         }
-        localStorage.setItem(this.url, JSON.stringify({ values: values }));
+        localStorage.setItem(
+            this.url,
+            JSON.stringify({ values: values, isSolved: this.isSolved() }),
+        );
     }
     render() {
         this.quote.render(this.cursor_grid, this.cursor_value);
@@ -297,13 +300,10 @@ class Puzzle {
         for (var clue of this.clues) {
             clue.render(this.cursor_grid, this.cursor_value);
         }
-        var incorrect = 0;
-        for (var cell of this.quote.cells) {
-            if (cell.value.guess != cell.value.correct) {
-                incorrect += 1;
-            }
-        }
-        this.solution.style.display = incorrect == 0 ? "block" : "none";
+        this.solution.style.display = this.isSolved() ? "block" : "none";
+    }
+    isSolved() {
+        return this.quote.cells.every((cell) => cell.value.guess == cell.value.correct);
     }
     delta_cursor(delta) {
         this.cursor_value = this.cursor_grid.delta_value(this.cursor_value, delta);
