@@ -44,11 +44,16 @@ List the simplest English words that the word is built from, wherever each one's
 - NIGHTLIGHT: night, light. HANDWRITING: hand, write. TROUBLEMAKER: trouble, make.
 - ATHENIANS: athens. ROSE: rise, from its reading as a past form.
 - For a spelling variant, give the standard American spelling: THEATRE: theater. GREY: gray.
+- For a nickname, a short form, or a variant of a given name, whether a different spelling, a feminine or masculine form, or another language's form, give the standard English name: REGGIE: reginald. TIM: timothy. ADOLPH: adolf. ROBERTO and ROBERTA: robert. For a surname built from a given name, give that name: ROBERTSON: robert.
+- For a word built on a Latin or Greek stem that isn't an English word itself, give the simplest everyday English word built on the same stem, wherever the two words visibly share the stem and its meaning: GASTRITIS: gastric. CARDIOLOGY: cardiac.
+- For a clipped word, a blend, or a brand built from a word, give the words it comes from: INTERPOL: international, police. TWITTER: tweet.
 
 Leave out:
 
 - the word itself: a word built from no other word has no roots, as TABLE has none
-- prefixes, suffixes, and pieces that aren't English words on their own, such as UN-, -NESS, TELE-, and PHON-. A word serving as a suffix doesn't count either: LIFELIKE's only root is life, and FRIENDSHIP's only root is friend.
+- prefixes, suffixes, and pieces that aren't English words on their own, such as UN-, -NESS, TELE-, and PHON-. A word serving as a suffix doesn't count either: LIFELIKE's only root is life, and FRIENDSHIP's only root is friend. But a whole word at the front of a longer one does count: OVERREACT: over, react. AFTERLIFE: after, life. So does a word at the end that keeps its meaning: YESTERDAY: day.
+- stems that serve only as a prefix, such as the BIO- of BIOLOGY and BIOGRAPHY or the GEO- of GEOLOGY and GEOGRAPHY: sharing one doesn't make two words relatives
+- mere look-alikes: MOTHER has no root moth, since the word can't mean anything built on moth. But a rare reading does count, where the word really is another word plus an ending: NUMBER: numb, from its reading as "more numb".
 - links whose meaning no longer shows, however the word arose: CASHMERE has no root cash, UNDERSTAND has neither under nor stand, HANDSOME has no root hand, and CONTENT, meaning satisfied, has no root contend.
 
 # Reply

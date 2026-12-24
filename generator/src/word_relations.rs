@@ -68,8 +68,8 @@ pub struct WordMorphology {
     // isn't one, as TABLE isn't.
     pub use_in_own_right: Option<UseInOwnRight>,
     // The roots that the file lists for the word: simpler words that it's built from, such as NIGHT
-    // and LIGHT for NIGHTLIGHT. This list may leave out some of the word's roots, so call
-    // `WordRelations::roots_of` to find them all.
+    // and LIGHT for NIGHTLIGHT, or a closely related word, such as REGINALD for REGGIE. This list
+    // may leave out some of the word's roots, so call `WordRelations::roots_of` to find them all.
     pub roots: Vec<String>,
 }
 

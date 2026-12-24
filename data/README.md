@@ -208,20 +208,48 @@ Each word has one entry, in this form:
 - **`roots`**: the simplest English words that the word is built from, through
   inflections, prefixes, suffixes, and compound parts, wherever each one's
   meaning still shows: `nightlight` lists `night` and `light`, while `cashmere`
-  lists nothing. A spelling variant lists its standard American spelling, as
-  `theatre` lists `theater`. Many lists leave out a related word: some stop at a
+  lists nothing. A rare reading counts too, as `number` lists `numb`. For three
+  kinds of word, the list holds a related word instead of a part:
+  - A spelling variant lists its standard American spelling, as `theatre` lists
+    `theater`.
+  - A nickname or another English form of a name lists the standard name, as
+    `reggie` lists `reginald` and `roberta` lists `robert`.
+  - A word built on a Latin or Greek stem lists an everyday English word with
+    the same stem, as `gastritis` lists `gastric`.
+
+  The list leaves out three kinds of related word on purpose:
+  - The English form of a foreign name: `giovanni` doesn't list `john`, since a
+    clue for one may fairly use the other. Names spelled nearly alike are the
+    exception, as `roberto` lists `robert`.
+  - The full name behind a nickname that's also an ordinary word with relatives
+    of its own: `rob` doesn't list `robert`. Otherwise `robbery`, which lists
+    `rob`, would count as a relative of `robert`.
+  - A word that an abbreviation or a brand stands for but doesn't spell out:
+    `costco` lists `cost` but not `company`.
+
+  Many lists also skip a related word that other entries lead to: some stop at a
   word in between, as `knowledgeable` lists `knowledge` but not `know`, and
-  others skip one, as `bikers` lists `bike` but not `biker`. Finding every word
-  that shares a root therefore means following both `roots` and the base words
-  under `inflections` through their own entries.
+  others leave one out, as `bikers` lists `bike` but not `biker`. Finding every
+  word that shares a root therefore means following both `roots` and the base
+  words under `inflections` through their own entries.
 
-The file covers every lexicon entry.
+The file covers every lexicon entry, plus the common words of three to five
+letters that the lexicon lacks, such as `hands` and `john`.
 
-Claude Opus 5.5 labeled every word at low effort with the system prompt in
+Claude labeled the words with
 [`generator/prompts/word_relations.md`](../generator/prompts/word_relations.md),
-in batches of 125 words in a shuffled order. Like the ratings, each label is one
-model's judgment, so expect some noise word by word. The least steady call is
-whether a past form such as `nourished` also serves as an adjective.
+then weeded out unwanted roots with
+[`root_link_check.md`](../generator/prompts/root_link_check.md) and
+[`name_link_check.md`](../generator/prompts/name_link_check.md). Like the
+ratings, each label is one model's judgment, so expect some noise word by word.
+A few patterns are worth knowing:
+
+- The least steady call is whether a past form such as `nourished` also serves
+  as an adjective.
+- Words of familiarity 1 or 2, which the answer search never uses, have the
+  least complete roots.
+- Some roots show only in the word's history, as `nuzzle` lists `nose`. They
+  stay because some of them catch real giveaways.
 
 ## License and credits
 
