@@ -11,31 +11,31 @@ use acrostic_generator::word_relations::WordRelations;
 use serde_json::{Map, Value, json};
 
 // The puzzle number that the search tests pass. For two answers, its rating targets call for two
-// rated 5 for liveliness and 7 for familiarity. `make_word` rates its words the same way, so two of
-// them meet the targets within the narrowest count range. Puzzle 20 was picked for that match: most
-// puzzles' two draws differ, as puzzle 0's call for one answer rated 5 for liveliness and one rated
-// 6.
+// rated 5 for liveliness and 7 for familiarity. `make_entry` rates its entries the same way, so two
+// of them meet the targets within the narrowest count range. Puzzle 20 was picked for that match:
+// most puzzles' two draws differ, as puzzle 0's call for one answer rated 5 for liveliness and one
+// rated 6.
 const PUZZLE_NUMBER: usize = 20;
 
-// A lexicon word for a test search. `make_word` rates it to clear every floor, and each test
-// overrides only the ratings it checks, as in `make_word("alter").liveliness(7)`.
+// An entry for a test search. `make_entry` rates it to clear every floor, and each test overrides
+// only the ratings it checks, as in `make_entry("alter").liveliness(7)`.
 #[derive(Clone, Copy)]
-struct TestWord {
-    word: &'static str,
+struct TestEntry {
+    spelling: &'static str,
     familiarity: u8,
     liveliness: u8,
-    // What kind of name the word is, as the lexicon tags it: `"pop_culture"`, `"general"`, or
+    // What kind of name the entry is, as the lexicon tags it: `"pop_culture"`, `"general"`, or
     // `"none"`.
     name_knowledge: &'static str,
-    // The word that this one is a plural of, if any.
+    // The word that this entry is a plural of, if any.
     base: Option<&'static str>,
-    // The roots that the word relations list for the word.
+    // The roots that the word relations list for the entry.
     roots: &'static [&'static str],
 }
 
-fn make_word(word: &'static str) -> TestWord {
-    TestWord {
-        word,
+fn make_entry(spelling: &'static str) -> TestEntry {
+    TestEntry {
+        spelling,
         familiarity: 7,
         liveliness: 5,
         name_knowledge: "none",
@@ -44,7 +44,7 @@ fn make_word(word: &'static str) -> TestWord {
     }
 }
 
-impl TestWord {
+impl TestEntry {
     fn familiarity(self, familiarity: u8) -> Self {
         Self {
             familiarity,
@@ -75,34 +75,37 @@ impl TestWord {
     }
 }
 
-// A search over `words`, whose puzzles may each hold at most `short_answer_cap` short answers.
-fn build_search_with_short_answer_cap(words: &[TestWord], short_answer_cap: usize) -> AnswerSearch {
-    let lexicon_json: Map<String, Value> = words
+// A search over `entries`, whose puzzles may each hold at most `short_answer_cap` short answers.
+fn build_search_with_short_answer_cap(
+    entries: &[TestEntry],
+    short_answer_cap: usize,
+) -> AnswerSearch {
+    let lexicon_json: Map<String, Value> = entries
         .iter()
-        .map(|word| {
-            let entry = json!({
-                "familiarity": word.familiarity,
-                "liveliness": word.liveliness,
-                "name_knowledge": word.name_knowledge,
+        .map(|entry| {
+            let metadata = json!({
+                "familiarity": entry.familiarity,
+                "liveliness": entry.liveliness,
+                "name_knowledge": entry.name_knowledge,
             });
-            (word.word.to_string(), entry)
+            (entry.spelling.to_string(), metadata)
         })
         .collect();
-    // The morphology of each word, marking a plural as only an inflected form.
-    let word_relations_json: Map<String, Value> = words
+    // The morphology of each entry, marking a plural as only an inflected form.
+    let word_relations_json: Map<String, Value> = entries
         .iter()
-        .map(|word| {
-            let morphology = match word.base {
+        .map(|entry| {
+            let morphology = match entry.base {
                 Some(base) => {
                     json!({
                         "inflections": [[base, "plural"]],
                         "use_in_own_right": "none",
-                        "roots": word.roots,
+                        "roots": entry.roots,
                     })
                 }
-                None => json!({"inflections": [], "use_in_own_right": null, "roots": word.roots}),
+                None => json!({"inflections": [], "use_in_own_right": null, "roots": entry.roots}),
             };
-            (word.word.to_string(), morphology)
+            (entry.spelling.to_string(), morphology)
         })
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
@@ -112,16 +115,19 @@ fn build_search_with_short_answer_cap(words: &[TestWord], short_answer_cap: usiz
     AnswerSearch::new(lexicon, word_relations, short_answer_cap)
 }
 
-// A search over `words`, whose puzzles may hold any number of short answers, since most test words
-// are short.
-fn build_rated_search(words: &[TestWord]) -> AnswerSearch {
-    build_search_with_short_answer_cap(words, words.len())
+// A search over `entries`, whose puzzles may hold any number of short answers, since most test
+// entries are short.
+fn build_rated_search(entries: &[TestEntry]) -> AnswerSearch {
+    build_search_with_short_answer_cap(entries, entries.len())
 }
 
-// A search over `words`, each rated as `make_word` rates it.
-fn build_search(words: &[&'static str]) -> AnswerSearch {
-    let words: Vec<TestWord> = words.iter().map(|word| make_word(word)).collect();
-    build_rated_search(&words)
+// A search over entries with the given `spellings`, each rated as `make_entry` rates it.
+fn build_search(spellings: &[&'static str]) -> AnswerSearch {
+    let entries: Vec<TestEntry> = spellings
+        .iter()
+        .map(|spelling| make_entry(spelling))
+        .collect();
+    build_rated_search(&entries)
 }
 
 // A puzzle whose written quote and source are left empty, so that neither rules out any answers.
@@ -138,7 +144,7 @@ fn answers_of(choice: &AnswerChoice) -> Vec<&str> {
     choice
         .answers
         .iter()
-        .map(|(word, _)| word.as_str())
+        .map(|(answer, _)| answer.as_str())
         .collect()
 }
 
@@ -184,7 +190,7 @@ fn every_letter_fills_its_own_cell_in_a_distinct_quote_word() {
 
 #[test]
 fn a_puzzle_whose_letters_no_answers_spell_has_no_answers() {
-    // ALMOND fits, but no word starting with B uses the rest of the quote's letters.
+    // ALMOND fits, but no entry starting with B uses the rest of the quote's letters.
     let search = build_search(&["almond", "bottle"]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"));
@@ -194,7 +200,7 @@ fn a_puzzle_whose_letters_no_answers_spell_has_no_answers() {
 }
 
 #[test]
-fn a_puzzle_that_no_word_suits_has_no_answers() {
+fn a_puzzle_that_no_entry_suits_has_no_answers() {
     let search = build_search(&[]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"));
@@ -215,7 +221,7 @@ fn a_repeated_source_letter_starts_that_many_answers() {
 }
 
 #[test]
-fn words_that_start_with_no_source_letter_are_never_chosen() {
+fn entries_that_start_with_no_source_letter_are_never_chosen() {
     // TURBO fits within the quote's letters, but the source holds no T.
     let search = build_search(&["almond", "butter", "turbo"]);
 
@@ -227,7 +233,7 @@ fn words_that_start_with_no_source_letter_are_never_chosen() {
 }
 
 #[test]
-fn words_that_need_letters_the_quote_lacks_are_never_chosen() {
+fn entries_that_need_letters_the_quote_lacks_are_never_chosen() {
     // APPLES starts with a source letter, but the quote holds no P or S.
     let search = build_search(&["almond", "apples", "butter"]);
 
@@ -301,7 +307,7 @@ fn the_least_crowded_answers_are_kept_when_no_retry_spreads_them() {
 // --- rating targets ---
 
 #[test]
-fn the_test_puzzles_rating_targets_match_the_ratings_that_test_words_default_to() {
+fn the_test_puzzles_rating_targets_match_the_ratings_that_test_entries_default_to() {
     let targets = RatingTargets::draw(PUZZLE_NUMBER, 2);
 
     let liveliness = BTreeMap::from([(3, 0), (4, 0), (5, 2), (6, 0), (7, 0)]);
@@ -350,8 +356,8 @@ fn answers_that_meet_their_rating_targets_closely_are_found_at_the_narrowest_ran
     // The puzzle's rating targets call for two answers rated 5 for liveliness and 7 for
     // familiarity.
     let search = build_rated_search(&[
-        make_word("almond").familiarity(7).liveliness(5),
-        make_word("butter").familiarity(7).liveliness(5),
+        make_entry("almond").familiarity(7).liveliness(5),
+        make_entry("butter").familiarity(7).liveliness(5),
     ]);
 
     let choice = search
@@ -366,9 +372,9 @@ fn the_answers_follow_their_rating_targets() {
     // The puzzle's rating targets call for two answers rated 5 for liveliness. ALTER and BONUS land
     // within 1 of that target, while ALERT and BONUS, both rated 7, miss it by 2.
     let search = build_rated_search(&[
-        make_word("alert").liveliness(7),
-        make_word("alter").liveliness(5),
-        make_word("bonus").liveliness(7),
+        make_entry("alert").liveliness(7),
+        make_entry("alter").liveliness(5),
+        make_entry("bonus").liveliness(7),
     ]);
 
     let choice = search
@@ -384,8 +390,8 @@ fn answers_that_miss_their_rating_targets_are_found_at_a_wider_range() {
     // The puzzle's rating targets call for two answers rated 5 for liveliness, and the only answers
     // rate 7.
     let search = build_rated_search(&[
-        make_word("almond").liveliness(7),
-        make_word("butter").liveliness(7),
+        make_entry("almond").liveliness(7),
+        make_entry("butter").liveliness(7),
     ]);
 
     let choice = search
@@ -402,9 +408,9 @@ fn the_answers_hold_at_most_one_inflected_form() {
     // PRASE, a green quartz, and BEAKS hold one inflected form, while PEARS and BEAKS hold two.
     // Without the cap, the solver would choose PEARS, which comes first.
     let search = build_rated_search(&[
-        make_word("beaks").plural_of("beak"),
-        make_word("pears").plural_of("pear"),
-        make_word("prase"),
+        make_entry("beaks").plural_of("beak"),
+        make_entry("pears").plural_of("pear"),
+        make_entry("prase"),
     ]);
 
     let choice = search
@@ -418,8 +424,8 @@ fn the_answers_hold_at_most_one_inflected_form() {
 fn a_puzzle_whose_only_answers_hold_two_inflected_forms_has_no_answers() {
     // Only PEARS and BEAKS fit, and both are inflected forms.
     let search = build_rated_search(&[
-        make_word("beaks").plural_of("beak"),
-        make_word("pears").plural_of("pear"),
+        make_entry("beaks").plural_of("beak"),
+        make_entry("pears").plural_of("pear"),
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Pb Aa Rk Se Es", "PB"));
@@ -433,9 +439,9 @@ fn a_puzzle_whose_only_answers_hold_two_inflected_forms_has_no_answers() {
 #[test]
 fn a_puzzle_may_hold_two_names() {
     let search = build_rated_search(&[
-        make_word("almond").name_knowledge("general"),
-        make_word("art"),
-        make_word("butter").name_knowledge("pop_culture"),
+        make_entry("almond").name_knowledge("general"),
+        make_entry("art"),
+        make_entry("butter").name_knowledge("pop_culture"),
     ]);
 
     let choice = search
@@ -449,9 +455,9 @@ fn a_puzzle_may_hold_two_names() {
 fn a_puzzle_whose_only_answers_hold_three_names_has_no_answers() {
     // Only ALMOND, BUTTER, and ART fit, and all three are names.
     let search = build_rated_search(&[
-        make_word("almond").name_knowledge("general"),
-        make_word("art").name_knowledge("general"),
-        make_word("butter").name_knowledge("pop_culture"),
+        make_entry("almond").name_knowledge("general"),
+        make_entry("art").name_knowledge("general"),
+        make_entry("butter").name_knowledge("pop_culture"),
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
@@ -463,10 +469,10 @@ fn a_puzzle_whose_only_answers_hold_three_names_has_no_answers() {
 // --- shared roots ---
 
 #[test]
-fn two_answers_that_share_a_root_are_never_chosen_together() {
+fn two_entries_that_share_a_root_are_never_chosen_together() {
     let search = build_rated_search(&[
-        make_word("thinker").roots(&["think"]),
-        make_word("thought").roots(&["think"]),
+        make_entry("thinker").roots(&["think"]),
+        make_entry("thought").roots(&["think"]),
     ]);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Tt Hh Io Nu Kg Eh Rt", "TT"));
@@ -476,9 +482,11 @@ fn two_answers_that_share_a_root_are_never_chosen_together() {
 }
 
 #[test]
-fn two_answers_of_different_roots_may_be_chosen_together() {
-    let search =
-        build_rated_search(&[make_word("thinker").roots(&["think"]), make_word("thought")]);
+fn two_entries_of_different_roots_may_be_chosen_together() {
+    let search = build_rated_search(&[
+        make_entry("thinker").roots(&["think"]),
+        make_entry("thought"),
+    ]);
 
     let choice = search
         .choose_answers(PUZZLE_NUMBER, &build_puzzle("Tt Hh Io Nu Kg Eh Rt", "TT"))
@@ -488,7 +496,7 @@ fn two_answers_of_different_roots_may_be_chosen_together() {
 }
 
 #[test]
-fn an_answer_that_appears_in_the_quote_is_never_chosen() {
+fn an_entry_that_appears_in_the_quote_is_never_chosen() {
     // ALERT and ALTER are anagrams, so either would complete the puzzle.
     let search = build_search(&["alert", "alter"]);
     let puzzle = PuzzleText {
@@ -504,7 +512,7 @@ fn an_answer_that_appears_in_the_quote_is_never_chosen() {
 }
 
 #[test]
-fn an_answer_whose_possessive_appears_in_the_quote_is_never_chosen() {
+fn an_entry_whose_possessive_appears_in_the_quote_is_never_chosen() {
     // BAKER and BRAKE are anagrams, so either would complete the puzzle.
     let search = build_search(&["baker", "brake", "soda"]);
     let puzzle = PuzzleText {
@@ -520,7 +528,7 @@ fn an_answer_whose_possessive_appears_in_the_quote_is_never_chosen() {
 }
 
 #[test]
-fn an_answer_that_appears_in_the_quote_with_accents_is_never_chosen() {
+fn an_entry_that_appears_in_the_quote_with_accents_is_never_chosen() {
     // PATE and PEAT are anagrams, so either would complete the puzzle.
     let search = build_search(&["pate", "peat"]);
     let puzzle = PuzzleText {
@@ -536,12 +544,12 @@ fn an_answer_that_appears_in_the_quote_with_accents_is_never_chosen() {
 }
 
 #[test]
-fn an_answer_that_shares_a_root_with_the_source_is_never_chosen() {
+fn an_entry_that_shares_a_root_with_the_source_is_never_chosen() {
     // BEING and BINGE are anagrams, so either would complete the puzzle.
     let search = build_rated_search(&[
-        make_word("being").roots(&["be"]),
-        make_word("binge"),
-        make_word("elbow"),
+        make_entry("being").roots(&["be"]),
+        make_entry("binge"),
+        make_entry("elbow"),
     ]);
     let puzzle = PuzzleText {
         source: "Be".to_string(),
@@ -560,8 +568,12 @@ fn an_answer_that_shares_a_root_with_the_source_is_never_chosen() {
 #[test]
 fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
     // The answers ALMOND, BUTTER, and ART hold one short answer.
-    let words = [make_word("almond"), make_word("art"), make_word("butter")];
-    let search = build_search_with_short_answer_cap(&words, 1);
+    let entries = [
+        make_entry("almond"),
+        make_entry("art"),
+        make_entry("butter"),
+    ];
+    let search = build_search_with_short_answer_cap(&entries, 1);
 
     let choice = search
         .choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"))
@@ -573,8 +585,12 @@ fn the_answers_may_hold_as_many_short_answers_as_the_cap_allows() {
 #[test]
 fn a_puzzle_whose_only_answers_hold_more_short_answers_than_the_cap_has_no_answers() {
     // Only ALMOND, BUTTER, and ART fit, and ART is short.
-    let words = [make_word("almond"), make_word("art"), make_word("butter")];
-    let search = build_search_with_short_answer_cap(&words, 0);
+    let entries = [
+        make_entry("almond"),
+        make_entry("art"),
+        make_entry("butter"),
+    ];
+    let search = build_search_with_short_answer_cap(&entries, 0);
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("AbA LuR MtT Ot Ne Dr", "ABA"));
 

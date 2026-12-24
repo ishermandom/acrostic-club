@@ -1,7 +1,7 @@
-// The words that stage 2 may choose as answers: the entries of `data/lexicon.json` that clear the
-// floors on familiarity and liveliness. Each word carries the metadata that the search needs, such
-// as its ratings and whether it counts as an inflected form. Rules that depend on the puzzle, such
-// as which letters its quote holds, apply in the search.
+// The entries of `data/lexicon.json` that stage 2 may choose as answers. Each clears the floors on
+// familiarity and liveliness, and carries the metadata that the search needs, such as its ratings
+// and whether it counts as an inflected form. Rules that depend on the puzzle, such as which
+// letters its quote holds, apply in the search.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -34,7 +34,7 @@ const POP_CULTURE_COMBINED_FLOOR: u8 = 13;
 // category.
 const CLUMSY_FORM_LIVELINESS_FLOOR: u8 = 6;
 
-// What kind of name a word is, as the lexicon tags it.
+// What kind of name an entry is, as the lexicon tags it.
 #[derive(Deserialize)]
 enum NameKnowledge {
     // A name known by following entertainment, sports, or the news, such as an actor, an athlete,
@@ -50,24 +50,26 @@ enum NameKnowledge {
     NotAName,
 }
 
-// One lexicon entry, as `data/lexicon.json` stores it under its word.
+// What `data/lexicon.json` records about one entry: its ratings, and what kind of name it is, if
+// any.
 #[derive(Deserialize)]
-struct LexiconEntry {
-    // How many American adults know the word, from 1 to 7.
+struct EntryMetadata {
+    // How many American adults know the entry, from 1 to 7.
     familiarity: u8,
-    // How good an answer the word makes, from 1 to 7.
+    // How good an answer the entry makes, from 1 to 7.
     liveliness: u8,
     name_knowledge: NameKnowledge,
 }
 
-impl LexiconEntry {
+impl EntryMetadata {
     // Whether the entry clears the floors on familiarity and liveliness.
     fn clears_floors(&self) -> bool {
         let clears_familiarity_floor = match self.name_knowledge {
             NameKnowledge::PopCulture => {
                 2 * self.familiarity + self.liveliness >= POP_CULTURE_COMBINED_FLOOR
             }
-            // Names that nearly every American knows meet the same floor as other words.
+            // General-knowledge names, such as BOSTON, meet the same floor as entries that aren't
+            // names.
             NameKnowledge::General | NameKnowledge::NotAName => {
                 self.familiarity >= FAMILIARITY_FLOOR
             }
@@ -81,35 +83,35 @@ impl LexiconEntry {
     }
 }
 
-// A word that may serve as an answer.
+// An entry that may be an answer in any puzzle it suits.
 #[derive(Debug)]
-pub struct AnswerWord {
-    // The word in lowercase, as the lexicon spells it.
-    pub word: String,
+pub struct LexiconEntry {
+    // The entry in lowercase, as the lexicon spells it.
+    pub spelling: String,
     pub letters: LetterSet,
     pub first_letter: Letter,
-    // How many American adults know the word, from 1 to 7.
+    // How many American adults know the entry, from 1 to 7.
     pub familiarity: u8,
-    // How good an answer the word makes, from 1 to 7.
+    // How good an answer the entry makes, from 1 to 7.
     pub liveliness: u8,
-    // Whether the word counts as an inflected form, such as a plural or a past tense, rather than a
-    // word in its own right.
+    // Whether the entry counts as an inflected form, such as a plural or a past tense, rather than
+    // a word in its own right.
     pub is_inflected: bool,
-    // Whether the word is a name, such as BEYONCE or BOSTON.
+    // Whether the entry is a name, such as BEYONCE or BOSTON.
     pub is_name: bool,
-    // Every root of the word, counting the word itself: NIGHTLIGHT has the roots NIGHT, LIGHT, and
-    // NIGHTLIGHT.
+    // Every root of the entry, counting the entry itself: NIGHTLIGHT has the roots NIGHT, LIGHT,
+    // and NIGHTLIGHT.
     pub roots: BTreeSet<String>,
 }
 
 pub struct AnswerLexicon {
-    // The words in alphabetical order, which fixes the order the solver sees them in.
-    words: Vec<AnswerWord>,
+    // The entries in alphabetical order, which fixes the order the solver sees them in.
+    entries: Vec<LexiconEntry>,
 }
 
 impl AnswerLexicon {
-    // Reads `data/lexicon.json`, with `word_relations` to tell which words are inflected forms and
-    // which share a root.
+    // Reads `data/lexicon.json`, with `word_relations` to tell which entries are inflected forms
+    // and which share a root.
     //
     // TODO: once the search also reads `data/phrases.json`, keep a phrase and a word that differ
     // only by a space, such as `drag on` and `dragon`, out of the same puzzle.
@@ -120,47 +122,48 @@ impl AnswerLexicon {
             .with_context(|| format!("while parsing {path:?}"))
     }
 
-    // Parses the lexicon's JSON, an object mapping each word to its ratings, as in
+    // Parses the lexicon's JSON, an object mapping each word to its metadata, as in
     // `{"rhythm": {"familiarity": 7, "liveliness": 5, "name_knowledge": "none"}}`. Keeps only the
-    // words that may serve as answers: plain lowercase words that clear the floors and aren't
-    // stretched. Fails if any word's morphology is missing, since a word's morphology tells whether
-    // the word is an inflected form.
+    // entries that may serve as answers: plain lowercase words that clear the floors and aren't
+    // stretched. Fails if any such word's morphology is missing, since a word's morphology tells
+    // whether the word is an inflected form.
     pub fn parse(lexicon_json: &str, word_relations: &WordRelations) -> anyhow::Result<Self> {
-        let entries: BTreeMap<String, LexiconEntry> = serde_json::from_str(lexicon_json)?;
-        let mut words = vec![];
-        for (word, entry) in entries {
+        let metadata_by_word: BTreeMap<String, EntryMetadata> = serde_json::from_str(lexicon_json)?;
+        let mut entries = vec![];
+        for (word, metadata) in metadata_by_word {
             let can_serve_as_answer = !word.is_empty()
                 && word.bytes().all(|byte| byte.is_ascii_lowercase())
                 && !is_stretched(&word)
-                && entry.clears_floors();
+                && metadata.clears_floors();
             if !can_serve_as_answer {
                 continue;
             }
             let morphology = word_relations
                 .morphology(&word)
                 .with_context(|| format!("no word-relations morphology for `{word}`"))?;
-            if is_clumsy_form(&entry, morphology) && entry.liveliness < CLUMSY_FORM_LIVELINESS_FLOOR
+            if is_clumsy_form(&metadata, morphology)
+                && metadata.liveliness < CLUMSY_FORM_LIVELINESS_FLOOR
             {
                 continue;
             }
             let first_letter = Letter::new(word.as_bytes()[0])
                 .expect("a lexicon word should start with a lowercase letter");
-            words.push(AnswerWord {
+            entries.push(LexiconEntry {
                 letters: LetterSet::from_text(&word),
                 first_letter,
                 is_inflected: counts_as_inflected(morphology),
-                is_name: entry.is_name(),
+                is_name: metadata.is_name(),
                 roots: word_relations.roots_of(&word),
-                word,
-                familiarity: entry.familiarity,
-                liveliness: entry.liveliness,
+                spelling: word,
+                familiarity: metadata.familiarity,
+                liveliness: metadata.liveliness,
             });
         }
-        Ok(Self { words })
+        Ok(Self { entries })
     }
 
-    pub fn words(&self) -> &[AnswerWord] {
-        &self.words
+    pub fn entries(&self) -> &[LexiconEntry] {
+        &self.entries
     }
 }
 
@@ -176,11 +179,11 @@ fn counts_as_inflected(morphology: &WordMorphology) -> bool {
     )
 }
 
-// Whether a word with `entry` and `morphology` is a clumsy inflected form: it counts as an
+// Whether a word with `metadata` and `morphology` is a clumsy inflected form: it counts as an
 // inflected form, and each of its inflections is of a clumsy kind. RUNS, a plural as well as a verb
 // form, isn't clumsy. Nor is a name such as RAINIER, though it's also a comparative of RAINY.
-fn is_clumsy_form(entry: &LexiconEntry, morphology: &WordMorphology) -> bool {
-    !entry.is_name()
+fn is_clumsy_form(metadata: &EntryMetadata, morphology: &WordMorphology) -> bool {
+    !metadata.is_name()
         && counts_as_inflected(morphology)
         && morphology
             .inflections

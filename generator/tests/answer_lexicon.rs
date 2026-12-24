@@ -1,5 +1,5 @@
-// Tests for `AnswerLexicon`: which lexicon words may serve as answers, and what the answer search
-// needs to know about each, such as whether it counts as an inflected form.
+// Tests for `AnswerLexicon`: which entries may serve as answers, and what the answer search needs
+// to know about each, such as whether it counts as an inflected form.
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::word_relations::{InflectionKind, UseInOwnRight, WordRelations};
@@ -8,24 +8,24 @@ use serde_json::{Map, Value, json};
 // A lexicon entry for a test to parse. `make_entry` rates it to clear every floor, and each test
 // overrides only the ratings it checks, as in `make_entry("rhythm").liveliness(3)`.
 #[derive(Clone)]
-struct LexiconEntry {
-    word: &'static str,
+struct TestEntry {
+    spelling: &'static str,
     familiarity: u8,
     liveliness: u8,
     name_knowledge: &'static str,
-    // The word's inflections, each a base word and a kind, such as `("pear", Plural)` for PEARS.
+    // The entry's inflections, each a base word and a kind, such as `("pear", Plural)` for PEARS.
     inflections: Vec<(&'static str, InflectionKind)>,
-    // Whether the word is an inflected form, and if so, whether it's also a word in its own right.
+    // Whether the entry is an inflected form, and if so, whether it's also a word in its own right.
     use_in_own_right: Option<UseInOwnRight>,
-    // The roots that the word relations list for the word.
+    // The roots that the word relations list for the entry.
     roots: Vec<&'static str>,
 }
 
-// An entry for `word` that clears every floor: a familiar, lively word that names nothing and is
-// not an inflected form of another word.
-fn make_entry(word: &'static str) -> LexiconEntry {
-    LexiconEntry {
-        word,
+// An entry with the given spelling, which clears every floor: a familiar, lively word that names
+// nothing and is not an inflected form of another word.
+fn make_entry(spelling: &'static str) -> TestEntry {
+    TestEntry {
+        spelling,
         familiarity: 7,
         liveliness: 5,
         name_knowledge: "none",
@@ -35,7 +35,7 @@ fn make_entry(word: &'static str) -> LexiconEntry {
     }
 }
 
-impl LexiconEntry {
+impl TestEntry {
     fn familiarity(self, familiarity: u8) -> Self {
         Self {
             familiarity,
@@ -88,7 +88,7 @@ impl LexiconEntry {
         }
     }
 
-    // Records the word as a `kind` of inflected form of `base`, and as only an inflected form
+    // Records the entry as a `kind` of inflected form of `base`, and as only an inflected form
     // unless `use_in_own_right` says otherwise.
     fn inflected_as(mut self, base: &'static str, kind: InflectionKind) -> Self {
         self.inflections.push((base, kind));
@@ -99,17 +99,17 @@ impl LexiconEntry {
     }
 }
 
-// Parses a lexicon that holds `entries`.
-fn build_lexicon(entries: &[LexiconEntry]) -> AnswerLexicon {
+// Parses a lexicon file that holds `entries`.
+fn build_lexicon(entries: &[TestEntry]) -> AnswerLexicon {
     let lexicon_json: Map<String, Value> = entries
         .iter()
         .map(|entry| {
-            let ratings = json!({
+            let metadata = json!({
                 "familiarity": entry.familiarity,
                 "liveliness": entry.liveliness,
                 "name_knowledge": entry.name_knowledge,
             });
-            (entry.word.to_string(), ratings)
+            (entry.spelling.to_string(), metadata)
         })
         .collect();
     let word_relations_json: Map<String, Value> = entries
@@ -120,7 +120,7 @@ fn build_lexicon(entries: &[LexiconEntry]) -> AnswerLexicon {
                 "use_in_own_right": entry.use_in_own_right,
                 "roots": entry.roots,
             });
-            (entry.word.to_string(), morphology)
+            (entry.spelling.to_string(), morphology)
         })
         .collect();
     let word_relations = WordRelations::parse(&Value::Object(word_relations_json).to_string())
@@ -144,49 +144,49 @@ fn parse_raw_lexicon(lexicon_json: &str) -> anyhow::Result<AnswerLexicon> {
     AnswerLexicon::parse(lexicon_json, &word_relations)
 }
 
-// The lexicon's answer words, in its order.
-fn words_of(lexicon: &AnswerLexicon) -> Vec<&str> {
+// The spelling of each of the lexicon's entries, in the lexicon's order.
+fn spellings_of(lexicon: &AnswerLexicon) -> Vec<&str> {
     lexicon
-        .words()
+        .entries()
         .iter()
-        .map(|word| word.word.as_str())
+        .map(|entry| entry.spelling.as_str())
         .collect()
 }
 
-// Whether the lexicon marks `word`, which it must hold, as an inflected form.
-fn is_marked_inflected(lexicon: &AnswerLexicon, word: &str) -> bool {
+// Whether the lexicon marks `spelling`, which it must hold, as an inflected form.
+fn is_marked_inflected(lexicon: &AnswerLexicon, spelling: &str) -> bool {
     lexicon
-        .words()
+        .entries()
         .iter()
-        .find(|answer_word| answer_word.word == word)
-        .unwrap_or_else(|| panic!("the lexicon should hold {word}"))
+        .find(|entry| entry.spelling == spelling)
+        .unwrap_or_else(|| panic!("the lexicon should hold {spelling}"))
         .is_inflected
 }
 
 // --- the floors ---
 
 #[test]
-fn words_below_the_liveliness_floor_are_dropped() {
+fn entries_below_the_liveliness_floor_are_dropped() {
     let lexicon = build_lexicon(&[
         make_entry("rhythm").liveliness(3),
         make_entry("aforementioned").liveliness(2),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["rhythm"]);
+    assert_eq!(spellings_of(&lexicon), ["rhythm"]);
 }
 
 #[test]
-fn words_below_the_familiarity_floor_are_dropped() {
+fn entries_below_the_familiarity_floor_are_dropped() {
     let lexicon = build_lexicon(&[
         make_entry("rhizome").familiarity(3),
         make_entry("zymurgy").familiarity(2),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["rhizome"]);
+    assert_eq!(spellings_of(&lexicon), ["rhizome"]);
 }
 
 #[test]
-fn general_names_meet_the_familiarity_floor_of_other_words() {
+fn general_names_meet_the_familiarity_floor_of_other_entries() {
     let lexicon = build_lexicon(&[
         make_entry("elkhart")
             .name_knowledge("general")
@@ -196,12 +196,12 @@ fn general_names_meet_the_familiarity_floor_of_other_words() {
             .familiarity(2),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["elkhart"]);
+    assert_eq!(spellings_of(&lexicon), ["elkhart"]);
 }
 
 #[test]
 fn pop_culture_names_score_13_on_twice_familiarity_plus_liveliness() {
-    // Both clear the familiarity floor of other words, but only LIZZO scores 13: 2 × 4 + 5.
+    // Both clear the familiarity floor of other entries, but only LIZZO scores 13: 2 × 4 + 5.
     let lexicon = build_lexicon(&[
         make_entry("lizzo")
             .name_knowledge("pop_culture")
@@ -213,7 +213,7 @@ fn pop_culture_names_score_13_on_twice_familiarity_plus_liveliness() {
             .liveliness(4),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["lizzo"]);
+    assert_eq!(spellings_of(&lexicon), ["lizzo"]);
 }
 
 // --- spellings ---
@@ -226,7 +226,7 @@ fn stretched_spellings_are_dropped() {
         make_entry("nephew"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["nephew"]);
+    assert_eq!(spellings_of(&lexicon), ["nephew"]);
 }
 
 #[test]
@@ -237,7 +237,7 @@ fn doubled_letters_and_pairs_are_kept() {
         make_entry("cancan"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["banana", "bookkeeper", "cancan"]);
+    assert_eq!(spellings_of(&lexicon), ["banana", "bookkeeper", "cancan"]);
 }
 
 #[test]
@@ -249,7 +249,7 @@ fn entries_other_than_lowercase_words_are_dropped() {
         make_entry("nephew"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["nephew"]);
+    assert_eq!(spellings_of(&lexicon), ["nephew"]);
 }
 
 // --- name tags ---
@@ -279,10 +279,10 @@ fn an_unknown_name_tag_fails_to_parse() {
 // --- ratings ---
 
 #[test]
-fn answer_words_keep_their_ratings() {
+fn entries_keep_their_ratings() {
     let lexicon = build_lexicon(&[make_entry("rhythm").familiarity(6).liveliness(4)]);
 
-    let rhythm = &lexicon.words()[0];
+    let rhythm = &lexicon.entries()[0];
     assert_eq!((rhythm.familiarity, rhythm.liveliness), (6, 4));
 }
 
@@ -351,10 +351,10 @@ fn a_word_missing_from_the_word_relations_fails_to_parse() {
 // --- roots ---
 
 #[test]
-fn an_answer_word_carries_its_roots_along_with_itself() {
+fn an_entrys_roots_include_the_entry_itself() {
     let lexicon = build_lexicon(&[make_entry("nightlight").roots(&["night", "light"])]);
 
-    let roots: Vec<&str> = lexicon.words()[0]
+    let roots: Vec<&str> = lexicon.entries()[0]
         .roots
         .iter()
         .map(String::as_str)
@@ -372,7 +372,11 @@ fn names_of_either_kind_count_as_names() {
         make_entry("nephew").name_knowledge("none"),
     ]);
 
-    let names: Vec<bool> = lexicon.words().iter().map(|word| word.is_name).collect();
+    let names: Vec<bool> = lexicon
+        .entries()
+        .iter()
+        .map(|entry| entry.is_name)
+        .collect();
     assert_eq!(names, [true, true, false]);
 }
 
@@ -385,7 +389,7 @@ fn a_clumsy_inflected_form_below_its_higher_liveliness_floor_is_dropped() {
         make_entry("baking").liveliness(5).ing_form_of("bake"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["bake"]);
+    assert_eq!(spellings_of(&lexicon), ["bake"]);
 }
 
 #[test]
@@ -397,7 +401,7 @@ fn an_especially_lively_clumsy_inflected_form_is_kept() {
             .ing_form_of("bamboozle"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["bamboozle", "bamboozling"]);
+    assert_eq!(spellings_of(&lexicon), ["bamboozle", "bamboozling"]);
 }
 
 #[test]
@@ -407,7 +411,7 @@ fn a_plural_needs_only_the_usual_liveliness_floor() {
         make_entry("pears").liveliness(5).plural_of("pear"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["pear", "pears"]);
+    assert_eq!(spellings_of(&lexicon), ["pear", "pears"]);
 }
 
 // RUNS is a plural as well as a verb form.
@@ -421,7 +425,7 @@ fn a_form_that_is_also_a_plural_needs_only_the_usual_liveliness_floor() {
             .plural_of("run"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["run", "runs"]);
+    assert_eq!(spellings_of(&lexicon), ["run", "runs"]);
 }
 
 // RAINIER names a mountain as well as being a comparative of RAINY.
@@ -435,7 +439,7 @@ fn a_name_that_is_also_a_clumsy_inflected_form_needs_only_the_usual_liveliness_f
             .comparative_of("rainy"),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["rainier", "rainy"]);
+    assert_eq!(spellings_of(&lexicon), ["rainier", "rainy"]);
 }
 
 // BAKING is also a noun, as in "the baking took all day".
@@ -449,5 +453,5 @@ fn a_clumsy_form_that_is_also_a_word_in_its_own_right_needs_only_the_usual_livel
             .use_in_own_right(UseInOwnRight::BaseMeaning),
     ]);
 
-    assert_eq!(words_of(&lexicon), ["bake", "baking"]);
+    assert_eq!(spellings_of(&lexicon), ["bake", "baking"]);
 }

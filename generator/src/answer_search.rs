@@ -6,14 +6,17 @@
 // answers that share a root, such as OAFISH and OAFISHLY, or an answer that shares a root with a
 // word of the quote or source.
 //
+// Three terms mark how far the choice has come: the lexicon holds entries, the entries that suit a
+// puzzle are its candidates, and the candidates chosen are its answers.
+//
 // Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
 // the search progressively loosens the match.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
 // out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
-// possible, the chosen answers must at least naively leave room to spread each word's copies of a
-// letter. When the chosen answers' letters crowd anyway, the search is retried.
+// possible, the chosen answers must at least naively leave room to spread each quote word's copies
+// of a letter. When the chosen answers' letters crowd anyway, the search is retried.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::fmt;
@@ -30,7 +33,7 @@ use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_xorshift::XorShiftRng;
 
-use crate::answer_lexicon::{AnswerLexicon, AnswerWord};
+use crate::answer_lexicon::{AnswerLexicon, LexiconEntry};
 use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
@@ -130,10 +133,13 @@ fn draw_rating_targets(
     shares: &[RatingShare],
     answer_count: usize,
 ) -> BTreeMap<u8, usize> {
-    let mut targets: BTreeMap<u8, usize> = shares.iter().map(|entry| (entry.rating, 0)).collect();
+    let mut targets: BTreeMap<u8, usize> = shares
+        .iter()
+        .map(|rating_share| (rating_share.rating, 0))
+        .collect();
     for _ in 0..answer_count {
         let drawn = shares
-            .choose_weighted(rng, |entry| entry.share)
+            .choose_weighted(rng, |rating_share| rating_share.share)
             .expect("the shares should be positive");
         let target = targets
             .get_mut(&drawn.rating)
@@ -286,8 +292,8 @@ impl PuzzleConstraints {
 pub struct AnswerChoice {
     // The answers in the source's order, each paired with the cells its letters fill, in spelling
     // order. A cell is an index into `quote_letters`. For example, the quote letters
-    // `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and ALMOND's entry
-    // is `("almond", [0, 3, 6, 9, 12, 15])`.
+    // `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and ALMOND is
+    // stored as `("almond", [0, 3, 6, 9, 12, 15])`.
     pub answers: Vec<(String, Vec<usize>)>,
     // How closely the answers meet their rating targets: `Within(1)` unless no answers come that
     // close.
@@ -334,8 +340,8 @@ impl AnswerSearch {
         Ok(Self::new(lexicon, word_relations, SHORT_ANSWER_CAP))
     }
 
-    // A search among the words of `lexicon`, whose puzzles may each hold at most `short_answer_cap`
-    // short answers.
+    // A search among the entries of `lexicon`, whose puzzles may each hold at most
+    // `short_answer_cap` short answers.
     pub fn new(
         lexicon: AnswerLexicon,
         word_relations: WordRelations,
@@ -361,30 +367,30 @@ impl AnswerSearch {
             .into_iter()
             .flat_map(|written_text| self.word_relations.roots_of_text(written_text))
             .collect();
-        // The words that suit the puzzle: they start with a source letter, fit within the quote's
+        // The entries that suit the puzzle: they start with a source letter, fit within the quote's
         // letters, and share no root with a word of the quote or source.
-        let candidates: Vec<&AnswerWord> = self
+        let candidates: Vec<&LexiconEntry> = self
             .lexicon
-            .words()
+            .entries()
             .iter()
-            .filter(|word| constraints.source_counts[word.first_letter] > 0)
-            .filter(|word| word.letters.is_subset(constraints.quote_counts))
-            .filter(|word| word.roots.is_disjoint(&text_roots))
+            .filter(|entry| constraints.source_counts[entry.first_letter] > 0)
+            .filter(|entry| entry.letters.is_subset(constraints.quote_counts))
+            .filter(|entry| entry.roots.is_disjoint(&text_roots))
             .collect();
         // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
         // should keep every candidate within that span, since a candidate rated outside it would
         // escape the targets unchecked.
         let rating_targets = &constraints.rating_targets;
-        let candidate_without_target = candidates.iter().find(|word| {
-            !rating_targets.liveliness.contains_key(&word.liveliness)
-                || !rating_targets.familiarity.contains_key(&word.familiarity)
+        let candidate_without_target = candidates.iter().find(|entry| {
+            !rating_targets.liveliness.contains_key(&entry.liveliness)
+                || !rating_targets.familiarity.contains_key(&entry.familiarity)
         });
-        if let Some(word) = candidate_without_target {
+        if let Some(entry) = candidate_without_target {
             bail!(
                 "{:?} has a rating that no rating target covers: familiarity {}, liveliness {}",
-                word.word,
-                word.familiarity,
-                word.liveliness
+                entry.spelling,
+                entry.familiarity,
+                entry.liveliness
             );
         }
 
@@ -408,7 +414,7 @@ fn choose_at_step(
     constraints: &PuzzleConstraints,
     text: &PuzzleText,
     step: SearchStep,
-    candidates: &[&AnswerWord],
+    candidates: &[&LexiconEntry],
 ) -> anyhow::Result<Option<AnswerChoice>> {
     // Each answer set already chosen whose letters crowd.
     let mut excluded_sets: Vec<HashSet<&str>> = vec![];
@@ -448,8 +454,10 @@ fn choose_at_step(
         if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
             break;
         }
-        let chosen_words = chosen.iter().map(|&index| candidates[index].word.as_str());
-        excluded_sets.push(chosen_words.collect());
+        let chosen_spellings = chosen
+            .iter()
+            .map(|&index| candidates[index].spelling.as_str());
+        excluded_sets.push(chosen_spellings.collect());
     }
     Ok(least_crowded)
 }
@@ -459,7 +467,7 @@ fn choose_at_step(
 fn build_problem(
     constraints: &PuzzleConstraints,
     step: SearchStep,
-    candidates: &[&AnswerWord],
+    candidates: &[&LexiconEntry],
     excluded_sets: &[HashSet<&str>],
 ) -> ColProblem {
     let PuzzleConstraints {
@@ -475,12 +483,12 @@ fn build_problem(
     // The answers' first letters are the source's letters, repeats included: the source AYNRAND
     // takes exactly two answers that start with A.
     for (letter, count) in source_counts.iter().filter(|(_, count)| *count > 0) {
-        problem.require_count(Exactly(count), |word| word.first_letter == letter);
+        problem.require_count(Exactly(count), |entry| entry.first_letter == letter);
     }
 
     // The answers use each of the quote's letters exactly as often as the quote does.
     for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
-        problem.require_sum(Exactly(count), |word| word.letters[letter]);
+        problem.require_sum(Exactly(count), |entry| entry.letters[letter]);
     }
 
     // At the steps that require room to spread: when a quote word holds a letter more than once, at
@@ -498,7 +506,7 @@ fn build_problem(
             .iter()
             .filter(|(_, count)| *count >= 2)
         {
-            problem.require_count(AtLeast(count), |word| word.letters[letter] > 0);
+            problem.require_count(AtLeast(count), |entry| entry.letters[letter] > 0);
         }
     }
 
@@ -508,37 +516,37 @@ fn build_problem(
     if let CountRange::Within(range) = step.count_range {
         let within_range = |target: usize| Between(target.saturating_sub(range), target + range);
         for (&rating, &target) in &rating_targets.liveliness {
-            problem.require_count(within_range(target), |word| word.liveliness == rating);
+            problem.require_count(within_range(target), |entry| entry.liveliness == rating);
         }
         for (&rating, &target) in &rating_targets.familiarity {
-            problem.require_count(within_range(target), |word| word.familiarity == rating);
+            problem.require_count(within_range(target), |entry| entry.familiarity == rating);
         }
     }
 
     // At most `INFLECTED_FORM_CAP` answers may be inflected forms.
-    problem.require_count(AtMost(INFLECTED_FORM_CAP), |word| word.is_inflected);
+    problem.require_count(AtMost(INFLECTED_FORM_CAP), |entry| entry.is_inflected);
 
     // At most `NAME_CAP` answers may be names.
-    problem.require_count(AtMost(NAME_CAP), |word| word.is_name);
+    problem.require_count(AtMost(NAME_CAP), |entry| entry.is_name);
 
     // No two answers share a root.
-    problem.require_at_most_one_per_group(|word| &word.roots);
+    problem.require_at_most_one_per_group(|entry| &entry.roots);
 
     // At most `short_answer_cap` answers may be short.
-    problem.require_count(AtMost(*short_answer_cap), |word| is_short(word));
+    problem.require_count(AtMost(*short_answer_cap), |entry| is_short(entry));
 
     // Each excluded set loses at least one of its answers.
     for set in excluded_sets {
-        problem.require_count(AtMost(set.len() - 1), |word| {
-            set.contains(word.word.as_str())
+        problem.require_count(AtMost(set.len() - 1), |entry| {
+            set.contains(entry.spelling.as_str())
         });
     }
     problem.into_highs_problem()
 }
 
-// Whether `word` is a short answer: one of fewer than 6 letters, such as GLOBE.
-fn is_short(word: &AnswerWord) -> bool {
-    word.letters.count() < 6
+// Whether `entry` counts as short: whether it has fewer than 6 letters, as GLOBE does.
+fn is_short(entry: &LexiconEntry) -> bool {
+    entry.letters.count() < 6
 }
 
 // What one solve found.
@@ -591,8 +599,8 @@ fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
         return Ok(SolveOutcome::Chosen(chosen));
     }
     match solved.status() {
-        // A model with no columns, which no lexicon word suits, is empty to HiGHS, and the source's
-        // letters still need answers that no column can supply.
+        // HiGHS reports a model without columns as empty. The model has one column per candidate,
+        // so a puzzle without candidates has no answers either.
         HighsModelStatus::Infeasible | HighsModelStatus::ModelEmpty => Ok(SolveOutcome::NoneExist),
         // HiGHS reports its node limit as a solution limit; the solve sets no other limit of that
         // kind.
@@ -606,14 +614,14 @@ fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
 // `count_range` is the range at which the search chose them.
 fn place_answers(
     chosen: &[usize],
-    candidates: &[&AnswerWord],
+    candidates: &[&LexiconEntry],
     source: &[Letter],
     quote_letters: &str,
     count_range: CountRange,
 ) -> anyhow::Result<AnswerChoice> {
     let answers = order_by_source(chosen, candidates, source)?;
-    let answer_words: Vec<&str> = answers.iter().map(String::as_str).collect();
-    let placement = place_letters(&answer_words, quote_letters)?;
+    let answer_spellings: Vec<&str> = answers.iter().map(String::as_str).collect();
+    let placement = place_letters(&answer_spellings, quote_letters)?;
     Ok(AnswerChoice {
         answers: answers.into_iter().zip(placement.indices).collect(),
         count_range,
@@ -621,25 +629,25 @@ fn place_answers(
     })
 }
 
-// The words of the answers that `chosen` picks from `candidates`, arranged to follow the source's
-// letters, so that answer `i` starts with source letter `i`. `chosen` holds indices into
+// The spellings of the answers that `chosen` picks from `candidates`, arranged to follow the
+// source's letters, so that answer `i` starts with source letter `i`. `chosen` holds indices into
 // `candidates`.
 fn order_by_source(
     chosen: &[usize],
-    candidates: &[&AnswerWord],
+    candidates: &[&LexiconEntry],
     source: &[Letter],
 ) -> anyhow::Result<Vec<String>> {
-    let mut by_first_letter = LetterMap::<VecDeque<&AnswerWord>>::new();
+    let mut by_first_letter = LetterMap::<VecDeque<&LexiconEntry>>::new();
     for &index in chosen {
-        let word = candidates[index];
-        by_first_letter[word.first_letter].push_back(word);
+        let answer = candidates[index];
+        by_first_letter[answer.first_letter].push_back(answer);
     }
     source
         .iter()
         .map(|letter| {
             by_first_letter[*letter]
                 .pop_front()
-                .map(|word| word.word.clone())
+                .map(|answer| answer.spelling.clone())
                 .with_context(|| format!("no chosen answer is left to start with {letter}"))
         })
         .collect()
