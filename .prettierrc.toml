@@ -1,0 +1,11 @@
+# Prettier formats the web player and the Markdown documents. To format
+# them all, run `prettier --write .` from the repository's root.
+
+# These match the Rust code, whose width `rustfmt.toml` sets.
+printWidth = 100
+tabWidth = 4
+
+# The documents fill prose to 80 columns and indent nested lists by 2 spaces.
+[[overrides]]
+files = "*.md"
+options = { printWidth = 80, proseWrap = "always", tabWidth = 2 }

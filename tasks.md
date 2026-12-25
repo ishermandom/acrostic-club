@@ -96,6 +96,9 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       clue that spells out its answer, even one that hides it on purpose, as "a
       saga that baffles" hides AGATHA. `clue_style_guide.md` #no-giveaways says
       which hidden words are fine.
+- [ ] **List the Prettier reformat in `.git-blame-ignore-revs`** — once upstream
+      merges "Reformat the player and the documents with Prettier.", add its
+      hash there, so `git blame` looks past it.
 
 ### Known data issues {#known-data-issues}
 

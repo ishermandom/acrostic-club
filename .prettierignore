@@ -1,0 +1,13 @@
+# Prompts are sent to a language model as written, and Prettier can change what
+# they say: it turns the separator ` | ` in backticks into `|`.
+generator/prompts/
+
+# Nearly all the JSON is data that a program writes in a layout of its own.
+*.json
+
+# These are other projects' repositories.
+submodules/
+
+# Claude Code keeps its working files here, including other checkouts of this
+# repository.
+.claude/
