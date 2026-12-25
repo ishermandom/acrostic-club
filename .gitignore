@@ -9,5 +9,6 @@ build
 acrostic-club.iml
 .firebase
 .firebaserc
+firebase-debug*.log
 certs
 .vscode
