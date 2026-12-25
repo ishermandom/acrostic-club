@@ -82,15 +82,15 @@
 }
 
 .content-guess-both {
-    background: var(--cursor-square)
+    background: var(--cursor-square);
 }
 
 .content-guess-cell {
-    background: var(--matching-square)
+    background: var(--matching-square);
 }
 
 .content-guess-grid {
-    background: var(--cursor-grid)
+    background: var(--cursor-grid);
 }
 
 .content-guess-pen {
@@ -116,7 +116,7 @@
 
 body {
     background-color: rgb(255, 255, 255);
-    color: rgb(0, 0, 0)
+    color: rgb(0, 0, 0);
 }
 
 .solution {
@@ -137,7 +137,7 @@ body {
 
         body {
             background-color: var(--dark-background);
-            color: rgb(220, 220, 220)
+            color: rgb(220, 220, 220);
         }
 
         a:link {
@@ -173,24 +173,21 @@ body {
         /* the cursor's square */
         .content-guess-both {
             background: oklch(
-                from var(--cursor-square)
-                calc(1 + var(--background-lightness) - l) c h
+                from var(--cursor-square) calc(1 + var(--background-lightness) - l) c h
             );
         }
 
         /* squares in other grids that hold the cursor's letter */
         .content-guess-cell {
             background: oklch(
-                from var(--matching-square)
-                calc(1 + var(--background-lightness) - l) c h
+                from var(--matching-square) calc(1 + var(--background-lightness) - l) c h
             );
         }
 
         /* the other squares in the cursor's grid */
         .content-guess-grid {
             background: oklch(
-                from var(--cursor-grid)
-                calc(1 + var(--background-lightness) - l) c h
+                from var(--cursor-grid) calc(1 + var(--background-lightness) - l) c h
             );
         }
 
@@ -199,7 +196,7 @@ body {
         }
 
         .entry-grid {
-            background: rgb(136, 136, 136)
+            background: rgb(136, 136, 136);
         }
 
         .content-guess-pen {
@@ -209,6 +206,5 @@ body {
         .content-guess-pencil {
             color: rgb(125, 125, 125);
         }
-
     }
 }
