@@ -68,15 +68,15 @@ summary {
 
 .square {
     position: relative;
-    padding-top: 0.3em;
+    padding-top: 0.4em;
     text-align: center;
 }
 
 .square small {
     position: absolute;
     top: 0;
-    left: 0.2em;
-    font-size: 0.55em;
+    left: 0.3em;
+    font-size: 0.5em;
 }
 
 .square.is-highlighted {
@@ -188,7 +188,7 @@ main:not(.has-progress) :is(.mark, #hide-solved-label) {
     display: none;
 }
 
-/* A box that fills from the bottom as the solver fills in the puzzle, and is then checked off. */
+/* A box that fills from the bottom as the solver fills in the puzzle, and then gives way to a tick. */
 .puzzle-entry .mark {
     height: 1.2em;
     border: 1px solid var(--line);
