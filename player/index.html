@@ -1,28 +1,28 @@
 <!doctype html>
 <html>
-    <head>
-        <title>Acrostic Player</title>
-        <script>
-            // Older links open a puzzle from this page's address, as in
-            // `.?puzzle=./puzzles/puzzle1455.json`. Send them on to the puzzle page.
-            if (new URLSearchParams(window.location.search).get("puzzle")) {
-                window.location.replace("./puzzle.html" + window.location.search);
-            }
-        </script>
-        <link rel="stylesheet" href="./styles.css" />
-    </head>
+  <head>
+    <title>Acrostic Player</title>
+    <script>
+      // Older links open a puzzle from this page's address, as in
+      // `.?puzzle=./puzzles/puzzle1455.json`. Send them on to the puzzle page.
+      if (new URLSearchParams(window.location.search).get("puzzle")) {
+        window.location.replace("./puzzle.html" + window.location.search);
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
 
-    <body>
-        <script src="./landing_page.js"></script>
-        <p>
-            Note: these puzzles have been generated automatically and have not been reviewed for
-            correctness or decency.
-        </p>
-        <p>
-            <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
-            <a href="./LICENSE.txt">License</a>
-            <a href="https://github.com/nathdobson/acrostic-club">Source Code</a>
-        </p>
-        <div id="contents"></div>
-    </body>
+  <body>
+    <script src="./landing_page.js"></script>
+    <p>
+      Note: these puzzles have been generated automatically and have not been reviewed for
+      correctness or decency.
+    </p>
+    <p>
+      <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
+      <a href="./LICENSE.txt">License</a>
+      <a href="https://github.com/nathdobson/acrostic-club">Source Code</a>
+    </p>
+    <div id="contents"></div>
+  </body>
 </html>

@@ -5,6 +5,11 @@
 printWidth = 100
 tabWidth = 4
 
+# Web pages nest deeply, so each level is indented by only 2 spaces.
+[[overrides]]
+files = "*.html"
+options = { tabWidth = 2 }
+
 # The documents fill prose to 80 columns and indent nested lists by 2 spaces.
 [[overrides]]
 files = "*.md"
