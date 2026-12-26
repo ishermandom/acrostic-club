@@ -406,20 +406,6 @@ class Puzzle {
     }
 }
 
-class Index {
-    constructor(index) {
-        this.div = document.createElement("p");
-        for (const p of index.links) {
-            let a = document.createElement("a");
-            a.href = ".?puzzle=" + encodeURIComponent(p.url);
-            let t = document.createTextNode(p.name);
-            a.appendChild(t);
-            this.div.appendChild(a);
-            this.div.appendChild(document.createElement("br"));
-        }
-    }
-}
-
 async function load_puzzle(url, room) {
     var data = await fetch(url);
     var socket;
@@ -467,25 +453,16 @@ async function load_puzzle(url, room) {
     puzzle.render();
 }
 
-async function load_index(url) {
-    var data = await fetch(url);
-    var index = await data.json();
-    index = new Index(index);
-    document.getElementById("contents").appendChild(index.div);
-}
-
 async function main() {
     var params = new URLSearchParams(window.location.search);
     var puzzle = params.get("puzzle");
-    var index = params.get("index");
     var room = params.get("room");
 
     if (puzzle) {
         await load_puzzle(puzzle, room);
-    } else if (index) {
-        await load_index(index);
     } else {
-        load_index("./puzzles.json");
+        // With no puzzle to open, go to the list of them.
+        window.location.replace(".");
     }
 }
 
