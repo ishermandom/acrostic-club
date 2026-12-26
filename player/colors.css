@@ -1,0 +1,76 @@
+/* Every color on the site. The dark theme, below, has its own version of most of them. */
+
+:root {
+    --page-background: rgb(255, 255, 255);
+    --text: rgb(0, 0, 0);
+    --grid-line: rgb(209, 209, 209);
+
+    /* the squares between a quotation's words */
+    --space-between-words: rgb(0, 0, 0);
+    /* what the solver is pointing at, such as the square under the cursor */
+    --highlight: rgb(214, 214, 255);
+    /* the squares in other grids that hold the cursor's letter */
+    --matching-square: rgb(199, 199, 199);
+    /* the other squares in the cursor's grid */
+    --cursor-grid: rgb(240, 240, 255);
+    --cursor: rgba(200, 200, 0, 0.9);
+
+    /* the solver's letters */
+    --pen: rgb(0, 0, 0);
+    --pencil: rgb(169, 169, 169);
+}
+
+body {
+    background: var(--page-background);
+    color: var(--text);
+}
+
+/**
+ * The dark theme, offered only to browsers that can compute one color from
+ * another, which its highlights need. Older browsers show the light theme.
+ */
+@supports (color: oklch(from red l c h)) {
+    @media (prefers-color-scheme: dark) {
+        :root {
+            /* the dark background's lightness, from 0 (black) to 1 (white) */
+            --background-lightness: 0.2134;
+            --page-background: oklch(var(--background-lightness) 0 0);
+            --text: rgb(220, 220, 220);
+            --grid-line: rgb(136, 136, 136);
+
+            --space-between-words: rgb(123, 123, 123);
+
+            /**
+             * Each highlight is the light theme's color with its lightness
+             * flipped, and its hue and intensity kept, so that it sits as far
+             * above the dark background as the light color sits below white.
+             */
+            --highlight: oklch(
+                from rgb(214, 214, 255) calc(1 + var(--background-lightness) - l) c h
+            );
+            --matching-square: oklch(
+                from rgb(199, 199, 199) calc(1 + var(--background-lightness) - l) c h
+            );
+            --cursor-grid: oklch(
+                from rgb(240, 240, 255) calc(1 + var(--background-lightness) - l) c h
+            );
+
+            --pen: rgb(238, 238, 238);
+            --pencil: rgb(125, 125, 125);
+        }
+
+        a:link {
+            color: rgb(115, 130, 250);
+        }
+
+        /* visited link */
+        a:visited {
+            color: rgb(180, 110, 250);
+        }
+
+        /* selected link */
+        a:active {
+            color: rgb(230, 20, 30);
+        }
+    }
+}

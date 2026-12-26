@@ -1,7 +1,7 @@
 .entry-grid {
     display: grid;
     gap: 1px;
-    background: rgb(209, 209, 209);
+    background: var(--grid-line);
     padding: 1px;
 }
 
@@ -55,7 +55,7 @@
 }
 
 .cursor-both {
-    background: rgba(200, 200, 0, 0.9);
+    background: var(--cursor);
 }
 
 .cursor-cell {
@@ -71,18 +71,11 @@
 }
 
 .content-guess {
-    background: rgb(255, 255, 255);
-}
-
-/* highlight colors, named so that the dark theme can derive its own */
-:root {
-    --cursor-square: rgb(214, 214, 255);
-    --matching-square: rgb(199, 199, 199);
-    --cursor-grid: rgb(240, 240, 255);
+    background: var(--page-background);
 }
 
 .content-guess-both {
-    background: var(--cursor-square);
+    background: var(--highlight);
 }
 
 .content-guess-cell {
@@ -94,117 +87,26 @@
 }
 
 .content-guess-pen {
-    color: black;
+    color: var(--pen);
 }
 
 .content-guess-pencil {
-    color: rgb(169, 169, 169);
+    color: var(--pencil);
     font-style: italic;
 }
 
 .content-guess-none {
-    background: rgb(255, 255, 255);
+    background: var(--page-background);
 }
 
 .content-correct {
-    background: rgb(255, 255, 255);
+    background: var(--page-background);
 }
 
 .content-space {
-    background: rgb(0, 0, 0);
-}
-
-body {
-    background-color: rgb(255, 255, 255);
-    color: rgb(0, 0, 0);
+    background: var(--space-between-words);
 }
 
 .solution {
     font-size: 20px;
-}
-
-/**
- * The dark theme, offered only to browsers that can compute one color from
- * another, which its highlights need. Older browsers show the light theme.
- */
-@supports (color: oklch(from red l c h)) {
-    @media (prefers-color-scheme: dark) {
-        :root {
-            /* the dark background's lightness, from 0 (black) to 1 (white) */
-            --background-lightness: 0.2134;
-            --dark-background: oklch(var(--background-lightness) 0 0);
-        }
-
-        body {
-            background-color: var(--dark-background);
-            color: rgb(220, 220, 220);
-        }
-
-        a:link {
-            color: rgb(115, 130, 250);
-        }
-
-        /* visited link */
-        a:visited {
-            color: rgb(180, 110, 250);
-        }
-
-        /* selected link */
-        a:active {
-            color: rgb(230, 20, 30);
-        }
-
-        /**
-         * Prefilled squares, such as hyphens and digits, share the letter
-         * squares' background.
-         */
-        .content-guess,
-        .content-correct {
-            background: var(--dark-background);
-        }
-
-        /**
-         * Highlights based on the cursor's position. Each is derived from its
-         * corresponding light theme color, with the lightness flipped and the
-         * hue and intensity kept, so that it sits as far above the dark
-         * background as the light color sits below white.
-         */
-
-        /* the cursor's square */
-        .content-guess-both {
-            background: oklch(
-                from var(--cursor-square) calc(1 + var(--background-lightness) - l) c h
-            );
-        }
-
-        /* squares in other grids that hold the cursor's letter */
-        .content-guess-cell {
-            background: oklch(
-                from var(--matching-square) calc(1 + var(--background-lightness) - l) c h
-            );
-        }
-
-        /* the other squares in the cursor's grid */
-        .content-guess-grid {
-            background: oklch(
-                from var(--cursor-grid) calc(1 + var(--background-lightness) - l) c h
-            );
-        }
-
-        .content-space {
-            background: rgb(123, 123, 123);
-        }
-
-        .entry-grid {
-            background: rgb(136, 136, 136);
-        }
-
-        .content-guess-pen {
-            color: rgb(238, 238, 238);
-        }
-
-        .content-guess-pencil {
-            color: rgb(125, 125, 125);
-        }
-    }
 }
