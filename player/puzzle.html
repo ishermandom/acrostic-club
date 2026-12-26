@@ -1,7 +1,14 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Acrostic Player</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acrostic Club</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..700&display=swap"
+    />
     <link rel="stylesheet" href="./colors.css" />
     <link rel="stylesheet" href="./page.css" />
     <link rel="stylesheet" href="./styles.css" />
@@ -9,15 +16,21 @@
 
   <body>
     <script src="./script.js"></script>
-    <p>
-      Note: these puzzles have been generated automatically and have not been reviewed for
-      correctness or decency.
-    </p>
-    <p>
-      <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
-      <a href="./LICENSE.txt">License</a>
-      <a href="https://github.com/nathdobson/acrostic-club">Source Code</a>
-    </p>
-    <div id="contents"></div>
+    <main class="puzzle-page">
+      <!-- `script.js` adds the puzzle's number. -->
+      <h1>Puzzle</h1>
+      <p class="disclaimer">
+        This puzzle was generated automatically. It has not been reviewed for correctness or
+        decency.
+      </p>
+
+      <div id="contents"></div>
+
+      <footer>
+        <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
+        <a href="./LICENSE.txt">License</a>
+        <a href="https://github.com/nathdobson/acrostic-club">Source code</a>
+      </footer>
+    </main>
   </body>
 </html>

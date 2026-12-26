@@ -7,7 +7,6 @@
     /* links, and anything else that a click acts on */
     --accent: rgb(56, 50, 168);
     --line: rgb(190, 190, 196);
-    --grid-line: rgb(209, 209, 209);
 
     /* the squares between a quotation's words */
     --space-between-words: rgb(0, 0, 0);
@@ -50,7 +49,6 @@ body {
             --quiet-text: rgb(160, 160, 170);
             --accent: rgb(172, 170, 255);
             --line: rgb(92, 92, 98);
-            --grid-line: rgb(136, 136, 136);
 
             --space-between-words: rgb(123, 123, 123);
 

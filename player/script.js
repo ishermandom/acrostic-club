@@ -148,6 +148,9 @@ class Puzzle {
         this.puzzle = puzzle;
         this.socket = socket;
         this.grids = [];
+        const controls = document.createElement("div");
+        controls.className = "puzzle-controls";
+        this.div.appendChild(controls);
         if (!this.socket) {
             var a = document.createElement("a");
             a.appendChild(document.createTextNode("Enable multiplayer"));
@@ -157,7 +160,7 @@ class Puzzle {
                     "&room=wss://ws.acrostic.club/room/" +
                     (Math.random() + 1).toString(36).substring(7),
             );
-            this.div.appendChild(a);
+            controls.appendChild(a);
         } else {
             let share_box = document.createElement("p");
             let input = document.createElement("input");
@@ -184,7 +187,7 @@ class Puzzle {
             share_box.appendChild(button);
             div.appendChild(alert);
             share_box.appendChild(div);
-            this.div.appendChild(share_box);
+            controls.appendChild(share_box);
         }
         this.pencilp = document.createElement("p");
         this.pencil = document.createElement("input");
@@ -195,7 +198,7 @@ class Puzzle {
         this.pencill.appendChild(document.createTextNode("Pencil (key: `)"));
         this.pencilp.appendChild(this.pencil);
         this.pencilp.appendChild(this.pencill);
-        this.div.appendChild(this.pencilp);
+        controls.appendChild(this.pencilp);
 
         this.solution = document.createElement("p");
         this.solution.className = "solution";
@@ -214,7 +217,6 @@ class Puzzle {
             this.quote.addCell(cell, i);
         }
         this.div.appendChild(this.quote.nodeGridHolder);
-        this.div.appendChild(document.createElement("br"));
         this.source = new Grid(this);
         this.source.nodeGrid.className += " entry-grid-source";
         this.grids.push(this.source);
@@ -222,7 +224,9 @@ class Puzzle {
         this.clues = [];
         this.nodeClues = document.createElement("div");
         this.nodeClues.className = "clues-holder";
-        this.div.appendChild(document.createElement("br"));
+        // The stylesheet makes the columns of clues wide enough for the longest answer.
+        const longestAnswer = Math.max(...puzzle.clues.map((clue) => clue.answer_letters.length));
+        this.nodeClues.style.setProperty("--longest-answer", longestAnswer);
         this.div.appendChild(this.nodeClues);
         for (const [index, clue] of puzzle.clues.entries()) {
             var cell = new Cell(this.quote.cells[clue.indices[0]].value);
@@ -232,10 +236,14 @@ class Puzzle {
             var grid = new Grid(this);
             grid.nodeGrid.className += " entry-grid-answer";
             grid.clue = clue;
-            p.appendChild(document.createTextNode(index + 1 + ". " + clue.clue));
-            p.appendChild(document.createElement("br"));
+            const clueNumber = document.createElement("span");
+            clueNumber.className = "clue-number";
+            clueNumber.append(`${index + 1}.`);
+            const clueText = document.createElement("div");
+            clueText.className = "clue-text";
+            clueText.append(clueNumber, ` ${clue.clue}`);
+            p.appendChild(clueText);
             p.appendChild(grid.nodeGridHolder);
-            p.appendChild(document.createElement("br"));
             for (var i = 0; i < clue.answer_letters.length; i++) {
                 var cell = new Cell(this.quote.cells[clue.indices[i]].value);
                 grid.addCell(cell);
@@ -459,6 +467,9 @@ async function main() {
     var room = params.get("room");
 
     if (puzzle) {
+        // The puzzle's number is in its file's name, as in `./puzzles/puzzle1455.json`.
+        const puzzleNumber = puzzle.match(/(\d+)\.json$/)?.[1] ?? "";
+        document.querySelector("h1").textContent = `Puzzle ${puzzleNumber}`;
         await load_puzzle(puzzle, room);
     } else {
         // With no puzzle to open, go to the list of them.
