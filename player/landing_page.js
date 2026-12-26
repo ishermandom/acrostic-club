@@ -1,4 +1,4 @@
-// The landing page's list of every puzzle, which shows how far the solver has gotten through each.
+// The landing page's lists: the puzzles that the solver has started, and every puzzle.
 
 // Creates an element with the given class and children. A string child becomes text.
 function createElement(tag, className, ...children) {
@@ -46,7 +46,7 @@ function readProgress(puzzleUrl) {
     };
 }
 
-// One line of the list, with a mark that shows the solver's progress.
+// One line of the list of every puzzle, with a mark that shows the solver's progress.
 class PuzzleEntry {
     constructor(puzzle) {
         this.puzzle = puzzle;
@@ -73,6 +73,23 @@ class PuzzleEntry {
     }
 }
 
+// Creates one line of the list of started puzzles.
+function createStartedItem({ puzzle, progress: { filledCount, letterCount } }) {
+    const progressBar = createElement("progress", "");
+    progressBar.max = letterCount;
+    progressBar.value = filledCount;
+    // The solver may not have noticed that a full grid isn't solved.
+    const progressText =
+        filledCount === letterCount
+            ? "Filled in, with a mistake"
+            : `${filledCount} of ${letterCount} letters`;
+
+    const link = createPuzzleLink(puzzle);
+    link.append(progressBar, progressText);
+    labelPuzzleLink(link, puzzle, progressText);
+    return createElement("li", "", link);
+}
+
 // Brings the page up to date with the progress saved in the browser.
 function updatePage(entries) {
     const hidesSolved = document.getElementById("hide-solved").checked;
@@ -83,6 +100,12 @@ function updatePage(entries) {
     const solvedCount = entries.filter((entry) => entry.progress?.isSolved).length;
     document.querySelector(".tally").textContent =
         solvedCount > 0 ? `${solvedCount} of ${entries.length} solved` : "";
+
+    const startedEntries = entries.filter((entry) => entry.progress && !entry.progress.isSolved);
+    document
+        .getElementById("started-puzzles")
+        .replaceChildren(...startedEntries.map(createStartedItem));
+    document.getElementById("started-section").hidden = startedEntries.length === 0;
 }
 
 // Loads the list of puzzles at `indexUrl`.

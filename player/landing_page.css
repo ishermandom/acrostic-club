@@ -112,3 +112,23 @@ main:not(.has-progress) :is(.mark, #hide-solved-label) {
     background: var(--solved-background);
     color: var(--quiet-text);
 }
+
+#started-section :is(.puzzle-entry, .column-titles) {
+    grid-template-columns: var(--number-width) 17em 10em 1fr;
+}
+
+progress {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+/* In a narrow window, the text says enough about a started puzzle's progress without the bar. */
+@media (max-width: 44rem) {
+    #started-section :is(.puzzle-entry, .column-titles) {
+        grid-template-columns: var(--number-width) minmax(0, 1fr) auto;
+    }
+
+    progress {
+        display: none;
+    }
+}
