@@ -219,12 +219,14 @@ class Puzzle {
         this.source = new Grid(this);
         this.source.nodeGrid.className += " entry-grid-source";
         this.grids.push(this.source);
-        const sourceNote = document.createElement("span");
-        sourceNote.className = "source-note";
-        sourceNote.append("Quotation’s source: the answers’ first letters");
+        this.sourceNote = document.createElement("span");
+        this.sourceNote.className = "source-note";
+        this.sourceNote.append("Quotation’s source: the answers’ first letters");
+        this.mistakeNote = document.createElement("span");
+        this.mistakeNote.append("All filled in, with a mistake somewhere");
         const sourceRow = document.createElement("div");
         sourceRow.className = "source-row";
-        sourceRow.append(this.source.nodeGridHolder, sourceNote);
+        sourceRow.append(this.source.nodeGridHolder, this.sourceNote, this.mistakeNote);
         // The quotation and its source stay in view together.
         const quotation = document.createElement("div");
         quotation.className = "quotation";
@@ -335,6 +337,12 @@ class Puzzle {
         if (wasHidden && !this.solution.hidden) {
             this.solution.scrollIntoView({ block: "nearest" });
         }
+
+        // The note about a mistake takes the other note's place.
+        const isFilledIn = this.quote.cells.every((cell) => cell.value.guess);
+        const hasMistake = isFilledIn && !this.isSolved();
+        this.mistakeNote.hidden = !hasMistake;
+        this.sourceNote.hidden = hasMistake;
     }
     isSolved() {
         return this.quote.cells.every((cell) => cell.value.guess == cell.value.correct);
