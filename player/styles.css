@@ -83,6 +83,18 @@
     margin-bottom: 16px;
 }
 
+/* The squares for the quotation's source, with a note beside them where there's room. */
+.source-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+}
+
+.source-note {
+    color: var(--quiet-text);
+}
+
 .clues-holder {
     display: grid;
     /* An answer has a square every 21px, counting the lines between them. */

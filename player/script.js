@@ -220,7 +220,13 @@ class Puzzle {
         this.source = new Grid(this);
         this.source.nodeGrid.className += " entry-grid-source";
         this.grids.push(this.source);
-        this.div.appendChild(this.source.nodeGridHolder);
+        const sourceNote = document.createElement("span");
+        sourceNote.className = "source-note";
+        sourceNote.append("Quotation’s source: the answers’ first letters");
+        const sourceRow = document.createElement("div");
+        sourceRow.className = "source-row";
+        sourceRow.append(this.source.nodeGridHolder, sourceNote);
+        this.div.appendChild(sourceRow);
         this.clues = [];
         this.nodeClues = document.createElement("div");
         this.nodeClues.className = "clues-holder";
