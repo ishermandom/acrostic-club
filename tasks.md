@@ -95,6 +95,20 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       saga that baffles" hides AGATHA. `clue_style_guide.md` #no-giveaways says
       which hidden words are fine.
 
+### Multiplayer server
+
+- [ ] **Renew the server's certificate** — the one for `ws.acrostic.club`
+      expired on January 29, 2026, so browsers refuse to join a multiplayer
+      room. The server reads its certificate only when it starts, so restart it
+      afterwards.
+- [ ] **Keep the old server running until the new one is copied** —
+      `server/deploy.sh` stops the running server first, so a failed copy leaves
+      multiplayer down.
+  - Note: Linux refuses to overwrite the file of a running program, so copy the
+    new one under another name first.
+  - Note: the server uses unstable Rust features, so its build needs
+    `RUSTC_BOOTSTRAP=1` on a stable compiler, as in `generator/deploy-site.sh`.
+
 ### Known data issues {#known-data-issues}
 
 - [ ] **Prune clues that better clues outrank** — importing only adds, so the
