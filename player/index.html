@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="./colors.css" />
     <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./landing_page.css" />
     <script src="./landing_page.js" defer></script>
   </head>
 
@@ -32,7 +33,17 @@
         decency.
       </p>
 
-      <div id="contents"></div>
+      <p id="loading-status">Loading the puzzles…</p>
+
+      <section id="main-section" hidden>
+        <h2>Puzzles</h2>
+        <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
+        <div class="column-titles" aria-hidden="true">
+          <span>Puzzle</span>
+          <span>Sample clue</span>
+        </div>
+        <ul class="puzzle-list"></ul>
+      </section>
 
       <footer>
         <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>

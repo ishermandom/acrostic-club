@@ -1,0 +1,70 @@
+/* The landing page, beyond what it shares with the puzzle page in `page.css`. */
+
+* {
+    box-sizing: border-box;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+section {
+    margin-top: 3rem;
+}
+
+/* The lists of puzzles */
+
+/* As many equal columns as fit. */
+.puzzle-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    column-gap: 24px;
+}
+
+/* One line of a list, or the titles above it. */
+.puzzle-entry,
+.column-titles {
+    display: grid;
+    grid-template-columns: 3.4em minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    height: 2.125rem;
+    padding: 0 8px;
+}
+
+.column-titles {
+    /* stays in view while the list scrolls */
+    position: sticky;
+    top: 0;
+    margin: 10px 0 4px;
+    border-bottom: 1px solid var(--line);
+    background: var(--page-background);
+    color: var(--quiet-text);
+}
+
+.puzzle-entry {
+    color: inherit;
+    text-decoration: none;
+}
+
+.puzzle-entry:hover {
+    background: var(--highlight);
+}
+
+.number {
+    font-weight: 600;
+}
+
+.clue {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

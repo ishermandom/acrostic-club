@@ -3,8 +3,10 @@
 :root {
     --page-background: rgb(255, 255, 255);
     --text: rgb(0, 0, 0);
+    --quiet-text: rgb(98, 98, 108);
     /* links, and anything else that a click acts on */
     --accent: rgb(56, 50, 168);
+    --line: rgb(190, 190, 196);
     --grid-line: rgb(209, 209, 209);
 
     /* the squares between a quotation's words */
@@ -38,7 +40,9 @@ body {
             --background-lightness: 0.2134;
             --page-background: oklch(var(--background-lightness) 0 0);
             --text: rgb(220, 220, 220);
+            --quiet-text: rgb(160, 160, 170);
             --accent: rgb(172, 170, 255);
+            --line: rgb(92, 92, 98);
             --grid-line: rgb(136, 136, 136);
 
             --space-between-words: rgb(123, 123, 123);
