@@ -157,7 +157,7 @@ fn publishing_fails_when_an_entry_names_no_clue() {
     assert!(error.to_string().contains("names no clue"));
 }
 
-// Returns a published puzzle that shows the given clues.
+// Returns a published puzzle that has a short quote and shows the given clues.
 fn make_published_puzzle(clue_texts: &[&str]) -> PublishedPuzzle {
     let clues = clue_texts
         .iter()
@@ -170,7 +170,7 @@ fn make_published_puzzle(clue_texts: &[&str]) -> PublishedPuzzle {
         .collect();
     PublishedPuzzle {
         quote: "Brevity is the soul of wit.".to_string(),
-        quote_letters: None,
+        quote_letters: Some("BREVITY IS THE SOUL OF WIT".to_string()),
         source: "Shakespeare, Hamlet".to_string(),
         source_letters: None,
         clues,
@@ -192,11 +192,13 @@ fn the_index_links_each_puzzle_file_with_a_sample_clue() {
             index: 7,
             url: "./puzzles/puzzle7.json".to_string(),
             sample_clue: "Tall tree".to_string(),
+            is_shorter: true,
         },
         PuzzleLink {
             index: 1455,
             url: "./puzzles/puzzle1455.json".to_string(),
             sample_clue: "Stock holder?".to_string(),
+            is_shorter: true,
         },
     ];
     assert_eq!(expected_links, index.links);
@@ -231,4 +233,33 @@ fn the_index_refuses_a_puzzle_without_clues() {
         .expect_err("a puzzle without clues should fail");
 
     assert!(error.to_string().contains("1455"), "{error}");
+}
+
+// Returns whether the index marks a puzzle with the given quote as shorter than new puzzles, whose
+// quotes have at least 166 letters.
+fn is_shorter(quote_letters: &str) -> bool {
+    let published_puzzle = PublishedPuzzle {
+        quote_letters: Some(quote_letters.to_string()),
+        ..make_published_puzzle(&["Tall tree"])
+    };
+    let index = PuzzleIndex::new(&[(7, published_puzzle)]).expect("the index should build");
+    index.links[0].is_shorter
+}
+
+#[test]
+fn a_puzzle_with_165_quote_letters_is_shorter() {
+    assert!(is_shorter(&"E".repeat(165)));
+}
+
+#[test]
+fn a_puzzle_with_166_quote_letters_is_not_shorter() {
+    assert!(!is_shorter(&"E".repeat(166)));
+}
+
+#[test]
+fn only_letters_count_towards_a_quotes_length() {
+    // The space, the hyphen, and the digit fill squares of their own, but aren't letters.
+    let quote_letters = format!("{} -7", "E".repeat(165));
+
+    assert!(is_shorter(&quote_letters));
 }

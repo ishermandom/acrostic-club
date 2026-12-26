@@ -11,6 +11,7 @@ use tokio::fs::{create_dir_all, read_dir};
 
 use crate::cluebank::{ClueBank, clue_bank_path};
 use crate::puzzle::{Clue, Puzzle, read_clued_puzzles};
+use crate::quote::QUOTE_LENGTH_LIMITS;
 use crate::{PACKAGE_PATH, error_with_path, write_path};
 
 // The most characters that a sample clue should have, so that it fits on its single line of the
@@ -34,11 +35,14 @@ pub struct PuzzleLink {
     pub url: String,
     // One of the puzzle's clues, which gives solvers a taste of the puzzle.
     pub sample_clue: String,
+    // Whether the quote is shorter than the generator now accepts for a new puzzle. The landing
+    // page lists such puzzles after the rest.
+    pub is_shorter: bool,
 }
 
 impl PuzzleIndex {
     // Lists `published_puzzles`, which pairs each puzzle with its number and must already be sorted
-    // by number. Fails when a puzzle has no clues.
+    // by number. Fails when a puzzle has no clues or no quote letters.
     pub fn new(published_puzzles: &[(usize, PublishedPuzzle)]) -> anyhow::Result<PuzzleIndex> {
         let links = published_puzzles
             .iter()
@@ -46,10 +50,18 @@ impl PuzzleIndex {
                 let sample_clue = published_puzzle
                     .sample_clue()
                     .ok_or_else(|| anyhow!("puzzle {index} has no clues"))?;
+                let quote_length = published_puzzle
+                    .quote_letters
+                    .as_ref()
+                    .ok_or_else(|| anyhow!("puzzle {index} has no quote letters"))?
+                    .chars()
+                    .filter(char::is_ascii_alphabetic)
+                    .count();
                 Ok(PuzzleLink {
                     index: *index,
                     url: format!("./puzzles/{}", puzzle_file_name(*index)),
                     sample_clue: sample_clue.to_string(),
+                    is_shorter: quote_length < *QUOTE_LENGTH_LIMITS.start(),
                 })
             })
             .collect::<anyhow::Result<Vec<_>>>()?;

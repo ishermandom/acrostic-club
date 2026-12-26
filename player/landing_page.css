@@ -20,6 +20,8 @@ ol {
 
 section {
     margin-top: 3rem;
+    /* leaves room above a section that a link jumps to */
+    scroll-margin-top: 1rem;
 }
 
 /* The example of an acrostic */
@@ -113,10 +115,18 @@ summary {
     gap: 4px 14px;
 }
 
+.tally,
+#shorter-note {
+    color: var(--quiet-text);
+}
+
+#shorter-note {
+    margin: 4px 0 0;
+}
+
 .tally {
     /* pushes what comes after it to the right */
     margin-right: auto;
-    color: var(--quiet-text);
 }
 
 /* As many equal columns as fit. */

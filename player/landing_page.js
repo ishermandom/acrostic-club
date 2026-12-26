@@ -46,7 +46,7 @@ function readProgress(puzzleUrl) {
     };
 }
 
-// One line of the list of every puzzle, with a mark that shows the solver's progress.
+// One line of a section that lists puzzles, with a mark that shows the solver's progress.
 class PuzzleEntry {
     constructor(puzzle) {
         this.puzzle = puzzle;
@@ -73,6 +73,43 @@ class PuzzleEntry {
     }
 }
 
+// A section of the page that lists puzzles, with a tally of the solved ones.
+class PuzzleSection {
+    constructor(sectionId, puzzles) {
+        this.element = document.getElementById(sectionId);
+        this.entries = puzzles.map((puzzle) => new PuzzleEntry(puzzle));
+        this.element
+            .querySelector(".puzzle-list")
+            .append(...this.entries.map((entry) => entry.item));
+        this.element.hidden = false;
+    }
+
+    update(hidesSolved) {
+        this.entries.forEach((entry) => entry.update(hidesSolved));
+        const solvedCount = this.entries.filter((entry) => entry.progress?.isSolved).length;
+        this.element.querySelector(".tally").textContent =
+            solvedCount > 0 ? `${solvedCount} of ${this.entries.length} solved` : "";
+    }
+}
+
+// Creates the sections that list the puzzles. The shorter ones get a section of their own, below the
+// others. When the puzzles are all of one kind, a single section lists them all.
+function createSections(puzzles) {
+    const shorterPuzzles = puzzles.filter((puzzle) => puzzle.is_shorter);
+    const otherPuzzles = puzzles.filter((puzzle) => !puzzle.is_shorter);
+    if (shorterPuzzles.length === 0 || otherPuzzles.length === 0) {
+        return [new PuzzleSection("main-section", puzzles)];
+    }
+
+    document.getElementById("shorter-note").textContent =
+        `${shorterPuzzles.length} earlier puzzles, with briefer quotations.`;
+    document.getElementById("skip-to-shorter").hidden = false;
+    return [
+        new PuzzleSection("main-section", otherPuzzles),
+        new PuzzleSection("shorter-section", shorterPuzzles),
+    ];
+}
+
 // Creates one line of the list of started puzzles.
 function createStartedItem({ puzzle, progress: { filledCount, letterCount } }) {
     const progressBar = createElement("progress", "");
@@ -91,15 +128,13 @@ function createStartedItem({ puzzle, progress: { filledCount, letterCount } }) {
 }
 
 // Brings the page up to date with the progress saved in the browser.
-function updatePage(entries) {
+function updatePage(sections) {
     const hidesSolved = document.getElementById("hide-solved").checked;
-    entries.forEach((entry) => entry.update(hidesSolved));
+    sections.forEach((section) => section.update(hidesSolved));
+
+    const entries = sections.flatMap((section) => section.entries);
     const hasProgress = entries.some((entry) => entry.progress);
     document.querySelector("main").classList.toggle("has-progress", hasProgress);
-
-    const solvedCount = entries.filter((entry) => entry.progress?.isSolved).length;
-    document.querySelector(".tally").textContent =
-        solvedCount > 0 ? `${solvedCount} of ${entries.length} solved` : "";
 
     const startedEntries = entries.filter((entry) => entry.progress && !entry.progress.isSolved);
     document
@@ -131,12 +166,8 @@ async function showPuzzles(indexUrl) {
     }
     loadingStatus.remove();
 
-    const section = document.getElementById("main-section");
-    const entries = puzzles.map((puzzle) => new PuzzleEntry(puzzle));
-    section.querySelector(".puzzle-list").append(...entries.map((entry) => entry.item));
-    section.hidden = false;
-
-    const update = () => updatePage(entries);
+    const sections = createSections(puzzles);
+    const update = () => updatePage(sections);
     update();
     document.getElementById("hide-solved").addEventListener("change", update);
     // The solver may make progress in another tab, then switch back to this one.

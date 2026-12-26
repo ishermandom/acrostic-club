@@ -73,7 +73,7 @@ const PINNED_UNNUMBERED_RECORDS: &[usize] = &[
 // from 2000 to 2023, collected at github.com/lordjoe/Acrostics, the 1st to 99th percentiles run
 // from 166 to 183 quote letters and from 20 to 26 answers. 97% of the puzzles meet both ranges and
 // the minimum average answer length below.
-const QUOTE_LENGTH_LIMITS: RangeInclusive<usize> = 166..=183;
+pub const QUOTE_LENGTH_LIMITS: RangeInclusive<usize> = 166..=183;
 const SOURCE_LENGTH_LIMITS: RangeInclusive<usize> = 20..=26;
 
 // The fewest quote letters a puzzle may hold per answer, on average. With fewer, the answers grow
@@ -83,8 +83,8 @@ const MINIMUM_AVERAGE_ANSWER_LENGTH: f64 = 6.5;
 
 // The published puzzles whose quotes fall outside the current length limits. Stage 0 built them
 // under earlier rules, and this allowlist lets them through so that rebuilding the puzzles keeps
-// them on the site until enough puzzles within the limits are ready to replace them. A puzzle
-// counts as published once it has a `stage3.json`, since the site serves only those.
+// them on the site. A puzzle counts as published once it has a `stage3.json`, since the site serves
+// only those.
 #[rustfmt::skip]
 pub const PUBLISHED_PUZZLES_OUTSIDE_LENGTH_LIMITS: &[usize] = &[
     1_455, 3_653, 4_113, 4_426, 6_492, 6_895, 7_042, 7_598, 8_863, 8_868,

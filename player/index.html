@@ -71,7 +71,23 @@
             <input type="checkbox" id="hide-solved" />
             Hide solved
           </label>
+          <a id="skip-to-shorter" href="#shorter-section" hidden>Skip to the shorter puzzles</a>
         </div>
+        <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
+        <div class="column-titles" aria-hidden="true">
+          <span class="mark"></span>
+          <span>Puzzle</span>
+          <span>Sample clue</span>
+        </div>
+        <ul class="puzzle-list"></ul>
+      </section>
+
+      <section id="shorter-section" hidden>
+        <div class="section-heading">
+          <h2>Shorter puzzles</h2>
+          <span class="tally"></span>
+        </div>
+        <p id="shorter-note"></p>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
         <div class="column-titles" aria-hidden="true">
           <span class="mark"></span>
