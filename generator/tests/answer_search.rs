@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
-use acrostic_generator::answer_scores::score_answer;
+use acrostic_generator::answer_scores::AnswerPrices;
 use acrostic_generator::answer_search::{
     AnswerChoice, AnswerSearch, CountRange, LengthLimits, PuzzleText, RatingTargets,
 };
@@ -81,6 +81,15 @@ fn build_search_with_length_limits(
     entries: &[TestEntry],
     length_limits: LengthLimits,
 ) -> AnswerSearch {
+    build_search_with_prices_and_limits(entries, AnswerPrices::default(), length_limits)
+}
+
+// A search over `entries` at `prices`, which holds each puzzle's answers to `length_limits`.
+fn build_search_with_prices_and_limits(
+    entries: &[TestEntry],
+    prices: AnswerPrices,
+    length_limits: LengthLimits,
+) -> AnswerSearch {
     // Splits the phrases, such as `ice cream`, from the words, as the two files do.
     let (phrases_json, lexicon_json): (Vec<_>, Vec<_>) = entries
         .iter()
@@ -120,26 +129,34 @@ fn build_search_with_length_limits(
         &word_relations,
     )
     .expect("the lexicon and phrases should parse");
-    AnswerSearch::new(lexicon, word_relations, length_limits)
+    AnswerSearch::new(lexicon, word_relations, prices, length_limits)
 }
+
+// Limits that let a test puzzle have answers of any length: none has as many as 100 answers.
+const ANY_LENGTH: LengthLimits = LengthLimits {
+    shortest_answer: 1,
+    short_answer_cap: 100,
+};
 
 // A search over `entries`, whose puzzles may hold answers of any length, since most test entries
 // are short.
 fn build_rated_search(entries: &[TestEntry]) -> AnswerSearch {
-    let any_length = LengthLimits {
-        shortest_answer: 1,
-        short_answer_cap: entries.len(),
-    };
-    build_search_with_length_limits(entries, any_length)
+    build_search_with_length_limits(entries, ANY_LENGTH)
 }
 
 // A search over entries with the given `spellings`, each rated as `make_entry` rates it.
 fn build_search(spellings: &[&'static str]) -> AnswerSearch {
+    build_priced_search(spellings, "{}")
+}
+
+// The same search at `prices`, written as `data/answer_prices.json` writes them.
+fn build_priced_search(spellings: &[&'static str], prices: &str) -> AnswerSearch {
     let entries: Vec<TestEntry> = spellings
         .iter()
         .map(|spelling| make_entry(spelling))
         .collect();
-    build_rated_search(&entries)
+    let prices = AnswerPrices::parse(prices).expect("the prices should parse");
+    build_search_with_prices_and_limits(&entries, prices, ANY_LENGTH)
 }
 
 // A puzzle whose written quote and source are left empty, so that neither rules out any answers.
@@ -725,20 +742,18 @@ fn an_entry_with_too_few_letters_is_never_chosen() {
 
 // --- swaps ---
 
-// A puzzle that BINGE, COAST, and DUSTY complete along with either ALERT or its anagram ALTER.
-fn build_puzzle_with_two_solutions() -> PuzzleText {
-    build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD")
-}
-
 #[test]
 fn the_search_swaps_in_the_answers_that_each_puzzle_favors() {
+    // ALERT and ALTER are anagrams, so either completes the puzzle alongside the other three.
     let search = build_search(&["alert", "alter", "binge", "coast", "dusty"]);
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
 
     for (puzzle_number, favorite, other) in [(4, "alert", "alter"), (33, "alter", "alert")] {
-        assert!(score_answer(puzzle_number, favorite) > score_answer(puzzle_number, other));
+        let score = |answer| AnswerPrices::default().score(puzzle_number, answer);
+        assert!(score(favorite) > score(other));
 
         let choice = search
-            .choose_answers(puzzle_number, &build_puzzle_with_two_solutions())
+            .choose_answers(puzzle_number, &puzzle)
             .expect("the puzzle should have answers");
 
         assert_eq!(answers_of(&choice), [favorite, "binge", "coast", "dusty"]);
@@ -750,14 +765,83 @@ fn swaps_that_crowd_letters_are_undone() {
     // ALERT and DUSTY use the same letters as ALERTS and DUTY. The quote's five words can spread
     // the letters of ALERT and DUSTY, but not the six letters of ALERTS.
     let search = build_search(&["alert", "alerts", "binge", "coast", "dusty", "duty"]);
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
     let puzzle_number = 24;
-    let score = |answer| score_answer(puzzle_number, answer);
+    let score = |answer| AnswerPrices::default().score(puzzle_number, answer);
     assert!(score("alerts") + score("duty") > score("alert") + score("dusty"));
 
     let choice = search
-        .choose_answers(puzzle_number, &build_puzzle_with_two_solutions())
+        .choose_answers(puzzle_number, &puzzle)
         .expect("the puzzle should have answers");
 
     assert_eq!(answers_of(&choice), ["alert", "binge", "coast", "dusty"]);
     assert_eq!(choice.crowded_letter_count, 0);
+}
+
+#[test]
+fn the_search_swaps_out_an_answer_with_a_high_price() {
+    // ALERT and ALTER are anagrams, so either completes the puzzle alongside the other three. A
+    // price of 1 outweighs even the strongest preference for the one that has it.
+    let spellings = ["alert", "alter", "binge", "coast", "dusty"];
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
+
+    // The solver may choose either one before the swaps, so give each of them the price in turn.
+    for (prices, expected) in [(r#"{"alert": 1}"#, "alter"), (r#"{"alter": 1}"#, "alert")] {
+        let search = build_priced_search(&spellings, prices);
+
+        let choice = search
+            .choose_answers(PUZZLE_NUMBER, &puzzle)
+            .expect("the puzzle should have answers");
+
+        assert_eq!(answers_of(&choice), [expected, "binge", "coast", "dusty"]);
+    }
+}
+
+#[test]
+fn existing_answers_are_swapped_at_the_prices_given() {
+    // Existing answers must match their puzzle's rating targets closely. This puzzle's targets call
+    // for four answers with the ratings that every entry here has.
+    let puzzle_number = 48322;
+    let targets = RatingTargets::draw(puzzle_number, 4);
+    assert_eq!(targets.liveliness[&5], 4);
+    assert_eq!(targets.familiarity[&7], 4);
+    let entries = ["alert", "alter", "binge", "coast", "dusty"]
+        .map(|spelling| make_entry(spelling).liveliness(5).familiarity(7));
+    let search = build_rated_search(&entries);
+
+    // ALERT and ALTER are anagrams, so either completes the puzzle alongside the other three. A
+    // price of 1 outweighs even the strongest preference for the one that has it.
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
+    for (prices, existing, expected) in [
+        (r#"{"alert": 1}"#, "alert", "alter"),
+        (r#"{"alter": 1}"#, "alter", "alert"),
+    ] {
+        let prices = AnswerPrices::parse(prices).expect("the prices should parse");
+        let answers = [existing, "binge", "coast", "dusty"].map(str::to_string);
+
+        let swapped = search
+            .swap_existing_answers(puzzle_number, &puzzle, &answers, &prices, puzzle_number)
+            .expect("the answers should be candidates");
+
+        assert_eq!(swapped, [expected, "binge", "coast", "dusty"]);
+    }
+}
+
+#[test]
+fn swapping_answers_that_are_not_candidates_fails() {
+    // BINGO isn't among the search's entries.
+    let search = build_search(&["alert", "binge", "coast", "dusty"]);
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
+    let answers = ["alert", "bingo", "coast", "dusty"].map(str::to_string);
+
+    let result = search.swap_existing_answers(
+        PUZZLE_NUMBER,
+        &puzzle,
+        &answers,
+        &AnswerPrices::default(),
+        PUZZLE_NUMBER,
+    );
+
+    let error = result.expect_err("bingo shouldn't be a candidate");
+    assert!(error.to_string().contains("aren't candidates"), "{error}");
 }

@@ -10,6 +10,8 @@ This folder holds data for the generator:
 - `lexicon.json`: candidate answer words, with metadata about each.
 - `phrases.json`: candidate answer phrases, such as `ice cream` and
   `test-tube baby`, with the same metadata.
+- `answer_prices.json`: how much each answer is held back from new puzzles, so
+  that it doesn't recur in too many of them.
 - `word_relations.json`: how words relate to one another, such as `leaves` to
   `leaf` and `leave`.
 
@@ -121,6 +123,36 @@ Claude rated all of the phrases on the lexicon's scale with
 [`phrase_rating.md`](../generator/prompts/phrase_rating.md), then gave each its
 spelling and name tag with
 [`phrase_labeling.md`](../generator/prompts/phrase_labeling.md).
+
+## Answer prices
+
+`answer_prices.json` gives many answers a price, which holds them back from new
+puzzles. Letters such as W, H, F, and Y are hard to use up, so without prices
+the answer search keeps returning to the answers that hold several of them, such
+as EIGHTH and YAHWEH. Each line holds an answer's letters and its price:
+
+```json
+"eighth": 0.9,
+```
+
+Among the answers that fit a puzzle, the search favors the ones that score
+highest. An answer's score is a random number from 0 to 1, less its price. The
+random number differs from puzzle to puzzle, but stays the same each time a
+puzzle's search runs. An answer without a line has a price of zero.
+
+`global answer-prices` learns the prices by choosing answers for a sample of 600
+puzzles: the more of them use an answer, the higher its price. Most prices are
+below 0.2, but even small ones matter. In a trial that kept only the prices
+above 0.3, answers recurred nearly as often as with no prices at all.
+
+Learn the prices again after a change to the lexicon, the phrase list, or the
+answer search's rules, since other answers may then recur. This takes a few
+hours:
+
+```bash
+RUSTC_BOOTSTRAP=1 cargo run --release --features highs \
+  --bin acrostic-generator global answer-prices
+```
 
 ## Word relations
 

@@ -29,14 +29,14 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use acrostic_core::letter::{Letter, LetterMap, LetterSet};
-use anyhow::{Context, anyhow, bail};
+use anyhow::{Context, anyhow, bail, ensure};
 use itertools::Itertools;
 use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_xorshift::XorShiftRng;
 
 use crate::answer_lexicon::{AnswerLexicon, LexiconEntry, letters_of};
-use crate::answer_scores::score_answer;
+use crate::answer_scores::AnswerPrices;
 use crate::answer_swaps::swap_answers;
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::integer_program::{SolveLimits, SolveOutcome};
@@ -235,6 +235,13 @@ fn search_steps() -> impl Iterator<Item = SearchStep> {
         })
 }
 
+// The search's first step, with its strictest rules, where nearly every puzzle finds its answers.
+fn first_step() -> SearchStep {
+    search_steps()
+        .next()
+        .expect("the search should have at least one step")
+}
+
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
     // The quote as the solved puzzle shows it, as in `"I started my life"`. Stage 0 has repaired
@@ -349,16 +356,17 @@ pub struct AnswerSearch {
     lexicon: AnswerLexicon,
     // Gives the roots of the words in each puzzle's quote and source.
     word_relations: WordRelations,
+    prices: AnswerPrices,
     length_limits: LengthLimits,
 }
 
 impl AnswerSearch {
     // Reads the lexicon, the phrase list, and the word relations from `data/`, and holds each
     // puzzle's answers to `LENGTH_LIMITS`.
-    pub async fn load() -> anyhow::Result<Self> {
+    pub async fn load(prices: AnswerPrices) -> anyhow::Result<Self> {
         let word_relations = WordRelations::load().await?;
         let lexicon = AnswerLexicon::load(&word_relations).await?;
-        Ok(Self::new(lexicon, word_relations, LENGTH_LIMITS))
+        Ok(Self::new(lexicon, word_relations, prices, LENGTH_LIMITS))
     }
 
     // A search among the entries of `lexicon`, which holds each puzzle's answers to
@@ -366,11 +374,13 @@ impl AnswerSearch {
     pub fn new(
         lexicon: AnswerLexicon,
         word_relations: WordRelations,
+        prices: AnswerPrices,
         length_limits: LengthLimits,
     ) -> Self {
         Self {
             lexicon,
             word_relations,
+            prices,
             length_limits,
         }
     }
@@ -401,10 +411,7 @@ impl AnswerSearch {
             );
         }
 
-        let scores: Vec<f64> = candidates
-            .iter()
-            .map(|candidate| score_answer(puzzle_number, &candidate.spelling))
-            .collect();
+        let scores = score_candidates(&candidates, &self.prices, puzzle_number);
         for step in search_steps() {
             let choice = choose_at_step(
                 &constraints,
@@ -448,6 +455,57 @@ impl AnswerSearch {
             .filter(|entry| entry.roots.is_disjoint(&text_roots))
             .collect()
     }
+
+    // Takes `answers` that `choose_answers` chose for the puzzle, and swaps them for ones that
+    // score higher. The answers must have no shortfalls, so that they meet the quotas of the
+    // search's first step.
+    //
+    // This is for price learning, which goes in rounds. `prices` replace the search's own, since
+    // each round changes them. `draw_number` replaces the puzzle's number in scoring and swapping,
+    // so that each round can draw the puzzle's preferences afresh. The puzzle's own number still
+    // decides its rating targets.
+    pub fn swap_existing_answers(
+        &self,
+        puzzle_number: usize,
+        text: &PuzzleText,
+        answers: &[String],
+        prices: &AnswerPrices,
+        draw_number: usize,
+    ) -> anyhow::Result<Vec<String>> {
+        let constraints = PuzzleConstraints::new(puzzle_number, text, self.length_limits)?;
+        let candidates = self.find_candidates(&constraints, text);
+        let quotas = list_quotas(&constraints, first_step());
+        let chosen: Vec<usize> = candidates
+            .iter()
+            .positions(|candidate| answers.contains(&candidate.spelling))
+            .collect();
+        ensure!(
+            chosen.len() == answers.len(),
+            "some of the answers {answers:?} aren't candidates for the puzzle"
+        );
+        let scores = score_candidates(&candidates, prices, draw_number);
+        let answer_sets = swap_answers(&chosen, &candidates, &scores, &quotas, draw_number);
+        // Letters crowd too rarely to matter for the prices, so nothing checks that they spread.
+        let highest_scoring = answer_sets
+            .last()
+            .expect("the swaps should return at least the starting answers");
+        Ok(highest_scoring
+            .iter()
+            .map(|&index| candidates[index].spelling.clone())
+            .collect())
+    }
+}
+
+// Each candidate's score at `prices`, for the puzzle numbered `puzzle_number`.
+fn score_candidates(
+    candidates: &[&LexiconEntry],
+    prices: &AnswerPrices,
+    puzzle_number: usize,
+) -> Vec<f64> {
+    candidates
+        .iter()
+        .map(|candidate| prices.score(puzzle_number, &candidate.spelling))
+        .collect()
 }
 
 // Has the solver choose answers among `candidates` at `step`, then swaps those answers for ones

@@ -23,6 +23,7 @@ pub mod joined_words;
 pub mod letter_placement;
 pub mod llm;
 pub mod maintenance;
+pub mod price_learning;
 pub mod puzzle;
 pub mod puzzle_stage;
 pub mod quota;

@@ -3,6 +3,7 @@ use std::sync::Arc;
 use anyhow::Context;
 
 use crate::add_letters::add_letters;
+use crate::answer_scores::AnswerPrices;
 use crate::answer_search::{self, AnswerSearch};
 use crate::clues::{ClueClient, add_chat, preview_chat};
 use crate::command_line::PuzzleStage;
@@ -51,7 +52,8 @@ impl LoadedPuzzleStage {
             }
             PuzzleStage::Letters => Self::Letters,
             PuzzleStage::Answers if cfg!(feature = "highs") => {
-                Self::Answers(Arc::new(AnswerSearch::load().await?))
+                let prices = AnswerPrices::load().await?;
+                Self::Answers(Arc::new(AnswerSearch::load(prices).await?))
             }
             // Without the `highs` feature, the answers stage searches tries built from the word
             // list.

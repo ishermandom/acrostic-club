@@ -12,6 +12,7 @@ use acrostic_generator::command_line::{
 use acrostic_generator::dict::build_dict;
 use acrostic_generator::joined_words::fill_joined_word_bank;
 use acrostic_generator::llm::{DEFAULT_MODEL_NAME, new_client};
+use acrostic_generator::price_learning::learn_answer_prices;
 use acrostic_generator::puzzle_stage::LoadedPuzzleStage;
 use acrostic_generator::quote::build_quotes;
 use acrostic_generator::site::build_site;
@@ -70,6 +71,8 @@ async fn main_impl(cleanup: CleanupSender) -> anyhow::Result<()> {
                 let client = new_client(cleanup).await?;
                 fill_joined_word_bank(&model, puzzle_numbers, &*client).await?
             }
+            // Learns the prices in `data/answer_prices.json`, which takes a few hours.
+            Some("answer-prices") => learn_answer_prices().await?,
             target => panic!("Unknown global target {target:?}"),
         },
         Some("puzzle") => {
