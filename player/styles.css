@@ -95,8 +95,17 @@
         auto-fit,
         minmax(min(max(17.5rem, var(--longest-answer-width)), 100%), 1fr)
     );
+    /* keeps the current clue's background from reaching below its answer */
+    align-items: start;
     gap: 12px 24px;
     margin-top: 16px;
+}
+
+/* The clue whose answer has the cursor's letter. */
+.clue.is-current {
+    background: var(--cursor-grid);
+    /* extends the background past the text */
+    box-shadow: 0 0 0 6px var(--cursor-grid);
 }
 
 .clue-text {

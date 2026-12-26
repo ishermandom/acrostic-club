@@ -12,7 +12,7 @@
     --space-between-words: rgb(0, 0, 0);
     /* what the solver is working on or pointing at, such as each square with the cursor's letter */
     --highlight: rgb(196, 196, 255);
-    /* the other squares in the cursor's grid */
+    /* the other squares in the cursor's grid, and the clue that has the cursor's letter */
     --cursor-grid: rgb(240, 240, 255);
     --cursor: rgba(200, 200, 0, 0.9);
 

@@ -232,8 +232,11 @@ class Puzzle {
             var cell = new Cell(this.quote.cells[clue.indices[0]].value);
             this.source.addCell(cell);
             var p = document.createElement("div");
+            p.className = "clue";
             this.nodeClues.appendChild(p);
             var grid = new Grid(this);
+            // the clue's text and answer
+            grid.nodeClue = p;
             grid.nodeGrid.className += " entry-grid-answer";
             grid.clue = clue;
             const clueNumber = document.createElement("span");
@@ -307,6 +310,8 @@ class Puzzle {
         this.source.render(this.cursor_grid, this.cursor_value);
         for (var clue of this.clues) {
             clue.render(this.cursor_grid, this.cursor_value);
+            const hasCursorLetter = clue.cell_for_value(this.cursor_value) !== undefined;
+            clue.nodeClue.classList.toggle("is-current", hasCursorLetter);
         }
         this.solution.style.display = this.isSolved() ? "block" : "none";
     }
