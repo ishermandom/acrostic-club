@@ -22,6 +22,19 @@ section {
 
 /* The lists of puzzles */
 
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+}
+
+.tally {
+    /* pushes what comes after it to the right */
+    margin-right: auto;
+    color: var(--quiet-text);
+}
+
 /* As many equal columns as fit. */
 .puzzle-list {
     display: grid;
@@ -32,8 +45,10 @@ section {
 /* One line of a list, or the titles above it. */
 .puzzle-entry,
 .column-titles {
+    --number-width: 3.4em;
+
     display: grid;
-    grid-template-columns: 3.4em minmax(0, 1fr);
+    grid-template-columns: var(--number-width) minmax(0, 1fr);
     align-items: center;
     column-gap: 10px;
     height: 2.125rem;
@@ -67,4 +82,33 @@ section {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* Once the solver has progress to show, a column of marks comes before the numbers. The titles hold
+   an empty mark, which keeps each title above its column. */
+.has-progress :is(.puzzle-entry, .column-titles) {
+    grid-template-columns: 1.2em var(--number-width) minmax(0, 1fr);
+}
+
+main:not(.has-progress) :is(.mark, #hide-solved-label) {
+    display: none;
+}
+
+/* A box that fills from the bottom as the solver fills in the puzzle, and is then checked off. */
+.puzzle-entry .mark {
+    height: 1.2em;
+    border: 1px solid var(--line);
+    background: linear-gradient(to top, var(--accent) var(--filled), transparent 0);
+    line-height: 1;
+    text-align: center;
+}
+
+/* Solved puzzles recede, so that the others stand out. */
+.is-solved .mark {
+    background: none;
+}
+
+.is-solved:not(:hover) {
+    background: var(--solved-background);
+    color: var(--quiet-text);
 }

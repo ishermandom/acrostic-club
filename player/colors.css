@@ -22,6 +22,9 @@
     /* the solver's letters */
     --pen: rgb(0, 0, 0);
     --pencil: rgb(169, 169, 169);
+
+    /* a solved puzzle in the landing page's list */
+    --solved-background: rgb(238, 238, 241);
 }
 
 body {
@@ -64,6 +67,8 @@ body {
 
             --pen: rgb(238, 238, 238);
             --pencil: rgb(125, 125, 125);
+
+            --solved-background: rgb(44, 44, 47);
 
             /* uses a dark color scheme for the browser's own controls, such as checkboxes */
             color-scheme: dark;

@@ -36,9 +36,17 @@
       <p id="loading-status">Loading the puzzles…</p>
 
       <section id="main-section" hidden>
-        <h2>Puzzles</h2>
+        <div class="section-heading">
+          <h2>Puzzles</h2>
+          <span class="tally"></span>
+          <label id="hide-solved-label">
+            <input type="checkbox" id="hide-solved" />
+            Hide solved
+          </label>
+        </div>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
         <div class="column-titles" aria-hidden="true">
+          <span class="mark"></span>
           <span>Puzzle</span>
           <span>Sample clue</span>
         </div>
