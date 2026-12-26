@@ -8,6 +8,14 @@
     font-size: 1rem;
 }
 
+/* The heading, with the disclaimer beside it where there's room. */
+.puzzle-page header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+}
+
 .puzzle-page h1 {
     font-size: 1.75rem;
 }
