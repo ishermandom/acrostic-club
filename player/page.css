@@ -25,6 +25,12 @@ main p {
     max-width: 60ch;
 }
 
+/* A single line where there's room, so it may run longer than other text. */
+.disclaimer {
+    max-width: none;
+    margin: 4px 0 0;
+}
+
 footer {
     display: flex;
     flex-wrap: wrap;

@@ -12,11 +12,6 @@
     font-size: 1.75rem;
 }
 
-.puzzle-page .disclaimer {
-    max-width: none;
-    margin: 4px 0 0;
-}
-
 .puzzle-controls {
     display: flex;
     flex-wrap: wrap;

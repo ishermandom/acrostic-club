@@ -45,11 +45,6 @@
            before it shows anything below this point, so the rest of the page doesn't have to move. -->
       <script src="./example.js"></script>
 
-      <p>
-        These puzzles are generated automatically. They have not been reviewed for correctness or
-        decency.
-      </p>
-
       <p id="loading-status">Loading the puzzles…</p>
 
       <section id="started-section" hidden>
@@ -75,6 +70,10 @@
           </label>
           <a id="skip-to-shorter" href="#shorter-section" hidden>Skip to the shorter puzzles</a>
         </div>
+        <p class="disclaimer">
+          These puzzles are generated automatically. They have not been reviewed for correctness or
+          decency.
+        </p>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
         <div class="list-titles puzzle-columns" aria-hidden="true"></div>
         <ul class="puzzle-list puzzle-columns"></ul>
