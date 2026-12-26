@@ -55,16 +55,19 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       unsatisfying.
   - Open question: should the site leave out the unsatisfying puzzles, or list
     them separately?
+- [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs one
+      puzzle at a time, which the chat stage needs, but each HiGHS solve uses
+      one thread, so the answers stage keeps only one core busy.
 - [ ] **Generate fresh puzzles** — run the `quote`, `letters`, and `answers`
       stages on each quote that stage 0 now accepts but has no puzzle, leaving
       the existing puzzles untouched. Then write clues for the answers new to
       the clue bank, ideally with Fable as the setter and Opus as the grader.
+  - Note: if the word lists, the word relations, or the answer search's rules
+    have changed since `data/answer_prices.json` was learned, learn the prices
+    again first ("Answer prices" in `data/README.md`).
 
 ## Backlog
 
-- [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs one
-      puzzle at a time, which the chat stage needs, but each HiGHS solve uses
-      one thread, so the answers stage keeps only one core busy.
 - [ ] **Cap the solves that one puzzle may take** — once the answer search gains
       its other planned steps, such as relaxed familiarity floors, rethink its
       steps together under a reasonable cap on each puzzle's total.
