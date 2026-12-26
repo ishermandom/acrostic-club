@@ -2,7 +2,7 @@
 #![cfg(feature = "highs")]
 
 use acrostic_generator::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
-use acrostic_generator::integer_program::IntegerProgram;
+use acrostic_generator::integer_program::{Bound, IntegerProgram};
 
 #[test]
 fn the_solver_settles_on_the_lowest_total_cost() {
@@ -75,4 +75,24 @@ fn a_program_whose_requirements_no_values_meet_has_no_solution() {
         .expect("no values should meet the requirement");
 
     assert!(error.to_string().contains("no values"), "{error}");
+}
+
+// --- bounds ---
+
+#[test]
+fn a_bound_allows_the_values_that_land_within_it() {
+    let allowed = |bound: Bound| -> Vec<usize> { (0..6).filter(|&n| bound.allows(n)).collect() };
+
+    assert_eq!(allowed(Exactly(2)), [2]);
+    assert_eq!(allowed(AtLeast(4)), [4, 5]);
+    assert_eq!(allowed(AtMost(1)), [0, 1]);
+    assert_eq!(allowed(Between(2, 4)), [2, 3, 4]);
+}
+
+#[test]
+fn a_bound_knows_its_upper_limit() {
+    assert_eq!(Exactly(2).highest(), Some(2));
+    assert_eq!(AtLeast(4).highest(), None);
+    assert_eq!(AtMost(1).highest(), Some(1));
+    assert_eq!(Between(2, 4).highest(), Some(4));
 }

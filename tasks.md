@@ -75,7 +75,8 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
   - Open question: do the retries for crowded letters (`excluded_sets` in
     `answer_search.rs`) still earn their solves? With room to spread required, 2
     of the repository's 225 puzzles needed a retry, and both spread on the
-    first.
+    first. That was before the swaps, which can crowd letters that the solver's
+    answers spread.
 - [ ] **Make the chat stage's xd fallback independent of row order** — when none
       of phi4's clues pass, `create_clue` takes the answer's first clue in
       `build/xd/clues.tsv`, so the pick depends on the file's row order. The

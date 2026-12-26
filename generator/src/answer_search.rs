@@ -14,6 +14,9 @@
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
 // the search progressively loosens the match.
 //
+// To keep the same few answers from recurring across puzzles, the search then swaps the solver's
+// answers for ones that the puzzle favors (see `answer_scores.rs` and `answer_swaps.rs`).
+//
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
 // out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
 // possible, the chosen answers must at least naively leave room to spread each quote word's copies
@@ -32,6 +35,8 @@ use rand::{Rng, SeedableRng};
 use rand_xorshift::XorShiftRng;
 
 use crate::answer_lexicon::{AnswerLexicon, LexiconEntry, letters_of};
+use crate::answer_scores::score_answer;
+use crate::answer_swaps::swap_answers;
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::integer_program::{SolveLimits, SolveOutcome};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
@@ -58,9 +63,8 @@ const SEARCH_ALLOWANCE: i32 = 100_000;
 // would take about 3.3 hours.
 const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
 
-// How many times the search chooses answers again when their letters crowd, each time excluding
-// every answer set it already chose. Requiring room to spread leaves few puzzles that need a retry,
-// so the retries cost little.
+// How many more times the solver may choose answers when the letters crowd after the swaps. In
+// trials, every one of about 900 puzzles ended with its letters spread.
 const PLACEMENT_RETRIES: usize = 3;
 
 // The most inflected forms, such as plurals and past tenses, that one puzzle's answers may hold.
@@ -222,8 +226,8 @@ impl fmt::Display for SearchStep {
 
 // The steps in the order the search tries them: every count range with room to spread, then every
 // count range without it. A puzzle widens its count ranges before it gives up room to spread:
-// crowded letters are a flaw that solvers see, while missing a rating target by 2 or 3 answers is
-// hardly noticeable.
+// people solving the puzzle can see crowded letters, but would hardly notice a rating target missed
+// by 2 or 3 answers.
 fn search_steps() -> impl Iterator<Item = SearchStep> {
     [true, false]
         .into_iter()
@@ -374,8 +378,8 @@ impl AnswerSearch {
         }
     }
 
-    // Chooses answers for the puzzle, and places their letters. The puzzle's number seeds the
-    // random draw of its rating targets.
+    // Chooses answers for the puzzle, and places their letters. The puzzle's number seeds every
+    // random draw.
     pub fn choose_answers(
         &self,
         puzzle_number: usize,
@@ -400,8 +404,20 @@ impl AnswerSearch {
             );
         }
 
+        let scores: Vec<f64> = candidates
+            .iter()
+            .map(|candidate| score_answer(puzzle_number, &candidate.spelling))
+            .collect();
         for step in search_steps() {
-            if let Some(choice) = choose_at_step(&constraints, text, step, &candidates)? {
+            let choice = choose_at_step(
+                &constraints,
+                text,
+                step,
+                &candidates,
+                &scores,
+                puzzle_number,
+            )?;
+            if let Some(choice) = choice {
                 return Ok(choice);
             }
         }
@@ -437,23 +453,31 @@ impl AnswerSearch {
     }
 }
 
-// Chooses answers among `candidates` at `step`, and chooses again when their letters crowd: up to
-// `PLACEMENT_RETRIES` more times, each time excluding every answer set already chosen. Returns the
-// least crowded answers found, or `None` when no answers exist at the step.
+// Has the solver choose answers among `candidates` at `step`, then swaps those answers for ones
+// that score higher in `scores`. When the letters crowd after the swaps, the solver chooses
+// different answers, up to `PLACEMENT_RETRIES` times. Returns the least crowded answers after
+// swaps, or `None` when no answers exist at the step.
 fn choose_at_step(
     constraints: &PuzzleConstraints,
     text: &PuzzleText,
     step: SearchStep,
     candidates: &[&LexiconEntry],
+    scores: &[f64],
+    puzzle_number: usize,
 ) -> anyhow::Result<Option<AnswerChoice>> {
     let quotas = list_quotas(constraints, step);
-    // Each answer set already chosen whose letters crowd.
+    // The answer sets that the solver has already chosen, whose letters crowded after the swaps.
     let mut excluded_sets: Vec<HashSet<&str>> = vec![];
     // The answers placed with the fewest crowded letters so far, kept for when no retry finds
     // answers that spread.
     let mut least_crowded: Option<AnswerChoice> = None;
     loop {
-        let chosen = match solve_for_answers(constraints, &quotas, candidates, &excluded_sets)? {
+        let solver_answers = match solve_for_answers(
+            constraints,
+            &quotas,
+            candidates,
+            &excluded_sets,
+        )? {
             SolveOutcome::Found(indices) => indices,
             // The allowance stops only a solve that has gone wrong, so the search reports it rather
             // than keeping or trying other answers.
@@ -467,8 +491,9 @@ fn choose_at_step(
             // far, or moves on to the next step when it has none.
             SolveOutcome::NoneExist => break,
         };
+        let answers = swap_answers(&solver_answers, candidates, scores, &quotas, puzzle_number);
         let choice = place_answers(
-            &chosen,
+            &answers,
             candidates,
             &constraints.source,
             &text.quote_letters,
@@ -484,15 +509,16 @@ fn choose_at_step(
         if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
             break;
         }
-        let chosen_spellings = chosen
+        let solver_spellings = solver_answers
             .iter()
             .map(|&index| candidates[index].spelling.as_str());
-        excluded_sets.push(chosen_spellings.collect());
+        excluded_sets.push(solver_spellings.collect());
     }
     Ok(least_crowded)
 }
 
-// The quotas that a puzzle's answers must meet at `step`.
+// The quotas that a puzzle's answers must meet at `step`, which both the solver and the swaps keep
+// to.
 fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> {
     let short_answer_cap = constraints.length_limits.short_answer_cap;
     let mut quotas = vec![

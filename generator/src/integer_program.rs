@@ -40,6 +40,27 @@ pub enum Bound {
     Between(usize, usize),
 }
 
+impl Bound {
+    // Whether `value` lands within the bound.
+    pub fn allows(self, value: usize) -> bool {
+        match self {
+            Bound::Exactly(exact) => value == exact,
+            Bound::AtLeast(low) => value >= low,
+            Bound::AtMost(high) => value <= high,
+            Bound::Between(low, high) => (low..=high).contains(&value),
+        }
+    }
+
+    // The highest value that the bound allows, or `None` when it sets no upper limit.
+    pub fn highest(self) -> Option<usize> {
+        match self {
+            Bound::Exactly(value) => Some(value),
+            Bound::AtLeast(_) => None,
+            Bound::AtMost(high) | Bound::Between(_, high) => Some(high),
+        }
+    }
+}
+
 // A whole-number variable of an `IntegerProgram`: its index in the program's `variables`.
 #[derive(Clone, Copy, Debug)]
 pub struct Variable(pub usize);

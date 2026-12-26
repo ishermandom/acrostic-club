@@ -7,7 +7,9 @@ use std::{env, io};
 
 pub mod add_letters;
 pub mod answer_lexicon;
+pub mod answer_scores;
 pub mod answer_search;
+pub mod answer_swaps;
 pub mod cluebank;
 pub mod cluedb;
 pub mod clues;
@@ -28,6 +30,7 @@ pub mod quote;
 pub mod reformat;
 pub mod search;
 pub mod site;
+pub mod stable_hash;
 pub mod string;
 pub mod subseq;
 pub mod subset_problem;

@@ -10,6 +10,27 @@ pub struct Quota {
     pub bound: Bound,
 }
 
+impl Quota {
+    // Whether `answers` meet the quota.
+    pub fn is_met_by(self, answers: &[&LexiconEntry]) -> bool {
+        self.bound.allows(self.count(answers))
+    }
+
+    // Whether `answers` already include as many of the quota's kind as the quota allows.
+    pub fn is_full(self, answers: &[&LexiconEntry]) -> bool {
+        let limit = self.bound.highest();
+        limit.is_some_and(|limit| self.count(answers) >= limit)
+    }
+
+    // How many of `answers` are of the quota's kind.
+    fn count(self, answers: &[&LexiconEntry]) -> usize {
+        answers
+            .iter()
+            .filter(|answer| self.kind.includes(answer))
+            .count()
+    }
+}
+
 // The kinds of answer that have quotas. One answer may be of several kinds: ICE CREAM is a phrase,
 // and it also contains an E.
 #[derive(Clone, Copy, Debug)]

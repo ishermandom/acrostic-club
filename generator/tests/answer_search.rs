@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
+use acrostic_generator::answer_scores::score_answer;
 use acrostic_generator::answer_search::{
     AnswerChoice, AnswerSearch, CountRange, LengthLimits, PuzzleText, RatingTargets,
 };
@@ -748,4 +749,26 @@ fn an_entry_with_too_few_letters_is_never_chosen() {
 
     let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+// --- swaps ---
+
+// A puzzle that BINGE, COAST, and DUSTY complete along with either ALERT or its anagram ALTER.
+fn build_puzzle_with_two_solutions() -> PuzzleText {
+    build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD")
+}
+
+#[test]
+fn the_search_swaps_in_the_answers_that_each_puzzle_favors() {
+    let search = build_search(&["alert", "alter", "binge", "coast", "dusty"]);
+
+    for (puzzle_number, favorite, other) in [(4, "alert", "alter"), (33, "alter", "alert")] {
+        assert!(score_answer(puzzle_number, favorite) > score_answer(puzzle_number, other));
+
+        let choice = search
+            .choose_answers(puzzle_number, &build_puzzle_with_two_solutions())
+            .expect("the puzzle should have answers");
+
+        assert_eq!(answers_of(&choice), [favorite, "binge", "coast", "dusty"]);
+    }
 }
