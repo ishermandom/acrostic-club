@@ -48,7 +48,7 @@ body {
             --accent: rgb(172, 170, 255);
             --line: rgb(92, 92, 98);
 
-            --space-between-words: rgb(123, 123, 123);
+            --space-between-words: rgb(92, 92, 98);
 
             /**
              * Each highlight is the light theme's color with its lightness
