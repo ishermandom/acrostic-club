@@ -5,7 +5,9 @@ main {
     max-width: 69rem;
     margin: 0 auto;
     padding: 2rem min(20px, 2vw) 4rem;
-    font: 1.0625rem/1.45 sans-serif;
+    font:
+        1.125rem/1.45 "Source Sans 3",
+        sans-serif;
 }
 
 h1 {

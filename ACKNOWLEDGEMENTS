@@ -23,3 +23,6 @@ This project draws upon several data sources for generating puzzles:
     https://github.com/rspeer/wordfreq
 
 8. Claude, by Anthropic, for rating the words in the word list.
+
+The site's text is set in Source Sans 3, by Adobe:
+    https://github.com/adobe-fonts/source-sans
