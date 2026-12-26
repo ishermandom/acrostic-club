@@ -205,7 +205,7 @@ class Puzzle {
         this.solution.appendChild(document.createTextNode(puzzle.quote));
         this.solution.appendChild(document.createElement("br"));
         this.solution.appendChild(document.createTextNode(puzzle.source));
-        this.solution.style.display = "none";
+        this.solution.hidden = true;
         this.div.appendChild(this.solution);
 
         this.quote = new Grid(this);
@@ -319,13 +319,26 @@ class Puzzle {
             const hasCursorLetter = clue.cell_for_value(this.cursor_value) !== undefined;
             clue.nodeClue.classList.toggle("is-current", hasCursorLetter);
         }
-        this.solution.style.display = this.isSolved() ? "block" : "none";
+        const wasHidden = this.solution.hidden;
+        this.solution.hidden = !this.isSolved();
+        // The solution appears above the quotation, which the solver may have scrolled past.
+        if (wasHidden && !this.solution.hidden) {
+            this.solution.scrollIntoView({ block: "nearest" });
+        }
     }
     isSolved() {
         return this.quote.cells.every((cell) => cell.value.guess == cell.value.correct);
     }
+    // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
+    moveCursor(grid, value) {
+        this.cursor_grid = grid;
+        this.cursor_value = value;
+        // An answer's square needs its clue in view too. The quotation and source have no clues.
+        const target = grid.nodeClue ?? grid.cell_for_value(value).nodeCell;
+        target.scrollIntoView({ block: "nearest" });
+    }
     delta_cursor(delta) {
-        this.cursor_value = this.cursor_grid.delta_value(this.cursor_value, delta);
+        this.moveCursor(this.cursor_grid, this.cursor_grid.delta_value(this.cursor_value, delta));
     }
     set_guess(guess, marker) {
         var time = Date.now();
@@ -395,12 +408,12 @@ class Puzzle {
             if (event.shiftKey) {
                 delta = -1;
             }
-            this.cursor_grid =
+            const grid =
                 this.grids[
                     (this.grids.indexOf(this.cursor_grid) + delta + this.grids.length) %
                         this.grids.length
                 ];
-            this.cursor_value = this.cursor_grid.cells[0].value;
+            this.moveCursor(grid, grid.cells[0].value);
             this.render();
         } else if (event.code == "Backspace") {
             event.preventDefault();

@@ -113,6 +113,12 @@
     margin-top: 16px;
 }
 
+.clue,
+.solution {
+    /* leaves some room around a clue or the solution when the page scrolls to it */
+    scroll-margin: 12px;
+}
+
 /* The clue whose answer has the cursor's letter. */
 .clue.is-current {
     background: var(--cursor-grid);
