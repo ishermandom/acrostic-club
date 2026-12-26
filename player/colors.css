@@ -4,7 +4,7 @@
     --page-background: rgb(255, 255, 255);
     --text: rgb(0, 0, 0);
     --quiet-text: rgb(98, 98, 108);
-    /* links, and anything else that a click acts on */
+    /* links, anything else that a click acts on, and the outline around matching squares */
     --accent: rgb(56, 50, 168);
     --line: rgb(190, 190, 196);
 

@@ -200,9 +200,18 @@
     background: var(--page-background);
 }
 
+/* The cursor's letter, in each grid that shows it. */
 .content-guess-both,
 .content-guess-cell {
     background: var(--highlight);
+}
+
+/* The cursor marks one of these squares. An outline makes the others stand out. */
+.content-guess-cell {
+    /* just inside the square's gray line */
+    box-shadow:
+        0 0 0 1px var(--line),
+        inset 0 0 0 2px var(--accent);
 }
 
 .content-guess-grid {
