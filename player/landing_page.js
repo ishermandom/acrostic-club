@@ -4,7 +4,7 @@ class Index {
         for (const p of index.links) {
             let a = document.createElement("a");
             a.href = "./puzzle.html?puzzle=" + encodeURIComponent(p.url);
-            let t = document.createTextNode(p.name);
+            let t = document.createTextNode(`${p.index}. ${p.sample_clue}`);
             a.appendChild(t);
             this.div.appendChild(a);
             this.div.appendChild(document.createElement("br"));

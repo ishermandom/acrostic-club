@@ -1,13 +1,16 @@
 // Tests for the site build: `relative_path`, which lets build/site link to the checkout's files by
-// paths that resolve inside whichever checkout holds the links, and publishing a puzzle, which
-// replaces each clue's tag with the clue's text from the clue bank.
+// paths that resolve inside whichever checkout holds the links; publishing a puzzle, which replaces
+// each clue's tag with the clue's text from the clue bank; and the index of puzzles that the
+// landing page lists.
 
 use std::io::ErrorKind;
 use std::path::Path;
 
 use acrostic_generator::cluebank::{ClueBank, ClueSource};
 use acrostic_generator::puzzle::{Clue, Puzzle};
-use acrostic_generator::site::{PublishedPuzzle, relative_path};
+use acrostic_generator::site::{
+    PublishedClue, PublishedPuzzle, PuzzleIndex, PuzzleLink, relative_path,
+};
 use serde_json::json;
 
 #[test]
@@ -152,4 +155,80 @@ fn publishing_fails_when_an_entry_names_no_clue() {
         PublishedPuzzle::new(puzzle, &bank).expect_err("an entry without a clue should fail");
 
     assert!(error.to_string().contains("names no clue"));
+}
+
+// Returns a published puzzle that shows the given clues.
+fn make_published_puzzle(clue_texts: &[&str]) -> PublishedPuzzle {
+    let clues = clue_texts
+        .iter()
+        .map(|text| PublishedClue {
+            clue: text.to_string(),
+            answer: "nephew".to_string(),
+            answer_letters: "NEPHEW".to_string(),
+            indices: vec![],
+        })
+        .collect();
+    PublishedPuzzle {
+        quote: "Brevity is the soul of wit.".to_string(),
+        quote_letters: None,
+        source: "Shakespeare, Hamlet".to_string(),
+        source_letters: None,
+        clues,
+        chat: None,
+    }
+}
+
+#[test]
+fn the_index_links_each_puzzle_file_with_a_sample_clue() {
+    let published_puzzles = [
+        (7, make_published_puzzle(&["Tall tree", "Sibling's son."])),
+        (1455, make_published_puzzle(&["Stock holder?"])),
+    ];
+
+    let index = PuzzleIndex::new(&published_puzzles).expect("the index should build");
+
+    let expected_links = vec![
+        PuzzleLink {
+            index: 7,
+            url: "./puzzles/puzzle7.json".to_string(),
+            sample_clue: "Tall tree".to_string(),
+        },
+        PuzzleLink {
+            index: 1455,
+            url: "./puzzles/puzzle1455.json".to_string(),
+            sample_clue: "Stock holder?".to_string(),
+        },
+    ];
+    assert_eq!(expected_links, index.links);
+}
+
+// Returns the sample clue that the index picks for a puzzle with the given clues.
+fn sample_clue(clue_texts: &[&str]) -> String {
+    let published_puzzles = [(7, make_published_puzzle(clue_texts))];
+    let index = PuzzleIndex::new(&published_puzzles).expect("the index should build");
+    index.links[0].sample_clue.clone()
+}
+
+#[test]
+fn the_sample_is_the_first_clue_that_fits_on_one_line() {
+    let long_clue = "Like the day of the December solstice, in Sydney";
+    assert_eq!(
+        "Architectural linchpin",
+        sample_clue(&[long_clue, "Architectural linchpin", "Tall tree"])
+    );
+}
+
+#[test]
+fn the_sample_is_the_shortest_clue_when_none_fits_on_one_line() {
+    let long_clue = "Like the day of the December solstice, in Sydney";
+    let shorter_clue = "It comes out of its shell at the ballpark";
+    assert_eq!(shorter_clue, sample_clue(&[long_clue, shorter_clue]));
+}
+
+#[test]
+fn the_index_refuses_a_puzzle_without_clues() {
+    let error = PuzzleIndex::new(&[(1455, make_published_puzzle(&[]))])
+        .expect_err("a puzzle without clues should fail");
+
+    assert!(error.to_string().contains("1455"), "{error}");
 }

@@ -5,7 +5,6 @@ use std::path::{Component, Path, PathBuf};
 use anyhow::{Context, anyhow};
 use futures::FutureExt;
 use futures::future::BoxFuture;
-use serde::Deserialize;
 use serde::Serialize;
 use tokio::fs;
 use tokio::fs::{create_dir_all, read_dir};
@@ -14,59 +13,63 @@ use crate::cluebank::{ClueBank, clue_bank_path};
 use crate::puzzle::{Clue, Puzzle, read_clued_puzzles};
 use crate::{PACKAGE_PATH, error_with_path, write_path};
 
-#[derive(Serialize, Deserialize)]
-struct PuzzleIndex {
-    links: Vec<PuzzleLink>,
+// The most characters that a sample clue should have, so that it fits on its single line of the
+// landing page's puzzle list. When all of a puzzle's clues are longer, its sample goes over the
+// limit, and the page cuts the sample off where the line ends.
+const SAMPLE_CLUE_LENGTH_LIMIT: usize = 26;
+
+// The puzzles that the landing page lists, sorted by number.
+#[derive(Serialize, Debug)]
+pub struct PuzzleIndex {
+    pub links: Vec<PuzzleLink>,
 }
 
-#[derive(Serialize, Deserialize, Ord, PartialOrd, Eq, PartialEq)]
-struct PuzzleLink {
-    index: usize,
-    name: String,
-    url: String,
+// One puzzle as the landing page lists it.
+#[derive(Serialize, Debug, PartialEq)]
+pub struct PuzzleLink {
+    // The puzzle's number.
+    pub index: usize,
+    // Where the site holds the puzzle's file, such as `./puzzles/puzzle1455.json`. A solver's
+    // browser saves progress under this address, so a changed address loses that progress.
+    pub url: String,
+    // One of the puzzle's clues, which gives solvers a taste of the puzzle.
+    pub sample_clue: String,
 }
 
-// Writes `puzzles.json`, the list of puzzles that the player shows, linking each puzzle file in
-// `build/site/puzzles`.
-async fn build_index() -> io::Result<()> {
-    let mut index = PuzzleIndex { links: vec![] };
-    let puzzles_folder = PACKAGE_PATH.join("build/site/puzzles");
-    let mut d = tokio::fs::read_dir(&puzzles_folder)
-        .await
-        .map_err(error_with_path("list", &puzzles_folder))?;
-    while let Some(e) = d
-        .next_entry()
-        .await
-        .map_err(error_with_path("list", &puzzles_folder))?
-    {
-        let filename = e.file_name();
-        let unexpected_name_error = || {
-            io::Error::new(
-                ErrorKind::InvalidData,
-                format!(
-                    "Expected a file named puzzle<number>.json, found {:?}",
-                    e.path()
-                ),
-            )
-        };
-        let name = filename.to_str().ok_or_else(unexpected_name_error)?;
-        let stem = name
-            .strip_suffix(".json")
-            .ok_or_else(unexpected_name_error)?;
-        index.links.push(PuzzleLink {
-            index: stem
-                .strip_prefix("puzzle")
-                .ok_or_else(unexpected_name_error)?
-                .parse()
-                .map_err(|_| unexpected_name_error())?,
-            name: stem.to_string(),
-            url: format!("./puzzles/{name}"),
-        });
+impl PuzzleIndex {
+    // Lists `published_puzzles`, which pairs each puzzle with its number and must already be sorted
+    // by number. Fails when a puzzle has no clues.
+    pub fn new(published_puzzles: &[(usize, PublishedPuzzle)]) -> anyhow::Result<PuzzleIndex> {
+        let links = published_puzzles
+            .iter()
+            .map(|(index, published_puzzle)| {
+                let sample_clue = published_puzzle
+                    .sample_clue()
+                    .ok_or_else(|| anyhow!("puzzle {index} has no clues"))?;
+                Ok(PuzzleLink {
+                    index: *index,
+                    url: format!("./puzzles/{}", puzzle_file_name(*index)),
+                    sample_clue: sample_clue.to_string(),
+                })
+            })
+            .collect::<anyhow::Result<Vec<_>>>()?;
+        Ok(PuzzleIndex { links })
     }
-    index.links.sort();
+}
+
+// Names a puzzle's file in the site's `puzzles` folder, such as `puzzle1455.json`.
+fn puzzle_file_name(index: usize) -> String {
+    format!("puzzle{index}.json")
+}
+
+// Writes `puzzles.json`, the index that the landing page reads.
+async fn write_index(published_puzzles: &[(usize, PublishedPuzzle)]) -> anyhow::Result<()> {
+    let puzzle_index = PuzzleIndex::new(published_puzzles)?;
+    let json = serde_json::to_string(&puzzle_index)
+        .expect("an index of plain strings and numbers should always serialize");
     write_path(
         &PACKAGE_PATH.join("build/site/puzzles.json"),
-        serde_json::to_string(&index)?.as_bytes(),
+        json.as_bytes(),
     )
     .await?;
     Ok(())
@@ -224,9 +227,23 @@ impl PublishedPuzzle {
             chat,
         })
     }
+
+    // Picks the puzzle's first clue that fits on one line of the landing page, or its shortest clue
+    // when none fits. Returns `None` for a puzzle without clues.
+    fn sample_clue(&self) -> Option<&str> {
+        let clue_length = |clue: &PublishedClue| clue.clue.chars().count();
+        let first_fitting_clue = self
+            .clues
+            .iter()
+            .find(|clue| clue_length(clue) <= SAMPLE_CLUE_LENGTH_LIMIT);
+        let sample_clue =
+            first_fitting_clue.or_else(|| self.clues.iter().min_by_key(|clue| clue_length(clue)));
+        sample_clue.map(|clue| clue.clue.as_str())
+    }
 }
 
-// Builds the published form of every puzzle that has a stage-3 file, each paired with its index.
+// Builds the published form of every puzzle that has a stage-3 file, each paired with its index, in
+// increasing order.
 async fn build_published_puzzles() -> anyhow::Result<Vec<(usize, PublishedPuzzle)>> {
     let bank = ClueBank::read(&clue_bank_path()).await?;
     let mut published_puzzles = vec![];
@@ -249,7 +266,7 @@ async fn write_published_puzzles(
     for (index, published_puzzle) in published_puzzles {
         let json = serde_json::to_string_pretty(published_puzzle)
             .expect("a puzzle of plain strings and numbers should always serialize");
-        write_path(&output.join(format!("puzzle{index}.json")), json.as_bytes()).await?;
+        write_path(&output.join(puzzle_file_name(*index)), json.as_bytes()).await?;
     }
     Ok(())
 }
@@ -281,6 +298,6 @@ pub async fn build_site() -> anyhow::Result<()> {
     )
     .await?;
     write_published_puzzles(&published_puzzles).await?;
-    build_index().await?;
+    write_index(&published_puzzles).await?;
     Ok(())
 }
