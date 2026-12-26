@@ -46,14 +46,16 @@ struct AnsweredPuzzle {
     answers: Vec<String>,
 }
 
-// Learns the answers' prices, and writes them to `data/answer_prices.json`. Neither the choice of
-// answers nor the learning looks at the prices already there.
+// Learns the answers' prices, and writes them to `data/answer_prices.json`.
 pub async fn learn_answer_prices() -> anyhow::Result<()> {
     ensure!(
         cfg!(feature = "highs"),
         "learning the answers' prices needs the `highs` feature"
     );
-    let search = Arc::new(AnswerSearch::load(AnswerPrices::default()).await?);
+    // The old prices only save time, by helping the solver choose each puzzle's first answers. The
+    // learning itself starts from no prices.
+    let old_prices = AnswerPrices::load().await?;
+    let search = Arc::new(AnswerSearch::load(old_prices).await?);
     let puzzles = answer_puzzles(&search).await?;
 
     let mut prices = AnswerPrices::default();

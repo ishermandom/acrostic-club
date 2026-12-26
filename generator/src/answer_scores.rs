@@ -24,7 +24,8 @@ use crate::{PACKAGE_PATH, read_path_to_string};
 const PRICE_AT_FULL_USE: f64 = 110.0;
 
 // The lowest price that the file lists. In a trial, listing every price made the file 2.7 times as
-// long, but answers recurred just as often.
+// long and doubled the search's time, since the shortlist grew too, but answers recurred just as
+// often.
 const LOWEST_LISTED_PRICE: f64 = 0.05;
 
 // Each answer's price. The more often an answer would otherwise recur across puzzles, the higher
@@ -67,6 +68,12 @@ impl AnswerPrices {
         let seed = stable_hash(&format!("preference:{puzzle_number}:{letters}"));
         let preference = XorShiftRng::seed_from_u64(seed).gen_range(0.0..1.0);
         preference - self.price_by_letters.get(&letters).unwrap_or(&0.0)
+    }
+
+    // Whether `answer` has a price, which means that some of the puzzles that taught the prices
+    // used it.
+    pub fn has_price(&self, answer: &str) -> bool {
+        self.price_by_letters.contains_key(&letters_of(answer))
     }
 
     // Moves every price part of the way towards the price that the answer's use calls for. Moving

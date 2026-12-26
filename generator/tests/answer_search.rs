@@ -845,3 +845,54 @@ fn swapping_answers_that_are_not_candidates_fails() {
     let error = result.expect_err("bingo shouldn't be a candidate");
     assert!(error.to_string().contains("aren't candidates"), "{error}");
 }
+
+// --- shortlist ---
+
+#[test]
+fn the_solver_chooses_from_the_shortlist_first() {
+    // DAIRY and DIARY are anagrams, so either would complete the puzzle, and the one with a price
+    // is on the shortlist. The swaps skip a puzzle of fewer than four answers, so this one keeps
+    // the solver's choice.
+    let puzzle = build_puzzle("D A I R Y", "D");
+    for (prices, expected) in [
+        (r#"{"dairy": 0.1}"#, "dairy"),
+        (r#"{"diary": 0.1}"#, "diary"),
+    ] {
+        let search = build_priced_search(&["dairy", "diary"], prices);
+
+        let choice = search
+            .choose_answers(PUZZLE_NUMBER, &puzzle)
+            .expect("the puzzle should have answers");
+
+        assert_eq!(answers_of(&choice), [expected]);
+    }
+}
+
+#[test]
+fn a_puzzle_that_the_shortlist_cannot_answer_uses_the_rest() {
+    // Only ADEPT is on the shortlist, and it doesn't spell the quote.
+    let search = build_priced_search(&["alert", "adept"], r#"{"adept": 0.1}"#);
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("A L E R T", "A"))
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["alert"]);
+}
+
+#[test]
+fn the_swaps_draw_on_more_than_the_shortlist() {
+    // Every entry except ALTER is on the shortlist, so the solver chooses its anagram, ALERT. A
+    // price of 1 outweighs even the strongest preference, so the swaps then favor ALTER.
+    let search = build_priced_search(
+        &["alert", "alter", "binge", "coast", "dusty"],
+        r#"{"alert": 1, "binge": 0.1, "coast": 0.1, "dusty": 0.1}"#,
+    );
+    let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
+
+    let choice = search
+        .choose_answers(PUZZLE_NUMBER, &puzzle)
+        .expect("the puzzle should have answers");
+
+    assert_eq!(answers_of(&choice), ["alter", "binge", "coast", "dusty"]);
+}

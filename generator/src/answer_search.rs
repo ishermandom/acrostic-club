@@ -14,8 +14,14 @@
 // than merely failing to find them. When no answers match a puzzle's rating distributions closely,
 // the search progressively loosens the match.
 //
+// To save time, the solver first chooses among a shortlist: the candidates that have a price in
+// `data/answer_prices.json`. An answer earns a price when enough of the puzzles that taught the
+// prices use it, so the shortlisted candidates tend to fit. The solver turns to the rest only when
+// it finds no answers on the shortlist.
+//
 // To keep the same few answers from recurring across puzzles, the search then swaps the solver's
-// answers for ones that the puzzle favors (see `answer_scores.rs` and `answer_swaps.rs`).
+// answers for ones that the puzzle favors (see `answer_scores.rs` and `answer_swaps.rs`). The swaps
+// draw on every candidate, since the shortlist holds too few replacements.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
 // out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
@@ -25,6 +31,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt;
+use std::iter;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -202,10 +209,12 @@ impl fmt::Display for CountRange {
     }
 }
 
-// One step of the search: whether the answers must leave room to spread their letters, and how far
-// they may stray from their rating targets.
+// One step of the search: which candidates the solver chooses among, whether the answers must leave
+// room to spread their letters, and how far they may stray from their rating targets.
 #[derive(Clone, Copy, Debug)]
 struct SearchStep {
+    // Whether the solver chooses among the shortlist, rather than among every candidate.
+    uses_shortlist: bool,
     requires_room_to_spread: bool,
     count_range: CountRange,
 }
@@ -217,22 +226,39 @@ impl fmt::Display for SearchStep {
         } else {
             "room to spread not required"
         };
-        write!(formatter, "{}, {spreading}", self.count_range)
+        let candidates = if self.uses_shortlist {
+            "the shortlist"
+        } else {
+            "every candidate"
+        };
+        write!(
+            formatter,
+            "{}, {spreading}, choosing among {candidates}",
+            self.count_range
+        )
     }
 }
 
-// The steps in the order the search tries them: every count range with room to spread, then every
-// count range without it. A puzzle widens its count ranges before it gives up room to spread:
-// people solving the puzzle can see crowded letters, but would hardly notice a rating target missed
-// by 2 or 3 answers.
+// The steps in the order the search tries them: the strictest rules among the shortlist, then every
+// candidate under every count range with room to spread, then every candidate under every count
+// range without it. A puzzle tries every candidate before it loosens a rule, since trying them
+// costs only time. It widens its count ranges before it gives up room to spread: people solving the
+// puzzle can see crowded letters, but would hardly notice a rating target missed by 2 or 3 answers.
 fn search_steps() -> impl Iterator<Item = SearchStep> {
-    [true, false]
+    let shortlist_step = SearchStep {
+        uses_shortlist: true,
+        requires_room_to_spread: true,
+        count_range: COUNT_RANGES[0],
+    };
+    let every_candidate_steps = [true, false]
         .into_iter()
         .cartesian_product(COUNT_RANGES)
         .map(|(requires_room_to_spread, count_range)| SearchStep {
+            uses_shortlist: false,
             requires_room_to_spread,
             count_range,
-        })
+        });
+    iter::once(shortlist_step).chain(every_candidate_steps)
 }
 
 // The search's first step, with its strictest rules, where nearly every puzzle finds its answers.
@@ -393,7 +419,7 @@ impl AnswerSearch {
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
         let constraints = PuzzleConstraints::new(puzzle_number, text, self.length_limits)?;
-        let candidates = self.find_candidates(&constraints, text);
+        let mut candidates = self.find_candidates(&constraints, text);
         // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
         // should keep every candidate within that span, since a candidate rated outside it would
         // escape the targets unchecked.
@@ -411,13 +437,25 @@ impl AnswerSearch {
             );
         }
 
+        // Puts the shortlist first, so that the solver can choose among just the start of the list,
+        // while the swaps draw on all of it.
+        let is_shortlisted = |candidate: &LexiconEntry| self.prices.has_price(&candidate.spelling);
+        candidates.sort_by_cached_key(|candidate| !is_shortlisted(candidate));
+        let shortlist_length = candidates.partition_point(|candidate| is_shortlisted(candidate));
+
         let scores = score_candidates(&candidates, &self.prices, puzzle_number);
         for step in search_steps() {
+            let solver_candidate_count = if step.uses_shortlist {
+                shortlist_length
+            } else {
+                candidates.len()
+            };
             let choice = choose_at_step(
                 &constraints,
                 text,
                 step,
                 &candidates,
+                solver_candidate_count,
                 &scores,
                 puzzle_number,
             )?;
@@ -508,8 +546,9 @@ fn score_candidates(
         .collect()
 }
 
-// Has the solver choose answers among `candidates` at `step`, then swaps those answers for ones
-// that score higher in `scores`. Returns `None` when no answers exist at the step.
+// Has the solver choose answers at `step` among the first `solver_candidate_count` of `candidates`,
+// then swaps those answers for any of `candidates` that score higher in `scores`. Returns `None`
+// when no answers exist at the step.
 //
 // At best, the quotas leave room to spread the letters, which doesn't always mean that the letters
 // can spread. So this takes the highest-scoring answers along the way whose letters do spread, or
@@ -519,11 +558,13 @@ fn choose_at_step(
     text: &PuzzleText,
     step: SearchStep,
     candidates: &[&LexiconEntry],
+    solver_candidate_count: usize,
     scores: &[f64],
     puzzle_number: usize,
 ) -> anyhow::Result<Option<AnswerChoice>> {
+    let solver_candidates = &candidates[..solver_candidate_count];
     let quotas = list_quotas(constraints, step);
-    let solver_answers = match solve_for_answers(constraints, &quotas, candidates)? {
+    let solver_answers = match solve_for_answers(constraints, &quotas, solver_candidates)? {
         SolveOutcome::Found(indices) => indices,
         SolveOutcome::NoneExist => return Ok(None),
         // The allowance stops only a solve that has gone wrong, so the search reports it rather
@@ -532,7 +573,7 @@ fn choose_at_step(
             "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
              source {:?} among {} candidates, at the step with {step}",
             text.source_letters,
-            candidates.len()
+            solver_candidates.len()
         ),
     };
     // The sets of answers along the way, from the highest score to the lowest.

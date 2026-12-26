@@ -140,14 +140,18 @@ highest. An answer's score is a random number from 0 to 1, less its price. The
 random number differs from puzzle to puzzle, but stays the same each time a
 puzzle's search runs. An answer without a line has a price of zero.
 
+To save time, the search first looks for a set of answers among those with
+prices: they tend to fit, since other puzzles used them. It then swaps that set
+for higher-scoring answers, which may or may not have prices.
+
 `global answer-prices` learns the prices by choosing answers for a sample of 600
 puzzles: the more of them use an answer, the higher its price. Most prices are
 below 0.2, but even small ones matter. In a trial that kept only the prices
 above 0.3, answers recurred nearly as often as with no prices at all.
 
 Learn the prices again after a change to the lexicon, the phrase list, or the
-answer search's rules, since other answers may then recur. This takes a few
-hours:
+answer search's rules, since other answers may then recur. This takes an hour or
+two:
 
 ```bash
 RUSTC_BOOTSTRAP=1 cargo run --release --features highs \

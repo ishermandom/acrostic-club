@@ -57,6 +57,20 @@ fn a_price_lowers_an_answers_score_in_every_puzzle() {
 }
 
 #[test]
+fn a_phrase_has_the_price_listed_under_its_letters() {
+    let prices = parse_prices(r#"{"icecream": 0.4}"#);
+
+    assert!(prices.has_price("ice cream"));
+}
+
+#[test]
+fn an_answer_that_is_not_listed_has_no_price() {
+    let prices = parse_prices(r#"{"icecream": 0.4}"#);
+
+    assert!(!prices.has_price("nephew"));
+}
+
+#[test]
 fn prices_move_part_of_the_way_towards_what_their_use_calls_for() {
     // RHYTHM has no price yet, which counts as a price of 0.
     let mut prices = parse_prices(r#"{"eighth": 0.5, "nephew": 0.6}"#);

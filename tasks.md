@@ -68,8 +68,8 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 - [ ] **Cap the solves that one puzzle may take** — once the answer search gains
       its other planned steps, such as relaxed familiarity floors, rethink its
       steps together under a reasonable cap on each puzzle's total.
-  - Note: one puzzle can now take 8 solves, with or without room to spread at
-    each of 4 count ranges.
+  - Note: one puzzle can now take 9 solves: one from the shortlist, then one
+    with and one without room to spread at each of 4 count ranges.
   - Note: a quote whose words hold no letter twice repeats the same problems in
     its steps without room to spread.
 - [ ] **Make the chat stage's xd fallback independent of row order** — when none
