@@ -1,6 +1,7 @@
 /* The landing page, beyond what it shares with the puzzle page in `page.css`. */
 
-* {
+*,
+::after {
     box-sizing: border-box;
 }
 
@@ -10,7 +11,8 @@ h2 {
     line-height: 1.2;
 }
 
-ul {
+ul,
+ol {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -18,6 +20,88 @@ ul {
 
 section {
     margin-top: 3rem;
+}
+
+/* The example of an acrostic */
+
+details {
+    margin: 0.5rem 0 2.5rem;
+}
+
+summary {
+    width: fit-content;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+#example-quotation {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    margin: 1.5rem 0;
+}
+
+.squares {
+    display: flex;
+    /* Shrinks to fit a narrow window, less 2rem for the page's margins. The quotation's longest line
+       there is a word of 10 letters and the black square after it, at 1.9em each. */
+    font-size: min(1.2rem, calc((100vw - 2rem) / 21));
+}
+
+.square,
+#example-quotation .squares:not(:last-child)::after {
+    width: 1.9em;
+    height: 1.9em;
+    /* overlaps the next square's border, so that neighbors share one line */
+    margin-right: -1px;
+    border: 1px solid var(--line);
+}
+
+/* the black square after each word but the last */
+#example-quotation .squares:not(:last-child)::after {
+    border-color: var(--space-between-words);
+    background: var(--space-between-words);
+    content: "";
+}
+
+.square {
+    position: relative;
+    padding-top: 0.3em;
+    text-align: center;
+}
+
+.square small {
+    position: absolute;
+    top: 0;
+    left: 0.2em;
+    font-size: 0.55em;
+}
+
+.square.is-highlighted {
+    background: var(--highlight);
+}
+
+#example-answers li {
+    display: flex;
+    /* In a narrow window, the clue moves above its answer. */
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 2px 20px;
+    /* Padding belongs to the line, unlike a margin, so the pointer stays the same between lines. */
+    padding-bottom: 6px;
+    cursor: pointer;
+}
+
+/* As wide as the longest answer, of 10 letters, so that the clues line up. */
+#example-answers .squares {
+    width: 19em;
+}
+
+/* the answers' first letters, which spell the quotation's source */
+#example-answers .square:first-child {
+    background: var(--first-letter-background);
+    color: var(--first-letter);
+    font-weight: 600;
 }
 
 /* The lists of puzzles */

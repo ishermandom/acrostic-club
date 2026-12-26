@@ -25,6 +25,10 @@
 
     /* a solved puzzle in the landing page's list */
     --solved-background: rgb(238, 238, 241);
+
+    /* the first letters of the example's answers */
+    --first-letter: rgb(0, 0, 0);
+    --first-letter-background: rgb(232, 228, 84);
 }
 
 body {

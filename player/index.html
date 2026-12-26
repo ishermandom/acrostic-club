@@ -28,6 +28,23 @@
     <main>
       <h1>Acrostic Club</h1>
 
+      <details id="how-acrostics-work" open>
+        <summary>How acrostics work</summary>
+        <p>
+          Solve the clues, and the letters of your answers fill in a quotation. The answers’ first
+          letters spell out its source.
+        </p>
+        <div id="example-quotation"></div>
+        <ol id="example-answers"></ol>
+        <p>
+          The small numbers show which square of the quotation each letter fills. Read down the
+          yellow squares for the source, Aesop.
+        </p>
+      </details>
+      <!-- Fills in the example, and folds it away for returning solvers. The browser runs the script
+           before it shows anything below this point, so the rest of the page doesn't have to move. -->
+      <script src="./example.js"></script>
+
       <p>
         These puzzles are generated automatically. They have not been reviewed for correctness or
         decency.
