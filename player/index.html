@@ -1,7 +1,10 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Acrostic Player</title>
+    <meta charset="utf-8" />
+    <!-- Phones would otherwise lay the page out as wide as a desktop's, and shrink it to fit. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acrostic Club</title>
     <script>
       // Older links open a puzzle from this page's address, as in
       // `.?puzzle=./puzzles/puzzle1455.json`. Send them on to the puzzle page.
@@ -10,19 +13,26 @@
       }
     </script>
     <link rel="stylesheet" href="./colors.css" />
+    <link rel="stylesheet" href="./page.css" />
+    <script src="./landing_page.js" defer></script>
   </head>
 
   <body>
-    <script src="./landing_page.js"></script>
-    <p>
-      Note: these puzzles have been generated automatically and have not been reviewed for
-      correctness or decency.
-    </p>
-    <p>
-      <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
-      <a href="./LICENSE.txt">License</a>
-      <a href="https://github.com/nathdobson/acrostic-club">Source Code</a>
-    </p>
-    <div id="contents"></div>
+    <main>
+      <h1>Acrostic Club</h1>
+
+      <p>
+        These puzzles are generated automatically. They have not been reviewed for correctness or
+        decency.
+      </p>
+
+      <div id="contents"></div>
+
+      <footer>
+        <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
+        <a href="./LICENSE.txt">License</a>
+        <a href="https://github.com/nathdobson/acrostic-club">Source code</a>
+      </footer>
+    </main>
   </body>
 </html>

@@ -3,6 +3,8 @@
 :root {
     --page-background: rgb(255, 255, 255);
     --text: rgb(0, 0, 0);
+    /* links, and anything else that a click acts on */
+    --accent: rgb(56, 50, 168);
     --grid-line: rgb(209, 209, 209);
 
     /* the squares between a quotation's words */
@@ -36,6 +38,7 @@ body {
             --background-lightness: 0.2134;
             --page-background: oklch(var(--background-lightness) 0 0);
             --text: rgb(220, 220, 220);
+            --accent: rgb(172, 170, 255);
             --grid-line: rgb(136, 136, 136);
 
             --space-between-words: rgb(123, 123, 123);
@@ -57,20 +60,9 @@ body {
 
             --pen: rgb(238, 238, 238);
             --pencil: rgb(125, 125, 125);
-        }
 
-        a:link {
-            color: rgb(115, 130, 250);
-        }
-
-        /* visited link */
-        a:visited {
-            color: rgb(180, 110, 250);
-        }
-
-        /* selected link */
-        a:active {
-            color: rgb(230, 20, 30);
+            /* uses a dark color scheme for the browser's own controls, such as checkboxes */
+            color-scheme: dark;
         }
     }
 }
