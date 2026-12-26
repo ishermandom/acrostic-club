@@ -129,14 +129,14 @@ summary {
     margin-right: auto;
 }
 
-/* As many equal columns as fit. */
-.puzzle-list {
+/* As many equal columns as fit, which is at most three, given the width of `main`. */
+.puzzle-columns {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
     column-gap: 24px;
 }
 
-/* One line of a list, or the titles above it. */
+/* One line of a list, or the titles above one of its columns. */
 .puzzle-entry,
 .column-titles {
     --number-width: 3.4em;
@@ -149,10 +149,13 @@ summary {
     padding: 0 8px;
 }
 
-.column-titles {
+.list-titles {
     /* stays in view while the list scrolls */
     position: sticky;
     top: 0;
+    /* cuts off the titles that wrap onto a second line, for want of a column */
+    height: 2.125rem;
+    overflow: hidden;
     margin: 10px 0 4px;
     border-bottom: 1px solid var(--line);
     background: var(--page-background);

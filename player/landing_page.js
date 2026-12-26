@@ -73,11 +73,27 @@ class PuzzleEntry {
     }
 }
 
+// Creates the titles above one column of puzzles.
+function createColumnTitles() {
+    return createElement(
+        "div",
+        "column-titles",
+        createElement("span", "mark"),
+        createElement("span", "", "Puzzle"),
+        createElement("span", "", "Sample clue"),
+    );
+}
+
 // A section of the page that lists puzzles, with a tally of the solved ones.
 class PuzzleSection {
     constructor(sectionId, puzzles) {
         this.element = document.getElementById(sectionId);
         this.entries = puzzles.map((puzzle) => new PuzzleEntry(puzzle));
+        // The page fits up to three columns of puzzles. In a narrower window, the stylesheet hides the
+        // titles that aren't needed.
+        this.element
+            .querySelector(".list-titles")
+            .append(createColumnTitles(), createColumnTitles(), createColumnTitles());
         this.element
             .querySelector(".puzzle-list")
             .append(...this.entries.map((entry) => entry.item));

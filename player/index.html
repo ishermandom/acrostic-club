@@ -55,10 +55,12 @@
       <section id="started-section" hidden>
         <h2>Continue</h2>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
-        <div class="column-titles" aria-hidden="true">
-          <span>Puzzle</span>
-          <span>Sample clue</span>
-          <span>Progress</span>
+        <div class="list-titles" aria-hidden="true">
+          <div class="column-titles">
+            <span>Puzzle</span>
+            <span>Sample clue</span>
+            <span>Progress</span>
+          </div>
         </div>
         <ul id="started-puzzles"></ul>
       </section>
@@ -74,12 +76,8 @@
           <a id="skip-to-shorter" href="#shorter-section" hidden>Skip to the shorter puzzles</a>
         </div>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
-        <div class="column-titles" aria-hidden="true">
-          <span class="mark"></span>
-          <span>Puzzle</span>
-          <span>Sample clue</span>
-        </div>
-        <ul class="puzzle-list"></ul>
+        <div class="list-titles puzzle-columns" aria-hidden="true"></div>
+        <ul class="puzzle-list puzzle-columns"></ul>
       </section>
 
       <section id="shorter-section" hidden>
@@ -89,12 +87,8 @@
         </div>
         <p id="shorter-note"></p>
         <!-- Hidden from screen readers: each link in the list has a label that names its parts. -->
-        <div class="column-titles" aria-hidden="true">
-          <span class="mark"></span>
-          <span>Puzzle</span>
-          <span>Sample clue</span>
-        </div>
-        <ul class="puzzle-list"></ul>
+        <div class="list-titles puzzle-columns" aria-hidden="true"></div>
+        <ul class="puzzle-list puzzle-columns"></ul>
       </section>
 
       <footer>
