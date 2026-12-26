@@ -45,6 +45,11 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       letters, so it never changes a six-letter answer. On 40 sample puzzles,
       about three quarters of its searches found no word. Its `old.count() > 4`
       check suggests it expected five-letter words.
+- [ ] **Tell satisfying puzzles from icky, uncomfortable, or dull ones** — the
+      quote likely matters most. Strong language alone doesn't make a puzzle
+      unsatisfying.
+  - Open question: should the site leave out the unsatisfying puzzles, or list
+    them separately?
 - [ ] **Generate fresh puzzles** — run the `quote`, `letters`, and `answers`
       stages on each quote that stage 0 now accepts but has no puzzle, leaving
       the existing puzzles untouched. Then write clues for the answers new to
@@ -105,6 +110,17 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
   - Note: the server uses unstable Rust features, so its build needs
     `RUSTC_BOOTSTRAP=1` on a stable compiler, as in `generator/deploy-site.sh`.
 
+### Player
+
+- [ ] **Test the player in a browser** — nothing tests the pages in `player/`,
+      so a change could break solving, saved progress, or old links to puzzles
+      without anyone noticing.
+- [ ] **Make the puzzle page's links work from the keyboard** — the page uses
+      Tab and Enter to move between answers, so the keyboard can't reach or open
+      a link such as "Enable multiplayer".
+  - Open question: which keys should reach the links, given that solvers rely on
+    Tab?
+
 ### Known data issues {#known-data-issues}
 
 - [ ] **Prune clues that better clues outrank** — importing only adds, so the
@@ -129,6 +145,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       storage, editing, importing, and two command wrappers in one file. Giving
       tag building and importing modules of their own would let a change to one
       of them be made without reading the rest.
+- [ ] **Rename `styles.css` and `script.js` in `player/` to `puzzle.css` and
+      `puzzle.js`** — only the puzzle page uses them. Wait for phone support,
+      cursor wrapping, and the completion sound to land first, since they change
+      the same files.
 - [ ] **Fix the clippy findings in the workspace's crates**
 - [ ] **Share one fake chat client among the tests** — `tests/rpcs.rs` and
       `tests/joined_words.rs` each define their own.
