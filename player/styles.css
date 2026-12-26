@@ -119,6 +119,26 @@
     scroll-margin: 12px;
 }
 
+/* The quotation stays in view while the clues scroll, except in a small window, where it would leave
+   too little room for them. */
+@media (min-width: 50rem) and (min-height: 26rem) {
+    .quotation {
+        position: sticky;
+        top: 0;
+        /* keeps the clues' squares behind it */
+        z-index: 1;
+        /* widens the quotation to cover the current clue's background, which extends past the text */
+        margin: 0 -6px;
+        padding: 6px 6px 8px;
+        border-bottom: 1px solid var(--line);
+        background: var(--page-background);
+    }
+
+    .clue {
+        scroll-margin-top: calc(var(--quotation-height) + 12px);
+    }
+}
+
 /* The clue whose answer has the cursor's letter. */
 .clue.is-current {
     background: var(--cursor-grid);

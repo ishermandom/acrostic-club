@@ -216,7 +216,6 @@ class Puzzle {
             var cell = new Cell(new CellValue(i, puzzle.quote_letters[i]));
             this.quote.addCell(cell, i);
         }
-        this.div.appendChild(this.quote.nodeGridHolder);
         this.source = new Grid(this);
         this.source.nodeGrid.className += " entry-grid-source";
         this.grids.push(this.source);
@@ -226,13 +225,24 @@ class Puzzle {
         const sourceRow = document.createElement("div");
         sourceRow.className = "source-row";
         sourceRow.append(this.source.nodeGridHolder, sourceNote);
-        this.div.appendChild(sourceRow);
+        // The quotation and its source stay in view together.
+        const quotation = document.createElement("div");
+        quotation.className = "quotation";
+        quotation.append(this.quote.nodeGridHolder, sourceRow);
+        this.div.appendChild(quotation);
         this.clues = [];
         this.nodeClues = document.createElement("div");
         this.nodeClues.className = "clues-holder";
         // The stylesheet makes the columns of clues wide enough for the longest answer.
         const longestAnswer = Math.max(...puzzle.clues.map((clue) => clue.answer_letters.length));
         this.nodeClues.style.setProperty("--longest-answer", longestAnswer);
+        // The quotation may cover the top of the window. The stylesheet keeps a clue that the page
+        // scrolls to from landing behind the quotation, going by the quotation's height, which
+        // changes with the window's width.
+        new ResizeObserver(() => {
+            const quotationHeight = `${quotation.offsetHeight}px`;
+            this.nodeClues.style.setProperty("--quotation-height", quotationHeight);
+        }).observe(quotation);
         this.div.appendChild(this.nodeClues);
         for (const [index, clue] of puzzle.clues.entries()) {
             var cell = new Cell(this.quote.cells[clue.indices[0]].value);
