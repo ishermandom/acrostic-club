@@ -66,10 +66,6 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
     `answer_search.rs`) still earn their solves? With room to spread required, 2
     of the repository's 225 puzzles needed a retry, and both spread on the
     first.
-- [ ] **Delete the published puzzles outside the length limits** — wait until
-      1,000 or more published puzzles fit the limits, then delete
-      `PUBLISHED_PUZZLES_OUTSIDE_LENGTH_LIMITS` in `quote.rs` along with its
-      tests and the puzzles it lets through.
 - [ ] **Make the chat stage's xd fallback independent of row order** — when none
       of phi4's clues pass, `create_clue` takes the answer's first clue in
       `build/xd/clues.tsv`, so the pick depends on the file's row order. The
