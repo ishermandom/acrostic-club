@@ -151,12 +151,9 @@
     background: var(--page-background);
 }
 
-.content-guess-both {
-    background: var(--highlight);
-}
-
+.content-guess-both,
 .content-guess-cell {
-    background: var(--matching-square);
+    background: var(--highlight);
 }
 
 .content-guess-grid {

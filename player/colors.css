@@ -10,17 +10,15 @@
 
     /* the squares between a quotation's words */
     --space-between-words: rgb(0, 0, 0);
-    /* what the solver is pointing at, such as the square under the cursor */
-    --highlight: rgb(214, 214, 255);
-    /* the squares in other grids that hold the cursor's letter */
-    --matching-square: rgb(199, 199, 199);
+    /* what the solver is working on or pointing at, such as each square with the cursor's letter */
+    --highlight: rgb(196, 196, 255);
     /* the other squares in the cursor's grid */
     --cursor-grid: rgb(240, 240, 255);
     --cursor: rgba(200, 200, 0, 0.9);
 
     /* the solver's letters */
     --pen: rgb(0, 0, 0);
-    --pencil: rgb(169, 169, 169);
+    --pencil: rgb(120, 120, 128);
 
     /* a solved puzzle in the landing page's list */
     --solved-background: rgb(238, 238, 241);
@@ -58,17 +56,14 @@ body {
              * above the dark background as the light color sits below white.
              */
             --highlight: oklch(
-                from rgb(214, 214, 255) calc(1 + var(--background-lightness) - l) c h
-            );
-            --matching-square: oklch(
-                from rgb(199, 199, 199) calc(1 + var(--background-lightness) - l) c h
+                from rgb(196, 196, 255) calc(1 + var(--background-lightness) - l) c h
             );
             --cursor-grid: oklch(
                 from rgb(240, 240, 255) calc(1 + var(--background-lightness) - l) c h
             );
 
             --pen: rgb(238, 238, 238);
-            --pencil: rgb(125, 125, 125);
+            --pencil: rgb(155, 155, 163);
 
             --solved-background: rgb(44, 44, 47);
 
