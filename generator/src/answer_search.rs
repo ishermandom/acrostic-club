@@ -36,6 +36,7 @@ use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::integer_program::{SolveLimits, SolveOutcome};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
+use crate::quota::{AnswerKind, Quota};
 use crate::subset_problem::SubsetProblem;
 use crate::word_relations::WordRelations;
 
@@ -381,24 +382,7 @@ impl AnswerSearch {
         text: &PuzzleText,
     ) -> anyhow::Result<AnswerChoice> {
         let constraints = PuzzleConstraints::new(puzzle_number, text, self.length_limits)?;
-        // The roots that no answer may have.
-        let text_roots: BTreeSet<String> = [&text.quote, &text.source]
-            .into_iter()
-            .flat_map(|written_text| self.word_relations.roots_of_text(written_text))
-            .filter(|root| !REPEATABLE_QUOTE_ROOTS.contains(&root.as_str()))
-            .collect();
-        // The entries that suit the puzzle: they start with a source letter, fit within the quote's
-        // letters, have enough letters, and share no root with the quote or source, apart from
-        // `REPEATABLE_QUOTE_ROOTS`.
-        let candidates: Vec<&LexiconEntry> = self
-            .lexicon
-            .entries()
-            .iter()
-            .filter(|entry| constraints.source_counts[entry.first_letter] > 0)
-            .filter(|entry| entry.letters.is_subset(constraints.quote_counts))
-            .filter(|entry| entry.letters.count() >= self.length_limits.shortest_answer)
-            .filter(|entry| entry.roots.is_disjoint(&text_roots))
-            .collect();
+        let candidates = self.find_candidates(&constraints, text);
         // The rating targets cover ratings 3 to 7. The floors and the lexicon's scale of 1 to 7
         // should keep every candidate within that span, since a candidate rated outside it would
         // escape the targets unchecked.
@@ -427,6 +411,30 @@ impl AnswerSearch {
             candidates.len()
         )
     }
+
+    // The entries that suit the puzzle: they start with a source letter, fit within the quote's
+    // letters, have enough letters, and share no root with the quote or source, apart from
+    // `REPEATABLE_QUOTE_ROOTS`.
+    fn find_candidates(
+        &self,
+        constraints: &PuzzleConstraints,
+        text: &PuzzleText,
+    ) -> Vec<&LexiconEntry> {
+        // The roots that no answer may have.
+        let text_roots: BTreeSet<String> = [&text.quote, &text.source]
+            .into_iter()
+            .flat_map(|written_text| self.word_relations.roots_of_text(written_text))
+            .filter(|root| !REPEATABLE_QUOTE_ROOTS.contains(&root.as_str()))
+            .collect();
+        self.lexicon
+            .entries()
+            .iter()
+            .filter(|entry| constraints.source_counts[entry.first_letter] > 0)
+            .filter(|entry| entry.letters.is_subset(constraints.quote_counts))
+            .filter(|entry| entry.letters.count() >= self.length_limits.shortest_answer)
+            .filter(|entry| entry.roots.is_disjoint(&text_roots))
+            .collect()
+    }
 }
 
 // Chooses answers among `candidates` at `step`, and chooses again when their letters crowd: up to
@@ -438,13 +446,14 @@ fn choose_at_step(
     step: SearchStep,
     candidates: &[&LexiconEntry],
 ) -> anyhow::Result<Option<AnswerChoice>> {
+    let quotas = list_quotas(constraints, step);
     // Each answer set already chosen whose letters crowd.
     let mut excluded_sets: Vec<HashSet<&str>> = vec![];
     // The answers placed with the fewest crowded letters so far, kept for when no retry finds
     // answers that spread.
     let mut least_crowded: Option<AnswerChoice> = None;
     loop {
-        let chosen = match solve_for_answers(constraints, step, candidates, &excluded_sets)? {
+        let chosen = match solve_for_answers(constraints, &quotas, candidates, &excluded_sets)? {
             SolveOutcome::Found(indices) => indices,
             // The allowance stops only a solve that has gone wrong, so the search reports it rather
             // than keeping or trying other answers.
@@ -483,83 +492,106 @@ fn choose_at_step(
     Ok(least_crowded)
 }
 
-// Has the solver choose answers among `candidates` at `step`, ruling out the answer sets in
-// `excluded_sets`. Finds the answers' indices in `candidates`.
-fn solve_for_answers(
-    constraints: &PuzzleConstraints,
-    step: SearchStep,
-    candidates: &[&LexiconEntry],
-    excluded_sets: &[HashSet<&str>],
-) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
-    let PuzzleConstraints {
-        source_counts,
-        quote_counts,
-        most_copies_in_one_word,
-        rating_targets,
-        length_limits,
-        ..
-    } = constraints;
-    let mut problem = SubsetProblem::new(candidates.iter().copied());
-
-    // The answers' first letters are the source's letters, repeats included: the source AYNRAND
-    // takes exactly two answers that start with A.
-    for (letter, count) in source_counts.iter().filter(|(_, count)| *count > 0) {
-        problem.require_count(Exactly(count), |entry| entry.first_letter == letter);
-    }
-
-    // The answers use each of the quote's letters exactly as often as the quote does.
-    for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
-        problem.require_sum(Exactly(count), |entry| entry.letters[letter]);
-    }
+// The quotas that a puzzle's answers must meet at `step`.
+fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> {
+    let short_answer_cap = constraints.length_limits.short_answer_cap;
+    let mut quotas = vec![
+        Quota {
+            kind: AnswerKind::InflectedForm,
+            bound: AtMost(INFLECTED_FORM_CAP),
+        },
+        Quota {
+            kind: AnswerKind::Name,
+            bound: AtMost(NAME_CAP),
+        },
+        Quota {
+            kind: AnswerKind::Phrase,
+            bound: AtMost(PHRASE_CAP),
+        },
+        Quota {
+            kind: AnswerKind::Short,
+            bound: AtMost(short_answer_cap),
+        },
+    ];
 
     // At the steps that require room to spread: when a quote word holds a letter more than once, at
     // least that many answers must contain the letter. FUZZED holds two Z's, so two answers must
     // contain Z, and each can place one Z in FUZZED.
     //
-    // Without the rule, the search could choose answers that no placement can spread, such as
+    // Without this quota, the search could choose answers that no placement can spread, such as
     // BLIZZARD for a quote whose only Z's are the two in FUZZED: both of BLIZZARD's Z's would have
     // to go into FUZZED.
     //
-    // Counts below 2 take no requirement, since matching the quote's letters already puts each of
-    // them into some answer.
+    // Counts below 2 need no quota, since matching the quote's letters already puts each of them
+    // into some answer.
     if step.requires_room_to_spread {
-        for (letter, count) in most_copies_in_one_word
+        for (letter, count) in constraints
+            .most_copies_in_one_word
             .iter()
             .filter(|(_, count)| *count >= 2)
         {
-            problem.require_count(AtLeast(count), |entry| entry.letters[letter] > 0);
+            quotas.push(Quota {
+                kind: AnswerKind::WithLetter(letter),
+                bound: AtLeast(count),
+            });
         }
     }
 
     // For each rating, the number of answers with that rating must lie within the step's count
     // range around its target: with a target of 5 and a range of 1, 4 to 6 answers must take the
-    // rating. An `Unbounded` range sets no requirement.
+    // rating. An `Unbounded` range sets no quota.
     if let CountRange::Within(range) = step.count_range {
         let within_range = |target: usize| Between(target.saturating_sub(range), target + range);
-        for (&rating, &target) in &rating_targets.liveliness {
-            problem.require_count(within_range(target), |entry| entry.liveliness == rating);
+        let RatingTargets {
+            liveliness,
+            familiarity,
+        } = &constraints.rating_targets;
+        for (&rating, &target) in liveliness {
+            quotas.push(Quota {
+                kind: AnswerKind::WithLiveliness(rating),
+                bound: within_range(target),
+            });
         }
-        for (&rating, &target) in &rating_targets.familiarity {
-            problem.require_count(within_range(target), |entry| entry.familiarity == rating);
+        for (&rating, &target) in familiarity {
+            quotas.push(Quota {
+                kind: AnswerKind::WithFamiliarity(rating),
+                bound: within_range(target),
+            });
         }
     }
+    quotas
+}
 
-    // At most `INFLECTED_FORM_CAP` answers may be inflected forms.
-    problem.require_count(AtMost(INFLECTED_FORM_CAP), |entry| entry.is_inflected);
+// Has the solver choose answers among `candidates` that meet `quotas`, ruling out the answer sets
+// in `excluded_sets`. Finds the answers' indices in `candidates`.
+fn solve_for_answers(
+    constraints: &PuzzleConstraints,
+    quotas: &[Quota],
+    candidates: &[&LexiconEntry],
+    excluded_sets: &[HashSet<&str>],
+) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
+    let mut problem = SubsetProblem::new(candidates.iter().copied());
 
-    // At most `NAME_CAP` answers may be names.
-    problem.require_count(AtMost(NAME_CAP), |entry| entry.is_name);
+    // The answers' first letters are the source's letters, repeats included: the source AYNRAND
+    // takes exactly two answers that start with A.
+    let source_counts = constraints.source_counts;
+    for (letter, count) in source_counts.iter().filter(|(_, count)| *count > 0) {
+        problem.require_count(Exactly(count), |entry| entry.first_letter == letter);
+    }
 
-    // No two answers share a root.
+    // The answers use each of the quote's letters exactly as often as the quote does.
+    let quote_counts = constraints.quote_counts;
+    for (letter, count) in quote_counts.iter().filter(|(_, count)| *count > 0) {
+        problem.require_sum(Exactly(count), |entry| entry.letters[letter]);
+    }
+
+    for quota in quotas {
+        problem.require_count(quota.bound, |entry| quota.kind.includes(entry));
+    }
+
+    // No two answers share a root. In a trial, adding the rule for a root only once the answers
+    // repeated it was slower overall, since half the puzzles then needed extra solves.
     problem.require_at_most_one_per_group(|entry| &entry.roots);
-
-    // At most `PHRASE_CAP` answers may be phrases.
-    problem.require_count(AtMost(PHRASE_CAP), |entry| entry.is_phrase);
-
-    // At most `short_answer_cap` answers may be short.
-    problem.require_count(AtMost(length_limits.short_answer_cap), |entry| {
-        is_short(entry)
-    });
 
     // Each excluded set loses at least one of its answers.
     for set in excluded_sets {
@@ -571,11 +603,6 @@ fn solve_for_answers(
         node_limit: SEARCH_ALLOWANCE,
         time_limit: STUCK_LIMIT,
     })
-}
-
-// Whether `entry` counts as short: whether it has fewer than 6 letters, as GLOBE does.
-fn is_short(entry: &LexiconEntry) -> bool {
-    entry.letters.count() < 6
 }
 
 // Orders the answers that `chosen` picks from `candidates` to follow the source's letters, and
