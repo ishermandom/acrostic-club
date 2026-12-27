@@ -64,9 +64,10 @@
 }
 
 .entry-grid-source {
-    grid-auto-columns: 20px;
-    grid-template-rows: 20px;
-    grid-auto-flow: column;
+    /* Wraps onto a second row when the page is too narrow. A grid that wraps would need a set width,
+       while this row should be only as wide as its squares, to leave room for the note beside it. */
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .entry-grid-answer {
