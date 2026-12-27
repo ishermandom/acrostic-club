@@ -77,6 +77,17 @@ class Cell {
     }
 }
 
+// Makes the page element that shows a clue's text after its number, as in "7. Tall tree".
+function makeClueText(number, text) {
+    const clueNumber = document.createElement("span");
+    clueNumber.className = "clue-number";
+    clueNumber.append(`${number}.`);
+    const clueText = document.createElement("div");
+    clueText.className = "clue-text";
+    clueText.append(clueNumber, ` ${text}`);
+    return clueText;
+}
+
 class Grid {
     constructor(puzzle) {
         this.nodeGridHolder = document.createElement("div");
@@ -271,13 +282,7 @@ class Puzzle {
             grid.nodeClue = p;
             grid.nodeGrid.className += " entry-grid-answer";
             grid.clue = clue;
-            const clueNumber = document.createElement("span");
-            clueNumber.className = "clue-number";
-            clueNumber.append(`${index + 1}.`);
-            const clueText = document.createElement("div");
-            clueText.className = "clue-text";
-            clueText.append(clueNumber, ` ${clue.clue}`);
-            p.appendChild(clueText);
+            p.appendChild(makeClueText(index + 1, clue.clue));
             p.appendChild(grid.nodeGridHolder);
             for (var i = 0; i < clue.answer_letters.length; i++) {
                 var cell = new Cell(this.quote.cells[clue.indices[i]].value);
@@ -419,6 +424,18 @@ class Puzzle {
             this.socket.send(JSON.stringify(message));
         }
     }
+    // Writes a letter in the cursor's square, if the square takes letters.
+    fillSquare(letter) {
+        if (this.selectedValue.mutable) {
+            this.setGuess(letter, this.pencil.checked ? "pencil" : "pen");
+        }
+    }
+    // Empties the cursor's square, if the square takes letters.
+    clearSquare() {
+        if (this.selectedValue.mutable) {
+            this.setGuess("", "");
+        }
+    }
     setGuessAt(position, guess, marker, time, breaker) {
         var value = this.quote.cells[position].value;
         if (time < value.time) {
@@ -439,9 +456,7 @@ class Puzzle {
         }
         if (event.key.match(/^[a-zA-Z0-9]$/)) {
             event.preventDefault();
-            if (this.selectedValue.mutable) {
-                this.setGuess(event.key.toUpperCase(), this.pencil.checked ? "pencil" : "pen");
-            }
+            this.fillSquare(event.key.toUpperCase());
             this.stepCursor(Direction.RIGHT);
             this.saveToStorage();
             this.render();
@@ -481,16 +496,12 @@ class Puzzle {
         } else if (event.code === "Backspace") {
             event.preventDefault();
             this.stepCursor(Direction.LEFT);
-            if (this.selectedValue.mutable) {
-                this.setGuess("", "");
-            }
+            this.clearSquare();
             this.saveToStorage();
             this.render();
         } else if (event.code === "Space") {
             event.preventDefault();
-            if (this.selectedValue.mutable) {
-                this.setGuess("", "");
-            }
+            this.clearSquare();
             this.stepCursor(Direction.RIGHT);
             this.saveToStorage();
             this.render();
