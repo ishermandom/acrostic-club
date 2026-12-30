@@ -16,10 +16,13 @@ cargo build -p acrostic-generator --features highs
 
 ## Testing
 
-`cargo test` runs the fast tests, which need nothing outside the repository. The
-other tests are slow or need local resources, such as the generator's outputs in
-`build/` or a running language model. Each of them carries an `#[ignore]`
-attribute stating its reason, so `cargo test` skips it unless asked:
+`./run_tests.sh` runs the fast tests, then checks the code with
+[clippy](https://doc.rust-lang.org/clippy/), Rust's linter. If Cargo can't find
+clippy, run `rustup component add clippy`.
+
+The other tests are slow or need local resources, such as the generator's
+outputs in `build/` or a running language model. Each of them carries an
+`#[ignore]` attribute stating its reason, so `cargo test` skips it unless asked:
 
 ```bash
 # Run only the ignored tests.
