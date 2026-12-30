@@ -372,7 +372,11 @@ class Puzzle {
         // Moving right from the last square selects the first one, but the page then draws the
         // cursor after the last.
         const wrapsToStart = delta === 1 && this.selectedValue === grid.cells.at(-1).value;
-        this.placeCursor(grid, grid.deltaValue(this.selectedValue, delta));
+        const isUpOrDown = delta === 2 || delta === -2;
+        // When the cursor is drawn after the last square, Up and Down start from that square.
+        const isFromLastSquare = isUpOrDown && this.isCursorAtEnd;
+        const startValue = isFromLastSquare ? grid.cells.at(-1).value : this.selectedValue;
+        this.placeCursor(grid, grid.deltaValue(startValue, delta));
         this.isCursorAtEnd = wrapsToStart;
         this.scrollToCursor();
     }
