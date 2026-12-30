@@ -319,6 +319,10 @@ class Puzzle {
         this.placeCursor(this.quote, this.quote.cells[0].value);
         this.typingPanel = new TypingPanel(this);
         this.div.appendChild(this.typingPanel.node);
+        this.completionSound = new CompletionSound();
+        // Whether the page has filled in the letters saved from before. Until then, no sound plays.
+        // Otherwise, just opening a finished puzzle would play the sound.
+        this.hasFinishedLoading = false;
         this.url = url;
     }
     loadFromStorage() {
@@ -385,9 +389,12 @@ class Puzzle {
         this.typingPanel.render(highlightedValue);
         const wasHidden = this.solution.hidden;
         this.solution.hidden = !this.isSolved();
-        // The solution appears above the quotation, which the solver may have scrolled past.
         if (wasHidden && !this.solution.hidden) {
+            // The solution appears above the quotation, which the solver may have scrolled past.
             this.solution.scrollIntoView({ block: "nearest" });
+            if (this.hasFinishedLoading) {
+                this.completionSound.play();
+            }
         }
 
         // The note about a mistake takes the other note's place.
@@ -581,15 +588,20 @@ async function loadPuzzle(url, room) {
             }
             puzzle.saveToStorage();
             puzzle.render();
+            puzzle.hasFinishedLoading = true;
         });
 
         socket.addEventListener("error", (event) => {
             console.log("Error ", event);
+            // No letters will arrive, but the solver can still finish the puzzle alone.
+            puzzle.hasFinishedLoading = true;
         });
     } else {
         puzzle.loadFromStorage();
     }
     puzzle.render();
+    // In a multiplayer room, the earlier letters arrive with the first message instead.
+    puzzle.hasFinishedLoading = !room;
 }
 
 async function main() {
