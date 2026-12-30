@@ -3,16 +3,11 @@ resolver = "2"
 members = [
 
     "generator",
-    "server",
     "core",
 ]
 
 [profile.release]
 debug = true
-
-[profile.smol]
-inherits = "release"
-strip = true
 
 [workspace.dependencies]
 

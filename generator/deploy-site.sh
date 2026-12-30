@@ -5,8 +5,6 @@
 #
 # The upload needs a Google account that can deploy to the `acrostic-club`
 # Firebase project. Log in once beforehand with `npx firebase-tools login`.
-#
-# The multiplayer server deploys separately, through `server/deploy.sh`.
 
 # `$0` is this script's path, so its folder's parent is the checkout root.
 cd "$(dirname "$0")/.." || exit 1
