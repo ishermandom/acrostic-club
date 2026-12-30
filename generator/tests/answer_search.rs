@@ -189,7 +189,7 @@ fn a_puzzle_whose_letters_no_answers_spell_has_no_answers() {
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"));
 
-    let error = result.err().expect("no answer set should fit");
+    let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");
 }
 
@@ -199,7 +199,7 @@ fn a_puzzle_that_no_word_suits_has_no_answers() {
 
     let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"));
 
-    let error = result.err().expect("no answer set should fit");
+    let error = result.expect_err("no answer set should fit");
     assert!(error.to_string().contains("no answers"), "{error}");
 }
 

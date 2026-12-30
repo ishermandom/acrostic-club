@@ -82,20 +82,20 @@ impl LetterString {
 
 impl AsRef<[Letter]> for LetterString {
     fn as_ref(&self) -> &[Letter] {
-        &*self.0
+        &self.0
     }
 }
 
 impl Deref for LetterString {
     type Target = [Letter];
     fn deref(&self) -> &Self::Target {
-        &*self.0
+        &self.0
     }
 }
 
 impl Borrow<[Letter]> for LetterString {
     fn borrow(&self) -> &[Letter] {
-        &*self.0
+        &self.0
     }
 }
 

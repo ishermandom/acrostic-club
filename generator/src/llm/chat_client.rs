@@ -23,11 +23,10 @@ impl ChatClient for BaseClient {
         input: &'a ChatMessageRequest,
     ) -> BoxFuture<'a, anyhow::Result<ChatMessageResponse>> {
         async move {
-            Ok(self
-                .inner
+            self.inner
                 .send_chat_messages(input.clone())
                 .await
-                .map_err(ollama_to_anyhow)?)
+                .map_err(ollama_to_anyhow)
         }
         .boxed()
     }

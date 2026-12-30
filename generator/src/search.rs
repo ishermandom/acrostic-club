@@ -108,7 +108,7 @@ impl Search {
         );
         if found.is_empty() {
             solution.set_word(index, old);
-            return false;
+            false
         } else {
             // Rank the words by score per letter, best first, then from shortest to longest. The
             // sort is stable, so words that tie on both keep their order in the trie.
@@ -125,7 +125,7 @@ impl Search {
                 .clamp(0, found.len() - 1);
             let selected = found[selected];
             solution.set_word(index, selected);
-            return true;
+            true
         }
     }
     // Finds the same pairs as `FlatTrieTable::search_word_pairs`, and caches them so that a
@@ -141,7 +141,7 @@ impl Search {
         #[cfg(feature = "search-diagnostics")]
         self.access.fetch_add(1, Relaxed);
         let cache_key = (first_letter, second_letter, available_letters, min_length);
-        &*self.cache[&cache_key].get_or_init(|| {
+        self.cache[&cache_key].get_or_init(|| {
             let mut found = vec![];
             self.table.search_word_pairs(
                 first_letter,
@@ -174,17 +174,17 @@ impl Search {
             solution.remainder,
             old1.count() + old2.count() + 1,
         );
-        if let Some(found) = found.choose(&mut solution.rng) {
-            if found.0.count() <= max_len || found.1.count() <= max_len {
-                if flipped {
-                    solution.set_word(i1, found.1);
-                    solution.set_word(i2, found.0);
-                } else {
-                    solution.set_word(i1, found.0);
-                    solution.set_word(i2, found.1);
-                }
-                return true;
+        if let Some(found) = found.choose(&mut solution.rng)
+            && (found.0.count() <= max_len || found.1.count() <= max_len)
+        {
+            if flipped {
+                solution.set_word(i1, found.1);
+                solution.set_word(i2, found.0);
+            } else {
+                solution.set_word(i1, found.0);
+                solution.set_word(i2, found.1);
             }
+            return true;
         }
         // Reports a pair search slow enough to matter. Only searches that found no swap reach here.
         #[cfg(feature = "search-diagnostics")]
@@ -201,7 +201,7 @@ impl Search {
         }
         solution.set_word(i1, old1);
         solution.set_word(i2, old2);
-        return false;
+        false
     }
     #[inline(never)]
     fn optimize(&self, solution: &mut Solution) {
@@ -264,12 +264,12 @@ impl Search {
             self.access.load(Relaxed),
             self.cache.len()
         );
-        return None;
+        None
     }
     pub fn get_words(&self, sol: &Solution) -> Vec<&FlatWord> {
         let mut result = vec![];
         'main: for (i, word) in sol.words.iter().enumerate() {
-            for w2 in &*self.table.dict {
+            for w2 in self.table.dict {
                 if w2.letters == *word && w2.letter_vec.first() == Some(&self.source[i]) {
                     result.push(w2);
                     continue 'main;
@@ -282,7 +282,7 @@ impl Search {
     pub fn format(&self, sol: &Solution) -> String {
         let mut result = String::new();
         'main: for (i, word) in sol.words.iter().enumerate() {
-            for w2 in &*self.table.dict {
+            for w2 in self.table.dict {
                 if w2.letters == *word && w2.letter_vec.first() == Some(&self.source[i]) {
                     result += &format!("{} ", w2.word);
                     continue 'main;
@@ -329,11 +329,8 @@ pub async fn add_answers(pindex: usize, trie_table: &'static FlatTrieTable) -> a
         .source_letters
         .as_deref()
         .with_context(|| format!("Puzzle {pindex}'s stage1.json lacks `source_letters`"))?;
-    let quote: LetterSet = quote_letters.bytes().flat_map(|x| Letter::new(x)).collect();
-    let source: Vec<_> = source_letters
-        .bytes()
-        .flat_map(|x| Letter::new(x))
-        .collect();
+    let quote: LetterSet = quote_letters.bytes().flat_map(Letter::new).collect();
+    let source: Vec<_> = source_letters.bytes().flat_map(Letter::new).collect();
     let search = Arc::new(Search::new(trie_table, quote, source));
     let sol = stream::iter(0..1000)
         .map(|seed| {

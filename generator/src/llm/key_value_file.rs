@@ -86,12 +86,11 @@ impl<
                         key,
                         value: value.clone(),
                     })
-                    .ok()
                     .expect("the cache file's writer should still be running");
             }
             value
         };
         let output: &'a anyhow::Result<V> = cell.get_or_init(spawn_transparent(fut)).await;
-        Ok(output.clone_error()?)
+        output.clone_error()
     }
 }

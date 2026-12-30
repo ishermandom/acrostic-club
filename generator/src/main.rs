@@ -22,7 +22,7 @@ static GLOBAL: Jemalloc = Jemalloc;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    Ok(run_with_interrupts(main_impl).await?)
+    run_with_interrupts(main_impl).await
 }
 
 async fn main_impl(cleanup: CleanupSender) -> anyhow::Result<()> {
@@ -84,13 +84,13 @@ async fn main_impl(cleanup: CleanupSender) -> anyhow::Result<()> {
             } = parse_puzzle_command(args)?;
             let model = model.as_deref().unwrap_or(DEFAULT_MODEL_NAME);
             let stage = LoadedPuzzleStage::load(stage, cleanup, model, is_dry_run).await?;
-            let errors = stream::iter(puzzles.into_iter())
+            let errors = stream::iter(puzzles)
                 .map(|puzzle| {
                     let stage = &stage;
                     async move {
                         if let Err(e) = stage.run(puzzle).await {
                             if e.downcast_ref::<io::Error>()
-                                .map_or(true, |x| x.kind() != io::ErrorKind::NotFound)
+                                .is_none_or(|x| x.kind() != io::ErrorKind::NotFound)
                             {
                                 // The alternate form prints the error's whole chain of causes,
                                 // where the plain form prints only the outermost context.

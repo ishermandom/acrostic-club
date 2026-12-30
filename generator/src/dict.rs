@@ -41,7 +41,7 @@ pub async fn build_dict() -> io::Result<()> {
         let freq: usize = freq.parse().map_err(|_| malformed_line_error())?;
         let mut letter_vec = Vec::new();
         let mut letters = LetterSet::new();
-        for c in any_ascii::any_ascii(&word).chars() {
+        for c in any_ascii::any_ascii(word).chars() {
             if let Ok(letter) =
                 Letter::new(c.try_into().expect("`any_ascii` should return only ASCII"))
             {

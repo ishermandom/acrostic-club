@@ -19,9 +19,9 @@ fn letter_at(index: usize) -> Letter {
 
 #[test]
 fn iterating_all_letters_forward_visits_each_letter_once() {
-    let mut letters = Letter::all();
+    let letters = Letter::all();
     let mut visited = String::new();
-    while let Some(next) = letters.next() {
+    for next in letters {
         visited.push(next.to_char());
         assert!(visited.len() <= 26, "iteration should stop after Z");
     }

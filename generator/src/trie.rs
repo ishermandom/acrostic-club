@@ -256,7 +256,7 @@ impl<V: Debug> FlatTrieBuilder<V> {
                 .expect("a letter map should not be empty")
                 .0;
             let (left, right) = partition::partition(leaves, |x| x.0[split] == prefix[split]);
-            if right.len() == 0 {
+            if right.is_empty() {
                 self.add_leaves(left, prefix);
                 return;
             }

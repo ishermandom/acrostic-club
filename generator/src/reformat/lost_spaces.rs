@@ -230,7 +230,7 @@ fn infer_roles(shown_roles: &[Option<QuotationMarkRole>]) -> Vec<QuotationMarkRo
         }
     }
     let role_by_turn = |index: usize| {
-        if index % 2 == 0 {
+        if index.is_multiple_of(2) {
             QuotationMarkRole::Opening
         } else {
             QuotationMarkRole::Closing

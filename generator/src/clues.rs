@@ -95,7 +95,7 @@ impl ClueClient {
                 .into_iter()
                 .filter(|clue| has_letters_or_digits(clue))
                 .filter_map(|clue| {
-                    let score = self.score(&answer, &clue)?;
+                    let score = self.score(answer, &clue)?;
                     Some((clue, score))
                 })
                 .collect::<Vec<_>>();
@@ -120,8 +120,8 @@ impl ClueClient {
                 println!("        candidate answers {answers:?}");
                 if answers.iter().any(|x| {
                     contains_subsequence(
-                        &*LetterString::from_str(x),
-                        &*LetterString::from_str(answer),
+                        &LetterString::from_str(x),
+                        &LetterString::from_str(answer),
                     )
                 }) {
                     println!("       Done! `{answer}` <= `{clue}`");

@@ -8,10 +8,10 @@ use rkyv::{Archive, Archived, CheckBytes, Serialize, check_archived_root};
 use safe_once_async::detached::{JoinTransparent, spawn_transparent};
 use safe_once_async::sync::AsyncLazyLock;
 use std::alloc::{AllocError, Allocator, Layout};
+use std::io;
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::ptr::NonNull;
-use std::{io, slice};
 
 pub struct MmapAllocator {
     // Keeps alive the mapping that the box's slice points into.
@@ -46,7 +46,7 @@ pub async fn mmap_bytes(filename: &Path) -> io::Result<Box<[u8], MmapAllocator>>
                 .map_err(error_with_path("map", filename))?;
             assert_eq!(mmap.len() as u64, len);
             Box::from_raw_in(
-                slice::from_raw_parts_mut(mmap.as_ptr() as *mut u8, mmap.len()),
+                std::ptr::slice_from_raw_parts_mut(mmap.as_ptr() as *mut u8, mmap.len()),
                 MmapAllocator { _mmap: Some(mmap) },
             )
         }
@@ -65,7 +65,7 @@ impl<T: Archive, A: Allocator> ArchivedOwned<T, A> {
         for<'a> T::Archived: CheckBytes<DefaultValidator<'a>>,
     {
         let r: *const _ =
-            check_archived_root::<T>(&*b).map_err(|e| anyhow::Error::msg(format!("{e:?}")))?;
+            check_archived_root::<T>(&b).map_err(|e| anyhow::Error::msg(format!("{e:?}")))?;
         Ok(ArchivedOwned { _bytes: b, r })
     }
 }
@@ -104,7 +104,7 @@ where
         }
     }
     pub async fn get_static(&'static self) -> anyhow::Result<&'static T::Archived> {
-        Ok(&*self.value.get().await.clone_error_static()?)
+        Ok(self.value.get().await.clone_error_static()?)
     }
     pub async fn set(&self, value: &T) -> io::Result<()> {
         write_path(

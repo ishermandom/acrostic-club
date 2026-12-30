@@ -293,10 +293,9 @@ pub async fn build_site() -> anyhow::Result<()> {
     if let Err(error) = fs::remove_dir_all(&site_folder)
         .await
         .map_err(error_with_path("remove", &site_folder))
+        && error.kind() != ErrorKind::NotFound
     {
-        if error.kind() != ErrorKind::NotFound {
-            return Err(error.into());
-        }
+        return Err(error.into());
     }
     copy_dir(&PACKAGE_PATH.join("player"), &site_folder).await?;
     create_link(

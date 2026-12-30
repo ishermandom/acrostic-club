@@ -1,5 +1,4 @@
 use std::fmt::{Debug, Display, Formatter};
-use std::iter;
 use std::iter::Step;
 use std::ops::{Add, Index, IndexMut, RangeInclusive, Sub};
 
@@ -35,11 +34,11 @@ impl Letter {
         }
     }
     pub fn to_char(&self) -> char {
-        (self.0 + 'A' as u8) as char
+        (self.0 + b'A') as char
     }
     pub fn from_index(x: usize) -> Option<Self> {
         if x < Self::LETTERS {
-            return Some(Letter(x as u8));
+            Some(Letter(x as u8))
         } else {
             None
         }
@@ -109,7 +108,7 @@ impl<V> LetterMap<V> {
         LetterMap(
             self.0
                 .into_iter()
-                .zip(other.0.into_iter())
+                .zip(other.0)
                 .collect::<ArrayVec<(V, V2), { Letter::LETTERS }>>()
                 .into_inner()
                 .ok()
@@ -127,7 +126,7 @@ impl<V> LetterMap<V> {
 impl LetterSet {
     pub fn from_str(w: &str) -> Self {
         let mut letters = LetterSet::new();
-        for c in any_ascii(&w).chars() {
+        for c in any_ascii(w).chars() {
             if let Ok(letter) =
                 Letter::new(c.try_into().expect("`any_ascii` should return only ASCII"))
             {
@@ -146,8 +145,7 @@ impl LetterSet {
         self.0.iter().map(|(_, x)| *x as usize).sum::<usize>()
     }
     pub fn multiset_iter<'a>(&'a self) -> impl 'a + Iterator<Item = Letter> + Clone {
-        self.iter()
-            .flat_map(|(l, c)| iter::repeat(l).take(c as usize))
+        self.iter().flat_map(|(l, c)| std::iter::repeat_n(l, c))
     }
     pub fn new() -> Self {
         LetterSet(LetterMap::new())
@@ -200,7 +198,6 @@ impl Debug for LetterSet {
         for (letter, x) in self.iter() {
             let c: isize = x
                 .try_into()
-                .ok()
                 .expect("a letter count should fit in an `isize`");
             for _ in 0..c.abs() {
                 if c < 0 {
