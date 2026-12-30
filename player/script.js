@@ -2,6 +2,14 @@
 // square beside it, so that a click on the line still moves the cursor.
 const GRID_LINE_WIDTH = 1;
 
+// The ways that the cursor can move within a grid.
+const Direction = Object.freeze({
+    LEFT: "left",
+    RIGHT: "right",
+    UP: "up",
+    DOWN: "down",
+});
+
 class CellValue {
     constructor(id, correct) {
         this.id = id;
@@ -115,19 +123,23 @@ class Grid {
     cellForValue(value) {
         return this.cells.find((cell) => cell.value === value);
     }
-    deltaCell(cell, delta) {
+    // Finds the next cell in a direction. Left and right follow the order of the letters, from row
+    // to row, while up and down stay in one column. All four wrap around at the end.
+    neighborCell(cell, direction) {
         var index = this.cells.findIndex((c2) => cell === c2);
         let puzzleWidth = window
             .getComputedStyle(this.nodeGrid)
             .gridTemplateColumns.split(" ").length;
-        if (delta === 1 || delta === -1) {
-            index = (index + delta + this.cells.length * 100) % this.cells.length;
-        } else if (delta === 2) {
+        if (direction === Direction.LEFT) {
+            index = (index - 1 + this.cells.length) % this.cells.length;
+        } else if (direction === Direction.RIGHT) {
+            index = (index + 1) % this.cells.length;
+        } else if (direction === Direction.DOWN) {
             index = index + puzzleWidth;
             if (index >= this.cells.length) {
                 index = index % puzzleWidth;
             }
-        } else if (delta === -2) {
+        } else if (direction === Direction.UP) {
             index = index - puzzleWidth;
             if (index < 0) {
                 while (index + puzzleWidth < this.cells.length) {
@@ -139,8 +151,8 @@ class Grid {
         console.assert(result);
         return result;
     }
-    deltaValue(value, delta) {
-        return this.deltaCell(this.cellForValue(value), delta).value;
+    neighborValue(value, direction) {
+        return this.neighborCell(this.cellForValue(value), direction).value;
     }
 }
 
@@ -370,16 +382,17 @@ class Puzzle {
         this.placeCursor(grid, value);
         this.scrollToCursor();
     }
-    deltaCursor(delta) {
+    stepCursor(direction) {
         const grid = this.selectedGrid;
         // Moving right from the last square selects the first one, but the page then draws the
         // cursor after the last.
-        const wrapsToStart = delta === 1 && this.selectedValue === grid.cells.at(-1).value;
-        const isUpOrDown = delta === 2 || delta === -2;
+        const wrapsToStart =
+            direction === Direction.RIGHT && this.selectedValue === grid.cells.at(-1).value;
+        const isUpOrDown = direction === Direction.UP || direction === Direction.DOWN;
         // When the cursor is drawn after the last square, Up and Down start from that square.
         const isFromLastSquare = isUpOrDown && this.isCursorAtEnd;
         const startValue = isFromLastSquare ? grid.cells.at(-1).value : this.selectedValue;
-        this.placeCursor(grid, grid.deltaValue(startValue, delta));
+        this.placeCursor(grid, grid.neighborValue(startValue, direction));
         this.isCursorAtEnd = wrapsToStart;
         this.scrollToCursor();
     }
@@ -429,27 +442,27 @@ class Puzzle {
             if (this.selectedValue.mutable) {
                 this.setGuess(event.key.toUpperCase(), this.pencil.checked ? "pencil" : "pen");
             }
-            this.deltaCursor(1);
+            this.stepCursor(Direction.RIGHT);
             this.saveToStorage();
             this.render();
         } else if (event.code === "ArrowLeft") {
             event.preventDefault();
-            this.deltaCursor(-1);
+            this.stepCursor(Direction.LEFT);
             this.render();
         } else if (event.code === "ArrowRight") {
             event.preventDefault();
-            this.deltaCursor(1);
+            this.stepCursor(Direction.RIGHT);
             this.render();
         } else if (event.code === "ArrowUp") {
             event.preventDefault();
             if (this.selectedGrid === this.quote) {
-                this.deltaCursor(-2);
+                this.stepCursor(Direction.UP);
                 this.render();
             }
         } else if (event.code === "ArrowDown") {
             event.preventDefault();
             if (this.selectedGrid === this.quote) {
-                this.deltaCursor(2);
+                this.stepCursor(Direction.DOWN);
                 this.render();
             }
         } else if (event.code === "Tab" || event.code === "Enter") {
@@ -467,7 +480,7 @@ class Puzzle {
             this.render();
         } else if (event.code === "Backspace") {
             event.preventDefault();
-            this.deltaCursor(-1);
+            this.stepCursor(Direction.LEFT);
             if (this.selectedValue.mutable) {
                 this.setGuess("", "");
             }
@@ -478,7 +491,7 @@ class Puzzle {
             if (this.selectedValue.mutable) {
                 this.setGuess("", "");
             }
-            this.deltaCursor(1);
+            this.stepCursor(Direction.RIGHT);
             this.saveToStorage();
             this.render();
         } else if (event.key === "`") {
