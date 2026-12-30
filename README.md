@@ -37,13 +37,15 @@ To run one ignored test, name its target and add the flag, as in
 
 ### Testing the player
 
-The tests in `player-tests/` solve a made-up puzzle in a real browser. They load
-the pages straight from `player/`, so there's no need to build the site first.
-They need [Node.js](https://nodejs.org) 20 or later, and the first run installs
-everything else: the Playwright test runner and the browser it uses, which is a
-download of about 100 MB.
+The fast tests include the ones in `player-tests/`, which solve a made-up puzzle
+in a real browser. They load the pages straight from `player/`, so there's no
+need to build the site first. They need [Node.js](https://nodejs.org) 20 or
+later, and the first run installs everything else: the Playwright test runner
+and the browser it uses, which is a download of about 100 MB.
 
-To run them, use `npm test` in `player-tests/`.
+To run only these tests, use `npm test` in `player-tests/`. To run all the other
+checks, without installing Playwright, use
+`./run_tests.sh --skip-browser-tests`.
 
 ## License
 
