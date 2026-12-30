@@ -73,7 +73,7 @@ fn cells_between_words(marks: &[Mark]) -> String {
 // Spells out a puzzle's source as its letters, one per answer, transliterated to ASCII:
 // "Émile Zola" gives "EMILEZOLA".
 pub fn source_to_letters(source: &str) -> String {
-    LetterString::from_str(source)
+    LetterString::from_text(source)
         .iter()
         .map(|letter| letter.to_char())
         .collect()

@@ -61,9 +61,9 @@ struct Pairing {
 // BUTTER fit the quote letters `"AB LU MT OT NE DR"`, but not `"ALMONDS"`.
 pub fn place_letters(answers: &[&str], quote_letters: &str) -> anyhow::Result<Placement> {
     let answer_total = answers.iter().fold(LetterSet::new(), |total, answer| {
-        total + LetterSet::from_str(answer)
+        total + LetterSet::from_text(answer)
     });
-    let quote_total = LetterSet::from_str(quote_letters);
+    let quote_total = LetterSet::from_text(quote_letters);
     if answer_total != quote_total {
         // The solver would find no placement either, but comparing the totals says which letters
         // differ.

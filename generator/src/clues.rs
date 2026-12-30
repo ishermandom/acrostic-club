@@ -39,8 +39,8 @@ impl ClueClient {
         if self.giveaway_check.gives_away(word, clue) {
             return None;
         }
-        let word_letters = LetterString::from_str(word);
-        let clue_letters = LetterString::from_str(clue);
+        let word_letters = LetterString::from_text(word);
+        let clue_letters = LetterString::from_text(clue);
         Some(
             -(NotNan::new(longest_subsequence(&word_letters, &clue_letters) as f64)
                 .expect("a length should never be NaN")),
@@ -120,8 +120,8 @@ impl ClueClient {
                 println!("        candidate answers {answers:?}");
                 if answers.iter().any(|x| {
                     contains_subsequence(
-                        &LetterString::from_str(x),
-                        &LetterString::from_str(answer),
+                        &LetterString::from_text(x),
+                        &LetterString::from_text(answer),
                     )
                 }) {
                     println!("       Done! `{answer}` <= `{clue}`");
@@ -129,7 +129,7 @@ impl ClueClient {
                 }
             }
         }
-        let xd_entries = self.clue_db.lookup(&LetterString::from_str(answer));
+        let xd_entries = self.clue_db.lookup(&LetterString::from_text(answer));
         if let Some(entry) = xd_entries
             .iter()
             .find(|entry| has_letters_or_digits(&entry.clue))

@@ -12,7 +12,7 @@ fn a_flat_trie_builds_from_three_words() {
 
     let trie: Box<FlatTrie<&str>> = words
         .into_iter()
-        .map(|word| (LetterSet::from_str(word), word))
+        .map(|word| (LetterSet::from_text(word), word))
         .collect();
 
     let trie_entries = trie.as_slice();
@@ -24,7 +24,7 @@ fn a_flat_trie_builds_from_three_words() {
 fn build_word_trie(words: &[&'static str]) -> Box<FlatTrie<&'static str>> {
     words
         .iter()
-        .map(|word| (LetterSet::from_str(word), *word))
+        .map(|word| (LetterSet::from_text(word), *word))
         .collect()
 }
 
@@ -35,7 +35,7 @@ fn search_subsets_with_min_length(
     min_length: usize,
 ) -> Vec<&'static str> {
     let mut found = vec![];
-    trie.search_subsets_with_min_length(LetterSet::from_str(superset), min_length, &mut found);
+    trie.search_subsets_with_min_length(LetterSet::from_text(superset), min_length, &mut found);
     found.sort();
     found
 }
@@ -82,7 +82,7 @@ fn search_largest_subset(
     max_length: usize,
 ) -> Vec<&'static str> {
     let mut found = vec![];
-    trie.search_largest_subset(LetterSet::from_str(superset), max_length, &mut found);
+    trie.search_largest_subset(LetterSet::from_text(superset), max_length, &mut found);
     found.sort();
     found
 }
@@ -103,7 +103,7 @@ fn search_largest_subset_skips_keys_longer_than_the_maximum() {
 
 // Returns every value `trie` holds, in trie order.
 fn list_values(trie: &FlatTrie<LetterSet>) -> Vec<LetterSet> {
-    let every_letter = LetterSet::from_str(&"abcdefghijklmnopqrstuvwxyz".repeat(10));
+    let every_letter = LetterSet::from_text(&"abcdefghijklmnopqrstuvwxyz".repeat(10));
     let mut found = vec![];
     trie.search_subsets_with_min_length(every_letter, 0, &mut found);
     found
@@ -118,7 +118,7 @@ fn letter(byte: u8) -> Letter {
 fn make_words(words: &[&str]) -> Vec<(Letter, LetterSet)> {
     words
         .iter()
-        .map(|word| (letter(word.as_bytes()[0]), LetterSet::from_str(word)))
+        .map(|word| (letter(word.as_bytes()[0]), LetterSet::from_text(word)))
         .collect()
 }
 
@@ -129,11 +129,11 @@ fn tries_keep_long_words_under_their_first_letter() {
     // "lest" holds only four letters, too few for the tries.
     assert_eq!(
         list_values(&tries[letter(b'l')]),
-        [LetterSet::from_str("letters")]
+        [LetterSet::from_text("letters")]
     );
     assert_eq!(
         list_values(&tries[letter(b'a')]),
-        [LetterSet::from_str("average")]
+        [LetterSet::from_text("average")]
     );
 }
 
@@ -143,7 +143,7 @@ fn tries_keep_one_of_two_anagrams_with_the_same_first_letter() {
 
     assert_eq!(
         list_values(&tries[letter(b'a')]),
-        [LetterSet::from_str("abroad")]
+        [LetterSet::from_text("abroad")]
     );
 }
 
@@ -153,11 +153,11 @@ fn tries_keep_both_of_two_anagrams_with_different_first_letters() {
 
     assert_eq!(
         list_values(&tries[letter(b'l')]),
-        [LetterSet::from_str("listen")]
+        [LetterSet::from_text("listen")]
     );
     assert_eq!(
         list_values(&tries[letter(b's')]),
-        [LetterSet::from_str("silent")]
+        [LetterSet::from_text("silent")]
     );
 }
 
@@ -185,5 +185,5 @@ fn a_skipped_word_leaves_its_slot_under_the_cap_to_a_later_word() {
 
     // "aboard" is skipped as an anagram of "abroad", so the slot it would take goes to "average".
     let a_values = list_values(&tries[letter(b'a')]);
-    assert!(a_values.contains(&LetterSet::from_str("average")));
+    assert!(a_values.contains(&LetterSet::from_text("average")));
 }

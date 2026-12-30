@@ -20,7 +20,7 @@ pub struct Grapheme {
 pub struct GraphemeString(Vec<Grapheme>);
 
 impl GraphemeString {
-    pub fn from_str(x: &str) -> Self {
+    pub fn from_text(x: &str) -> Self {
         let mut result = vec![];
         for grapheme in x.graphemes(true) {
             let mut letters = vec![];
@@ -75,8 +75,8 @@ impl LetterString {
     pub fn from_graphemes(g: &GraphemeString) -> Self {
         LetterString(g.letters().collect())
     }
-    pub fn from_str(x: &str) -> Self {
-        LetterString::from_graphemes(&GraphemeString::from_str(x))
+    pub fn from_text(x: &str) -> Self {
+        LetterString::from_graphemes(&GraphemeString::from_text(x))
     }
 }
 

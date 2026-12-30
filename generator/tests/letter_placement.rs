@@ -71,7 +71,7 @@ fn each_letter_counts_its_most_copies_in_one_quote_word() {
     // three, and every other letter counts one.
     let most_copies = most_copies_in_one_word("FUZZ-Z ZEN");
 
-    assert_eq!(most_copies, LetterSet::from_str("FUZZEN"));
+    assert_eq!(most_copies, LetterSet::from_text("FUZZEN"));
 }
 
 #[test]

@@ -146,7 +146,7 @@ impl AnswerLexicon {
             let first_letter = Letter::new(word.as_bytes()[0])
                 .expect("a lexicon word should start with a lowercase letter");
             words.push(AnswerWord {
-                letters: LetterSet::from_str(&word),
+                letters: LetterSet::from_text(&word),
                 first_letter,
                 is_inflected: counts_as_inflected(morphology),
                 is_name: entry.is_name(),

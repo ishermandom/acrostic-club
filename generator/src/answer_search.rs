@@ -272,7 +272,7 @@ impl PuzzleConstraints {
             .collect::<anyhow::Result<Vec<Letter>>>()?;
         Ok(Self {
             source_counts: source.iter().copied().collect(),
-            quote_counts: LetterSet::from_str(&text.quote_letters),
+            quote_counts: LetterSet::from_text(&text.quote_letters),
             most_copies_in_one_word: most_copies_in_one_word(&text.quote_letters),
             rating_targets: RatingTargets::draw(puzzle_number, source.len()),
             source,

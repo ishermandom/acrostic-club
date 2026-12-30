@@ -18,7 +18,7 @@ async fn ten_thousand_trie_table_searches_finish() -> anyhow::Result<()> {
         Letter::new(b'e').expect("e should be an ASCII letter"),
         Letter::new(b'i').expect("i should be an ASCII letter"),
     );
-    let letters = LetterSet::from_str("AEEEEEEEEEEEGIIKKKKLLLNNNOPPTTTWWWW");
+    let letters = LetterSet::from_text("AEEEEEEEEEEEGIIKKKKLLLNNNOPPTTTWWWW");
     FLAT_TRIE_TABLE.get().await.clone_error()?;
 
     let start = Instant::now();

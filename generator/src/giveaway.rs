@@ -43,8 +43,8 @@ impl GiveawayCheck {
 
 // Whether the answer's letters appear in a row in the clue, ignoring spaces and punctuation.
 fn is_spelled_out(answer: &str, clue: &str) -> bool {
-    let answer_letters = LetterString::from_str(answer);
-    LetterString::from_str(clue)
+    let answer_letters = LetterString::from_text(answer);
+    LetterString::from_text(clue)
         .windows(answer_letters.len())
         .any(|letters| letters == &*answer_letters)
 }

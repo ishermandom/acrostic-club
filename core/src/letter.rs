@@ -118,7 +118,7 @@ impl<V> LetterMap<V> {
 }
 
 impl LetterSet {
-    pub fn from_str(w: &str) -> Self {
+    pub fn from_text(w: &str) -> Self {
         let mut letters = LetterSet::new();
         for c in any_ascii(w).chars() {
             if let Ok(letter) =

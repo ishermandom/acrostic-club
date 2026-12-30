@@ -8,7 +8,7 @@ use acrostic_generator::trie_table::{self, WordPair};
 fn build_letter_trie(words: &[&str]) -> Box<FlatTrie<LetterSet>> {
     words
         .iter()
-        .map(|word| (LetterSet::from_str(word), LetterSet::from_str(word)))
+        .map(|word| (LetterSet::from_text(word), LetterSet::from_text(word)))
         .collect()
 }
 
@@ -23,7 +23,7 @@ fn search_word_pairs(
     trie_table::search_word_pairs(
         &build_letter_trie(first_words),
         &build_letter_trie(second_words),
-        LetterSet::from_str(available_letters),
+        LetterSet::from_text(available_letters),
         min_length,
         &mut found,
     );
@@ -34,8 +34,8 @@ fn search_word_pairs(
 // Returns the letters of a pair of words, in the form the search returns them.
 fn letter_pair(first_word: &str, second_word: &str) -> WordPair {
     (
-        LetterSet::from_str(first_word),
-        LetterSet::from_str(second_word),
+        LetterSet::from_text(first_word),
+        LetterSet::from_text(second_word),
     )
 }
 

@@ -139,7 +139,7 @@ impl Mark {
 // outside the Latin script, such as `ж`; or a symbol that would be spelled out as letters, such as
 // `❤`, which `any_ascii` writes as "heart".
 pub fn split_into_runs(quote: &str) -> io::Result<Vec<Run>> {
-    let graphemes = GraphemeString::from_str(quote);
+    let graphemes = GraphemeString::from_text(quote);
     check_letters_are_latin(&graphemes)
         .and_then(|()| quote_to_runs(&graphemes))
         .map_err(|problem| {

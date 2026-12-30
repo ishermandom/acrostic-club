@@ -45,7 +45,7 @@ impl ClueDb {
                 clue: clue.to_string(),
             };
             lookup
-                .entry(LetterString::from_str(&entry.answer))
+                .entry(LetterString::from_text(&entry.answer))
                 .or_default()
                 .push(entry);
         }
