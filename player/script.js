@@ -121,7 +121,7 @@ class Grid {
             index = (index + delta + this.cells.length * 100) % this.cells.length;
         } else if (delta === 2) {
             index = index + puzzleWidth;
-            if (index > this.cells.length) {
+            if (index >= this.cells.length) {
                 index = index % puzzleWidth;
             }
         } else if (delta === -2) {
