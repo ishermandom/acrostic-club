@@ -20,9 +20,10 @@
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
 // out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
 // possible, the chosen answers must at least naively leave room to spread each quote word's copies
-// of a letter. When the chosen answers' letters crowd anyway, the search is retried.
+// of a letter. When the letters crowd anyway after the swaps, the search undoes the last swaps, as
+// far back as it takes for the letters to spread.
 
-use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::fmt;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -39,7 +40,7 @@ use crate::answer_scores::score_answer;
 use crate::answer_swaps::swap_answers;
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
 use crate::integer_program::{SolveLimits, SolveOutcome};
-use crate::letter_placement::{most_copies_in_one_word, place_letters};
+use crate::letter_placement::{most_copies_in_one_word, place_first_that_spreads};
 use crate::puzzle::{Clue, Puzzle};
 use crate::quota::{AnswerKind, Quota};
 use crate::subset_problem::SubsetProblem;
@@ -62,10 +63,6 @@ const SEARCH_ALLOWANCE: i32 = 100_000;
 // solve: at the slowest pace seen, 0.12 seconds per node, a solve that used its whole allowance
 // would take about 3.3 hours.
 const STUCK_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
-
-// How many more times the solver may choose answers when the letters crowd after the swaps. In
-// trials, every one of about 900 puzzles ended with its letters spread.
-const PLACEMENT_RETRIES: usize = 3;
 
 // The most inflected forms, such as plurals and past tenses, that one puzzle's answers may hold.
 // Inflected forms use up common letters but are a bit dull as answers. The New York Times'
@@ -454,9 +451,11 @@ impl AnswerSearch {
 }
 
 // Has the solver choose answers among `candidates` at `step`, then swaps those answers for ones
-// that score higher in `scores`. When the letters crowd after the swaps, the solver chooses
-// different answers, up to `PLACEMENT_RETRIES` times. Returns the least crowded answers after
-// swaps, or `None` when no answers exist at the step.
+// that score higher in `scores`. Returns `None` when no answers exist at the step.
+//
+// At best, the quotas leave room to spread the letters, which doesn't always mean that the letters
+// can spread. So this takes the highest-scoring answers along the way whose letters do spread, or
+// if none do, the least crowded.
 fn choose_at_step(
     constraints: &PuzzleConstraints,
     text: &PuzzleText,
@@ -466,55 +465,30 @@ fn choose_at_step(
     puzzle_number: usize,
 ) -> anyhow::Result<Option<AnswerChoice>> {
     let quotas = list_quotas(constraints, step);
-    // The answer sets that the solver has already chosen, whose letters crowded after the swaps.
-    let mut excluded_sets: Vec<HashSet<&str>> = vec![];
-    // The answers placed with the fewest crowded letters so far, kept for when no retry finds
-    // answers that spread.
-    let mut least_crowded: Option<AnswerChoice> = None;
-    loop {
-        let solver_answers = match solve_for_answers(
-            constraints,
-            &quotas,
-            candidates,
-            &excluded_sets,
-        )? {
-            SolveOutcome::Found(indices) => indices,
-            // The allowance stops only a solve that has gone wrong, so the search reports it rather
-            // than keeping or trying other answers.
-            SolveOutcome::SearchRanOut => bail!(
-                "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
-                 source {:?} among {} candidates, at the step with {step}",
-                text.source_letters,
-                candidates.len()
-            ),
-            // After a solve that finds no answers, the search keeps the least crowded answers so
-            // far, or moves on to the next step when it has none.
-            SolveOutcome::NoneExist => break,
-        };
-        let answers = swap_answers(&solver_answers, candidates, scores, &quotas, puzzle_number);
-        let choice = place_answers(
-            &answers,
-            candidates,
-            &constraints.source,
-            &text.quote_letters,
-            step.count_range,
-        )?;
-        let is_spread = choice.crowded_letter_count == 0;
-        let is_least_crowded = least_crowded
-            .as_ref()
-            .is_none_or(|least| choice.crowded_letter_count < least.crowded_letter_count);
-        if is_least_crowded {
-            least_crowded = Some(choice);
-        }
-        if is_spread || excluded_sets.len() == PLACEMENT_RETRIES {
-            break;
-        }
-        let solver_spellings = solver_answers
-            .iter()
-            .map(|&index| candidates[index].spelling.as_str());
-        excluded_sets.push(solver_spellings.collect());
-    }
-    Ok(least_crowded)
+    let solver_answers = match solve_for_answers(constraints, &quotas, candidates)? {
+        SolveOutcome::Found(indices) => indices,
+        SolveOutcome::NoneExist => return Ok(None),
+        // The allowance stops only a solve that has gone wrong, so the search reports it rather
+        // than trying the next step.
+        SolveOutcome::SearchRanOut => bail!(
+            "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
+             source {:?} among {} candidates, at the step with {step}",
+            text.source_letters,
+            candidates.len()
+        ),
+    };
+    // The sets of answers along the way, from the highest score to the lowest.
+    let answer_sets = swap_answers(&solver_answers, candidates, scores, &quotas, puzzle_number)
+        .iter()
+        .rev()
+        .map(|answers| order_by_source(answers, candidates, &constraints.source))
+        .collect::<anyhow::Result<Vec<Vec<String>>>>()?;
+    let (answers, placement) = place_first_that_spreads(answer_sets, &text.quote_letters)?;
+    Ok(Some(AnswerChoice {
+        answers: answers.into_iter().zip(placement.indices).collect(),
+        count_range: step.count_range,
+        crowded_letter_count: placement.crowded_letter_count,
+    }))
 }
 
 // The quotas that a puzzle's answers must meet at `step`, which both the solver and the swaps keep
@@ -588,13 +562,12 @@ fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> 
     quotas
 }
 
-// Has the solver choose answers among `candidates` that meet `quotas`, ruling out the answer sets
-// in `excluded_sets`. Finds the answers' indices in `candidates`.
+// Has the solver choose answers among `candidates` that meet `quotas`. Finds the answers' indices
+// in `candidates`.
 fn solve_for_answers(
     constraints: &PuzzleConstraints,
     quotas: &[Quota],
     candidates: &[&LexiconEntry],
-    excluded_sets: &[HashSet<&str>],
 ) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
     let mut problem = SubsetProblem::new(candidates.iter().copied());
 
@@ -618,39 +591,9 @@ fn solve_for_answers(
     // No two answers share a root. In a trial, adding the rule for a root only once the answers
     // repeated it was slower overall, since half the puzzles then needed extra solves.
     problem.require_at_most_one_per_group(|entry| &entry.roots);
-
-    // Each excluded set loses at least one of its answers.
-    for set in excluded_sets {
-        problem.require_count(AtMost(set.len() - 1), |entry| {
-            set.contains(entry.spelling.as_str())
-        });
-    }
     problem.solve_within(SolveLimits {
         node_limit: SEARCH_ALLOWANCE,
         time_limit: STUCK_LIMIT,
-    })
-}
-
-// Orders the answers that `chosen` picks from `candidates` to follow the source's letters, and
-// places their letters in `quote_letters`. `chosen` holds indices into `candidates`, and
-// `count_range` is the range at which the search chose them.
-fn place_answers(
-    chosen: &[usize],
-    candidates: &[&LexiconEntry],
-    source: &[Letter],
-    quote_letters: &str,
-    count_range: CountRange,
-) -> anyhow::Result<AnswerChoice> {
-    let answers = order_by_source(chosen, candidates, source)?;
-    let answer_letters: Vec<String> = answers.iter().map(|answer| letters_of(answer)).collect();
-    let placement = place_letters(
-        &answer_letters.iter().map(String::as_str).collect_vec(),
-        quote_letters,
-    )?;
-    Ok(AnswerChoice {
-        answers: answers.into_iter().zip(placement.indices).collect(),
-        count_range,
-        crowded_letter_count: placement.crowded_letter_count,
     })
 }
 

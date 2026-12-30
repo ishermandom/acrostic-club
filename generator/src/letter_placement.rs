@@ -15,7 +15,9 @@ use std::collections::BTreeMap;
 
 use acrostic_core::letter::{Letter, LetterSet};
 use anyhow::{Context, bail};
+use itertools::Itertools;
 
+use crate::answer_lexicon::letters_of;
 use crate::integer_program::Bound::{Between, Exactly};
 use crate::integer_program::{IntegerProgram, Variable};
 
@@ -52,6 +54,31 @@ struct Pairing {
     cell: usize,
     // The variable for whether the answer letter fills the cell: 1 if so, 0 if not.
     is_chosen: Variable,
+}
+
+// Places the letters of the first of `answer_sets` whose letters can spread. When none can, places
+// those of the set that crowds the fewest. Returns the set along with its placement. Each set lists
+// its answers as the lexicon spells them, as in `["ice cream", "rhythm"]`.
+pub fn place_first_that_spreads(
+    answer_sets: Vec<Vec<String>>,
+    quote_letters: &str,
+) -> anyhow::Result<(Vec<String>, Placement)> {
+    let mut crowded_sets = vec![];
+    for answers in answer_sets {
+        let answer_letters: Vec<String> = answers.iter().map(|answer| letters_of(answer)).collect();
+        let placement = place_letters(
+            &answer_letters.iter().map(String::as_str).collect_vec(),
+            quote_letters,
+        )?;
+        if placement.crowded_letter_count == 0 {
+            return Ok((answers, placement));
+        }
+        crowded_sets.push((answers, placement));
+    }
+    crowded_sets
+        .into_iter()
+        .min_by_key(|(_, placement)| placement.crowded_letter_count)
+        .context("there are no answers to place")
 }
 
 // Places the letters of `answers` into the cells of `quote_letters`, spreading each answer across

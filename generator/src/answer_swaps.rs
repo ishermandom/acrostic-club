@@ -41,18 +41,22 @@ struct Pair {
     candidates: [usize; 2],
 }
 
-// Swaps the answers in `chosen` for higher-scoring ones. Both `chosen` and the result hold indices
-// into `candidates`, and `scores` holds each candidate's score. The answers in `chosen` must meet
-// `quotas` and share no root, and the swaps keep to the same rules. `puzzle_number` seeds the
-// random draws.
+// Swaps the answers in `chosen` for higher-scoring ones. Returns every set of answers along the
+// way, starting with `chosen` itself. Each set scores higher than the one before, so the last
+// scores highest.
+//
+// The sets hold indices into `candidates`, and `scores` holds each candidate's score. The answers
+// in `chosen` must meet `quotas` and share no root, and the swaps keep to the same rules.
+// `puzzle_number` seeds the random draws.
 pub fn swap_answers(
     chosen: &[usize],
     candidates: &[&LexiconEntry],
     scores: &[f64],
     quotas: &[Quota],
     puzzle_number: usize,
-) -> Vec<usize> {
+) -> Vec<Vec<usize>> {
     let mut answers = chosen.to_vec();
+    let mut answer_sets = vec![chosen.to_vec()];
     // The candidates that start with each letter, from the highest score to the lowest. Ties go to
     // the first in the list, so that the order never varies.
     let mut ranked_by_first_letter = LetterMap::<Vec<usize>>::new();
@@ -82,12 +86,12 @@ pub fn swap_answers(
         );
         if let Some(incoming) = incoming {
             answers[..4].copy_from_slice(&incoming);
+            // The shuffles leave the answers in a random order. Record them in the candidates'
+            // order, as the solver returns them.
+            answer_sets.push(answers.iter().copied().sorted().collect());
         }
     }
-    // The shuffles leave the answers in a random order. Put them back in the candidates' order, as
-    // the solver returns them.
-    answers.sort();
-    answers
+    answer_sets
 }
 
 // The highest-scoring four candidates that can replace `outgoing` in a puzzle that keeps the

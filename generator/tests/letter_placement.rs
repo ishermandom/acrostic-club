@@ -4,7 +4,9 @@
 use std::collections::HashSet;
 
 use acrostic_core::letter::LetterSet;
-use acrostic_generator::letter_placement::{most_copies_in_one_word, place_letters};
+use acrostic_generator::letter_placement::{
+    most_copies_in_one_word, place_first_that_spreads, place_letters,
+};
 
 // The index of the quote word that holds each cell of `quote_letters`.
 fn word_of_each_cell(quote_letters: &str) -> Vec<usize> {
@@ -63,6 +65,34 @@ fn a_quote_word_that_one_answer_must_crowd_is_counted() {
         place_letters(&["fuzz", "ed"], "FUZZED").expect("the letters should be placeable");
 
     assert_eq!(placement.crowded_letter_count, 4);
+}
+
+#[test]
+fn the_first_answers_that_spread_are_placed() {
+    // AB puts both of its letters into one quote word. The other two sets spread theirs.
+    let answer_sets = [["ab", "cdef"], ["ade", "cbf"], ["adf", "cbe"]]
+        .map(|answers| answers.map(str::to_string).to_vec())
+        .to_vec();
+
+    let (answers, placement) =
+        place_first_that_spreads(answer_sets, "AB CD EF").expect("the letters should be placeable");
+
+    assert_eq!(answers, ["ade", "cbf"]);
+    assert_eq!(placement.crowded_letter_count, 0);
+}
+
+#[test]
+fn the_least_crowded_answers_are_placed_when_none_spread() {
+    // AB crowds one letter and CDEF two. AE spreads its letters, and CBDF crowds one.
+    let answer_sets = [["ab", "cdef"], ["ae", "cbdf"]]
+        .map(|answers| answers.map(str::to_string).to_vec())
+        .to_vec();
+
+    let (answers, placement) =
+        place_first_that_spreads(answer_sets, "AB CD EF").expect("the letters should be placeable");
+
+    assert_eq!(answers, ["ae", "cbdf"]);
+    assert_eq!(placement.crowded_letter_count, 1);
 }
 
 #[test]

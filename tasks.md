@@ -67,16 +67,11 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       one thread, so the answers stage keeps only one core busy.
 - [ ] **Cap the solves that one puzzle may take** — once the answer search gains
       its other planned steps, such as relaxed familiarity floors, rethink its
-      steps and retries together under a reasonable cap on each puzzle's total.
-  - Note: one puzzle can now take 32 solves: 8 steps, with or without room to
-    spread at each of 4 count ranges, each solving up to 4 times.
+      steps together under a reasonable cap on each puzzle's total.
+  - Note: one puzzle can now take 8 solves, with or without room to spread at
+    each of 4 count ranges.
   - Note: a quote whose words hold no letter twice repeats the same problems in
     its steps without room to spread.
-  - Open question: do the retries for crowded letters (`excluded_sets` in
-    `answer_search.rs`) still earn their solves? With room to spread required, 2
-    of the repository's 225 puzzles needed a retry, and both spread on the
-    first. That was before the swaps, which can crowd letters that the solver's
-    answers spread.
 - [ ] **Make the chat stage's xd fallback independent of row order** — when none
       of phi4's clues pass, `create_clue` takes the answer's first clue in
       `build/xd/clues.tsv`, so the pick depends on the file's row order. The

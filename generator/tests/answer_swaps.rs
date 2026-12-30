@@ -51,10 +51,13 @@ fn swap_first(
     let chosen: Vec<usize> = (0..answer_count).collect();
     let entries: Vec<&LexiconEntry> = candidates.iter().map(|(entry, _)| entry).collect();
     let scores: Vec<f64> = candidates.iter().map(|&(_, score)| score).collect();
-    let answers = swap_answers(&chosen, &entries, &scores, quotas, PUZZLE_NUMBER);
-    answers
-        .into_iter()
-        .map(|index| entries[index].spelling.clone())
+    let answer_sets = swap_answers(&chosen, &entries, &scores, quotas, PUZZLE_NUMBER);
+    let final_answers = answer_sets
+        .last()
+        .expect("the starting answers should always be returned");
+    final_answers
+        .iter()
+        .map(|&index| entries[index].spelling.clone())
         .collect()
 }
 
@@ -215,7 +218,26 @@ fn a_puzzle_of_fewer_than_four_answers_keeps_them() {
     ];
     let candidates: Vec<&LexiconEntry> = entries.iter().collect();
 
-    let answers = swap_answers(&[0, 1], &candidates, &[0.0, 0.0, 1.0], &[], PUZZLE_NUMBER);
+    let answer_sets = swap_answers(&[0, 1], &candidates, &[0.0, 0.0, 1.0], &[], PUZZLE_NUMBER);
 
-    assert_eq!(answers, [0, 1]);
+    assert_eq!(answer_sets, [[0, 1]]);
+}
+
+#[test]
+fn the_swaps_return_every_set_of_answers_along_the_way() {
+    // ALTER can replace ALERT, and FORDJ can replace FJORD, each raising the score by 1. The random
+    // draws decide which comes first, and puzzle 1's bring in FORDJ.
+    let entries = [
+        "alert", "binge", "coast", "dusty", "empty", "fjord", "gravy", "hippo", "alter", "fordj",
+    ]
+    .map(make_candidate);
+    let candidates: Vec<&LexiconEntry> = entries.iter().collect();
+    let scores = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0];
+
+    let answer_sets = swap_answers(&[0, 1, 2, 3, 4, 5, 6, 7], &candidates, &scores, &[], 1);
+
+    let scoring_0 = vec![0, 1, 2, 3, 4, 5, 6, 7];
+    let scoring_1 = vec![0, 1, 2, 3, 4, 6, 7, 9];
+    let scoring_2 = vec![1, 2, 3, 4, 6, 7, 8, 9];
+    assert_eq!(answer_sets, [scoring_0, scoring_1, scoring_2]);
 }
