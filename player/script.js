@@ -21,7 +21,7 @@ class Cell {
         this.nodeCell.appendChild(this.nodeCursor);
         this.value = value;
     }
-    render(isGridSelected, selectedValue) {
+    render(isGridSelected, highlightedValue) {
         this.nodeCell.className = "entry-cell ";
 
         if (this.value.guess === " ") {
@@ -40,7 +40,7 @@ class Cell {
 
         this.nodeCursor.className = "cursor ";
         if (isGridSelected) {
-            if (selectedValue === this.value) {
+            if (highlightedValue === this.value) {
                 this.nodeCursor.className += "cursor-both ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-both ";
@@ -52,7 +52,7 @@ class Cell {
                 }
             }
         } else {
-            if (selectedValue === this.value) {
+            if (highlightedValue === this.value) {
                 this.nodeCursor.className += "cursor-cell ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-cell ";
@@ -91,8 +91,7 @@ class Grid {
                     e.clientX >= rect.left - CELL_SIZE &&
                     e.clientX < right - CELL_SIZE
                 ) {
-                    puzzle.selectedValue = cell.value;
-                    puzzle.selectedGrid = grid;
+                    puzzle.placeCursor(grid, cell.value);
                     puzzle.render();
                     return;
                 }
@@ -105,9 +104,9 @@ class Grid {
         this.nodeGrid.appendChild(cell.nodeCell);
         this.cells.push(cell);
     }
-    render(selectedGrid, selectedValue) {
+    render(selectedGrid, highlightedValue) {
         for (const cell of this.cells) {
-            cell.render(selectedGrid === this, selectedValue);
+            cell.render(selectedGrid === this, highlightedValue);
         }
     }
     cellForValue(value) {
@@ -272,8 +271,7 @@ class Puzzle {
             this.clues[index] = grid;
             this.grids.push(grid);
         }
-        this.selectedGrid = this.quote;
-        this.selectedValue = this.quote.cells[0].value;
+        this.placeCursor(this.quote, this.quote.cells[0].value);
         this.url = url;
     }
     loadFromStorage() {
@@ -324,12 +322,18 @@ class Puzzle {
         );
     }
     render() {
-        this.quote.render(this.selectedGrid, this.selectedValue);
-        this.source.render(this.selectedGrid, this.selectedValue);
+        // After its grid's last square, the cursor has no square ahead of it to highlight. The next
+        // letter's clue is still highlighted, below.
+        const highlightedValue = this.isCursorAtEnd ? null : this.selectedValue;
+        this.quote.render(this.selectedGrid, highlightedValue);
+        this.source.render(this.selectedGrid, highlightedValue);
         for (var clue of this.clues) {
-            clue.render(this.selectedGrid, this.selectedValue);
+            clue.render(this.selectedGrid, highlightedValue);
             const hasSelectedLetter = clue.cellForValue(this.selectedValue) !== undefined;
             clue.nodeClue.classList.toggle("is-current", hasSelectedLetter);
+        }
+        if (this.isCursorAtEnd) {
+            this.selectedGrid.cells.at(-1).nodeCursor.className = "cursor cursor-end";
         }
         const wasHidden = this.solution.hidden;
         this.solution.hidden = !this.isSolved();
@@ -347,16 +351,37 @@ class Puzzle {
     isSolved() {
         return this.quote.cells.every((cell) => cell.value.guess === cell.value.correct);
     }
+    // Puts the cursor before a square of a grid, leaving the page where it is.
+    placeCursor(grid, value) {
+        // The grid that the cursor is in.
+        this.selectedGrid = grid;
+        // The value of the square that the next letter goes in.
+        this.selectedValue = value;
+        // Whether the cursor is drawn after the grid's last square, as it is once the solver types
+        // an answer's last letter. The next letter then goes in the first square, so
+        // `selectedValue` is that square's value.
+        this.isCursorAtEnd = false;
+    }
     // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
     moveCursor(grid, value) {
-        this.selectedGrid = grid;
-        this.selectedValue = value;
-        // An answer's square needs its clue in view too. The quotation and source have no clues.
-        const target = grid.nodeClue ?? grid.cellForValue(value).nodeCell;
-        target.scrollIntoView({ block: "nearest" });
+        this.placeCursor(grid, value);
+        this.scrollToCursor();
     }
     deltaCursor(delta) {
-        this.moveCursor(this.selectedGrid, this.selectedGrid.deltaValue(this.selectedValue, delta));
+        const grid = this.selectedGrid;
+        // Moving right from the last square selects the first one, but the page then draws the
+        // cursor after the last.
+        const wrapsToStart = delta === 1 && this.selectedValue === grid.cells.at(-1).value;
+        this.placeCursor(grid, grid.deltaValue(this.selectedValue, delta));
+        this.isCursorAtEnd = wrapsToStart;
+        this.scrollToCursor();
+    }
+    scrollToCursor() {
+        const grid = this.selectedGrid;
+        const cell = this.isCursorAtEnd ? grid.cells.at(-1) : grid.cellForValue(this.selectedValue);
+        // An answer's square needs its clue in view too. The quotation and source have no clues.
+        const target = grid.nodeClue ?? cell.nodeCell;
+        target.scrollIntoView({ block: "nearest" });
     }
     setGuess(guess, marker) {
         var time = Date.now();

@@ -180,8 +180,15 @@
     left: -5px;
 }
 
-.cursor-both {
+.cursor-both,
+.cursor-end {
     background: var(--cursor);
+}
+
+/* On a square's right edge, rather than its left one. */
+.cursor-end {
+    left: auto;
+    right: -5px;
 }
 
 .cursor-cell {
