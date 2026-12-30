@@ -21,7 +21,7 @@ class Cell {
         this.nodeCell.appendChild(this.nodeCursor);
         this.value = value;
     }
-    render(selectedGrid, selectedValue) {
+    render(isGridSelected, selectedValue) {
         this.nodeCell.className = "entry-cell ";
 
         if (this.value.guess === " ") {
@@ -39,7 +39,7 @@ class Cell {
         }
 
         this.nodeCursor.className = "cursor ";
-        if (selectedGrid) {
+        if (isGridSelected) {
             if (selectedValue === this.value) {
                 this.nodeCursor.className += "cursor-both ";
                 if (this.value.mutable) {
@@ -91,8 +91,8 @@ class Grid {
                     e.clientX >= rect.left - CELL_SIZE &&
                     e.clientX < right - CELL_SIZE
                 ) {
-                    puzzle.cursorValue = cell.value;
-                    puzzle.cursorGrid = grid;
+                    puzzle.selectedValue = cell.value;
+                    puzzle.selectedGrid = grid;
                     puzzle.render();
                     return;
                 }
@@ -272,8 +272,8 @@ class Puzzle {
             this.clues[index] = grid;
             this.grids.push(grid);
         }
-        this.cursorGrid = this.quote;
-        this.cursorValue = this.quote.cells[0].value;
+        this.selectedGrid = this.quote;
+        this.selectedValue = this.quote.cells[0].value;
         this.url = url;
     }
     loadFromStorage() {
@@ -324,12 +324,12 @@ class Puzzle {
         );
     }
     render() {
-        this.quote.render(this.cursorGrid, this.cursorValue);
-        this.source.render(this.cursorGrid, this.cursorValue);
+        this.quote.render(this.selectedGrid, this.selectedValue);
+        this.source.render(this.selectedGrid, this.selectedValue);
         for (var clue of this.clues) {
-            clue.render(this.cursorGrid, this.cursorValue);
-            const hasCursorLetter = clue.cellForValue(this.cursorValue) !== undefined;
-            clue.nodeClue.classList.toggle("is-current", hasCursorLetter);
+            clue.render(this.selectedGrid, this.selectedValue);
+            const hasSelectedLetter = clue.cellForValue(this.selectedValue) !== undefined;
+            clue.nodeClue.classList.toggle("is-current", hasSelectedLetter);
         }
         const wasHidden = this.solution.hidden;
         this.solution.hidden = !this.isSolved();
@@ -349,28 +349,28 @@ class Puzzle {
     }
     // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
     moveCursor(grid, value) {
-        this.cursorGrid = grid;
-        this.cursorValue = value;
+        this.selectedGrid = grid;
+        this.selectedValue = value;
         // An answer's square needs its clue in view too. The quotation and source have no clues.
         const target = grid.nodeClue ?? grid.cellForValue(value).nodeCell;
         target.scrollIntoView({ block: "nearest" });
     }
     deltaCursor(delta) {
-        this.moveCursor(this.cursorGrid, this.cursorGrid.deltaValue(this.cursorValue, delta));
+        this.moveCursor(this.selectedGrid, this.selectedGrid.deltaValue(this.selectedValue, delta));
     }
     setGuess(guess, marker) {
         var time = Date.now();
-        if (this.cursorValue.time >= time) {
-            time = this.cursorValue.time + 1;
+        if (this.selectedValue.time >= time) {
+            time = this.selectedValue.time + 1;
         }
         var breaker = Math.round(Math.random() * 1000000000);
-        this.cursorValue.guess = guess;
-        this.cursorValue.marker = marker;
-        this.cursorValue.time = time;
-        this.cursorValue.breaker = breaker;
+        this.selectedValue.guess = guess;
+        this.selectedValue.marker = marker;
+        this.selectedValue.time = time;
+        this.selectedValue.breaker = breaker;
         if (this.socket) {
             let message = {};
-            message[this.cursorValue.id] = { time, breaker, guess: guess, marker: marker };
+            message[this.selectedValue.id] = { time, breaker, guess: guess, marker: marker };
             this.socket.send(JSON.stringify(message));
         }
     }
@@ -394,7 +394,7 @@ class Puzzle {
         }
         if (event.key.match(/^[a-zA-Z0-9]$/)) {
             event.preventDefault();
-            if (this.cursorValue.mutable) {
+            if (this.selectedValue.mutable) {
                 this.setGuess(event.key.toUpperCase(), this.pencil.checked ? "pencil" : "pen");
             }
             this.deltaCursor(1);
@@ -410,13 +410,13 @@ class Puzzle {
             this.render();
         } else if (event.code === "ArrowUp") {
             event.preventDefault();
-            if (this.cursorGrid === this.quote) {
+            if (this.selectedGrid === this.quote) {
                 this.deltaCursor(-2);
                 this.render();
             }
         } else if (event.code === "ArrowDown") {
             event.preventDefault();
-            if (this.cursorGrid === this.quote) {
+            if (this.selectedGrid === this.quote) {
                 this.deltaCursor(2);
                 this.render();
             }
@@ -428,7 +428,7 @@ class Puzzle {
             }
             const grid =
                 this.grids[
-                    (this.grids.indexOf(this.cursorGrid) + delta + this.grids.length) %
+                    (this.grids.indexOf(this.selectedGrid) + delta + this.grids.length) %
                         this.grids.length
                 ];
             this.moveCursor(grid, grid.cells[0].value);
@@ -436,14 +436,14 @@ class Puzzle {
         } else if (event.code === "Backspace") {
             event.preventDefault();
             this.deltaCursor(-1);
-            if (this.cursorValue.mutable) {
+            if (this.selectedValue.mutable) {
                 this.setGuess("", "");
             }
             this.saveToStorage();
             this.render();
         } else if (event.code === "Space") {
             event.preventDefault();
-            if (this.cursorValue.mutable) {
+            if (this.selectedValue.mutable) {
                 this.setGuess("", "");
             }
             this.deltaCursor(1);
