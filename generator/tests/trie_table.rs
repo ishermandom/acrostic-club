@@ -2,7 +2,7 @@
 
 use acrostic_core::letter::LetterSet;
 use acrostic_generator::trie::FlatTrie;
-use acrostic_generator::trie_table;
+use acrostic_generator::trie_table::{self, WordPair};
 
 // Builds a trie that holds each word's letters as both its key and its value.
 fn build_letter_trie(words: &[&str]) -> Box<FlatTrie<LetterSet>> {
@@ -18,7 +18,7 @@ fn search_word_pairs(
     second_words: &[&str],
     available_letters: &str,
     min_length: usize,
-) -> Vec<(LetterSet, LetterSet)> {
+) -> Vec<WordPair> {
     let mut found = vec![];
     trie_table::search_word_pairs(
         &build_letter_trie(first_words),
@@ -32,7 +32,7 @@ fn search_word_pairs(
 }
 
 // Returns the letters of a pair of words, in the form the search returns them.
-fn letter_pair(first_word: &str, second_word: &str) -> (LetterSet, LetterSet) {
+fn letter_pair(first_word: &str, second_word: &str) -> WordPair {
     (
         LetterSet::from_str(first_word),
         LetterSet::from_str(second_word),

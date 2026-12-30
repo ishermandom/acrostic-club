@@ -1,5 +1,5 @@
 use std::fmt::{Debug, Display, Formatter};
-use std::iter::Step;
+use std::iter::{self, Step};
 use std::ops::{Add, Index, IndexMut, RangeInclusive, Sub};
 
 use any_ascii::any_ascii;
@@ -98,12 +98,6 @@ impl<V> LetterMap<V> {
             .enumerate()
             .map(|(l, v)| (letter_at(l), v))
     }
-    pub fn into_iter(self) -> impl Iterator<Item = (Letter, V)> {
-        self.0
-            .into_iter()
-            .enumerate()
-            .map(|(l, v)| (letter_at(l), v))
-    }
     pub fn zip<V2>(self, other: LetterMap<V2>) -> LetterMap<(V, V2)> {
         LetterMap(
             self.0
@@ -145,7 +139,7 @@ impl LetterSet {
         self.0.iter().map(|(_, x)| *x as usize).sum::<usize>()
     }
     pub fn multiset_iter<'a>(&'a self) -> impl 'a + Iterator<Item = Letter> + Clone {
-        self.iter().flat_map(|(l, c)| std::iter::repeat_n(l, c))
+        self.iter().flat_map(|(l, c)| iter::repeat_n(l, c))
     }
     pub fn new() -> Self {
         LetterSet(LetterMap::new())

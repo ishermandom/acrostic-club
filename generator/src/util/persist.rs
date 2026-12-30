@@ -11,7 +11,7 @@ use std::alloc::{AllocError, Allocator, Layout};
 use std::io;
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
-use std::ptr::NonNull;
+use std::ptr::{self, NonNull};
 
 pub struct MmapAllocator {
     // Keeps alive the mapping that the box's slice points into.
@@ -46,7 +46,7 @@ pub async fn mmap_bytes(filename: &Path) -> io::Result<Box<[u8], MmapAllocator>>
                 .map_err(error_with_path("map", filename))?;
             assert_eq!(mmap.len() as u64, len);
             Box::from_raw_in(
-                std::ptr::slice_from_raw_parts_mut(mmap.as_ptr() as *mut u8, mmap.len()),
+                ptr::slice_from_raw_parts_mut(mmap.as_ptr() as *mut u8, mmap.len()),
                 MmapAllocator { _mmap: Some(mmap) },
             )
         }

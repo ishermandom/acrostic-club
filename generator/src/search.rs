@@ -21,11 +21,11 @@ use safe_once_map::sync::OnceLockMap;
 
 use crate::dict::FlatWord;
 use crate::puzzle::{Clue, Puzzle};
-use crate::trie_table::FlatTrieTable;
+use crate::trie_table::{FlatTrieTable, WordPair};
 
 pub struct Search {
     table: &'static FlatTrieTable,
-    cache: OnceLockMap<(Letter, Letter, LetterSet, usize), Vec<(LetterSet, LetterSet)>>,
+    cache: OnceLockMap<(Letter, Letter, LetterSet, usize), Vec<WordPair>>,
     // Counts calls to `search_word_pairs`, for the report on each failed seed.
     #[cfg(feature = "search-diagnostics")]
     access: AtomicUsize,
@@ -137,7 +137,7 @@ impl Search {
         second_letter: Letter,
         available_letters: LetterSet,
         min_length: usize,
-    ) -> &[(LetterSet, LetterSet)] {
+    ) -> &[WordPair] {
         #[cfg(feature = "search-diagnostics")]
         self.access.fetch_add(1, Relaxed);
         let cache_key = (first_letter, second_letter, available_letters, min_length);

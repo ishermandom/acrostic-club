@@ -7,6 +7,9 @@ use safe_once_async::async_lazy::AsyncLazy;
 use safe_once_async::detached::{JoinTransparent, spawn_transparent};
 use safe_once_async::sync::AsyncLazyLock;
 
+// A pair of words, each given by its letters.
+pub type WordPair = (LetterSet, LetterSet);
+
 pub struct FlatTrieTable {
     pub dict: &'static [FlatWord],
     // One trie per letter. The trie for a letter holds the words that start with it, among the most
@@ -41,7 +44,7 @@ impl FlatTrieTable {
         second_letter: Letter,
         available_letters: LetterSet,
         min_length: usize,
-        found: &mut Vec<(LetterSet, LetterSet)>,
+        found: &mut Vec<WordPair>,
     ) {
         search_word_pairs(
             &self.tries[first_letter],
@@ -64,7 +67,7 @@ pub fn search_word_pairs(
     second_trie: &FlatTrie<LetterSet>,
     available_letters: LetterSet,
     min_length: usize,
-    found: &mut Vec<(LetterSet, LetterSet)>,
+    found: &mut Vec<WordPair>,
 ) {
     let mut first_words = vec![];
     first_trie.search_subsets_with_min_length(available_letters, 0, &mut first_words);

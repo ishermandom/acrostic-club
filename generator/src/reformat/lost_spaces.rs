@@ -187,6 +187,10 @@ fn find_opening_straight_marks(quote: &str) -> HashSet<usize> {
 //   `"Go," he said`.
 // - A mark just before punctuation that ends a sentence or clause closes, as in `"Go",he said`,
 //   since no quotation starts with that punctuation.
+#[expect(
+    clippy::if_same_then_else,
+    reason = "one check per branch follows the list of signs above"
+)]
 fn shown_role(
     mark: char,
     character_before: Option<char>,
