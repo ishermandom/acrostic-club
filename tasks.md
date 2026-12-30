@@ -98,9 +98,6 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 
 ### Player
 
-- [ ] **Test the player in a browser** — nothing tests the pages in `player/`,
-      so a change could break solving, saved progress, or old links to puzzles
-      without anyone noticing.
 - [ ] **Make the puzzle page's links work from the keyboard** — the page uses
       Tab and Enter to move between answers, so the keyboard can't reach or open
       a link such as "Acknowledgements".

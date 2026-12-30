@@ -11,4 +11,6 @@ acrostic-club.iml
 .firebaserc
 firebase-debug*.log
 certs
+node_modules
+/player-tests/test-results/
 .vscode

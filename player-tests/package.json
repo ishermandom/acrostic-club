@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "pretest": "npm install && playwright install --only-shell chromium",
+        "test": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.1"
+    }
+}

@@ -35,6 +35,16 @@ cargo test -- --include-ignored
 To run one ignored test, name its target and add the flag, as in
 `cargo test --test dict -- --ignored`.
 
+### Testing the player
+
+The tests in `player-tests/` solve a made-up puzzle in a real browser. They load
+the pages straight from `player/`, so there's no need to build the site first.
+They need [Node.js](https://nodejs.org) 20 or later, and the first run installs
+everything else: the Playwright test runner and the browser it uses, which is a
+download of about 100 MB.
+
+To run them, use `npm test` in `player-tests/`.
+
 ## License
 
 Everything here is licensed under the GNU General Public License, version 3, in
