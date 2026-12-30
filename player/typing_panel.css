@@ -5,7 +5,7 @@
     display: none;
 }
 
-/* Touch screens, as `isTouchScreen` in `script.js` tells them apart. */
+/* Touch screens, as `isTouchScreen` in `puzzle.js` tells them apart. */
 @media (pointer: coarse) {
     .typing-panel {
         display: flex;

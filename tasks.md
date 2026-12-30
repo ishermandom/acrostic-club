@@ -145,10 +145,6 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
       storage, editing, importing, and two command wrappers in one file. Giving
       tag building and importing modules of their own would let a change to one
       of them be made without reading the rest.
-- [ ] **Rename `styles.css` and `script.js` in `player/` to `puzzle.css` and
-      `puzzle.js`** — only the puzzle page uses them. Wait for phone support,
-      cursor wrapping, and the completion sound to land first, since they change
-      the same files.
 - [ ] **Fix the clippy findings in the workspace's crates**
 - [ ] **Share one fake chat client among the tests** — `tests/rpcs.rs` and
       `tests/joined_words.rs` each define their own.
