@@ -1,10 +1,11 @@
 // Tests for `SubsetProblem`: choosing some items from a list to meet bounded counts and sums.
 #![cfg(feature = "highs")]
 
-use acrostic_generator::highs_solver::{has_solution, make_deterministic, whole_number};
+use std::time::Duration;
+
 use acrostic_generator::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
+use acrostic_generator::integer_program::{SolveLimits, SolveOutcome};
 use acrostic_generator::subset_problem::SubsetProblem;
-use highs::Sense;
 
 // The items that the solver chooses from `items` under the requirements that `add_requirements`
 // adds, or `None` when no choice meets them all.
@@ -14,21 +15,20 @@ fn choose_items<Item: Copy>(
 ) -> Option<Vec<Item>> {
     let mut problem = SubsetProblem::new(items.iter().copied());
     add_requirements(&mut problem);
-    let mut model = problem.into_highs_problem().optimise(Sense::Minimise);
-    make_deterministic(&mut model);
-    let solved = model.solve();
-    if !has_solution(&solved) {
-        return None;
+    let limits = SolveLimits {
+        node_limit: 1000,
+        time_limit: Duration::from_secs(60),
+    };
+    match problem
+        .solve_within(limits)
+        .expect("the solve should finish")
+    {
+        SolveOutcome::Found(indices) => {
+            Some(indices.into_iter().map(|index| items[index]).collect())
+        }
+        SolveOutcome::NoneExist => None,
+        SolveOutcome::SearchRanOut => panic!("so small a problem should never run out"),
     }
-    let solution = solved.get_solution();
-    let chosen = solution
-        .columns()
-        .iter()
-        .zip(items)
-        .filter(|(value, _)| whole_number(**value) == 1)
-        .map(|(_, item)| *item)
-        .collect();
-    Some(chosen)
 }
 
 #[test]

@@ -4,10 +4,10 @@
 
 use std::collections::BTreeMap;
 
-use highs::ColProblem;
+use itertools::Itertools;
 
 use crate::integer_program::Bound::{AtMost, Between};
-use crate::integer_program::{Bound, IntegerProgram, Variable};
+use crate::integer_program::{Bound, IntegerProgram, SolveLimits, SolveOutcome, Variable};
 
 // A choice of some of a list of items, built up one requirement at a time.
 pub struct SubsetProblem<Item> {
@@ -73,9 +73,16 @@ impl<Item> SubsetProblem<Item> {
         }
     }
 
-    // The finished problem, laid out by column, as HiGHS takes it. Column `i` of a solution says
-    // whether the solver chose item `i`.
-    pub fn into_highs_problem(self) -> ColProblem {
-        self.program.into_highs_problem()
+    // Chooses items that meet every requirement, within `limits`. Finds the chosen items' indices
+    // in the list of items. Fails when the solve runs past the time limit.
+    pub fn solve_within(&self, limits: SolveLimits) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
+        Ok(match self.program.solve_within(limits)? {
+            SolveOutcome::Found(solution) => {
+                let is_chosen = |(_, variable): &(Item, Variable)| solution.value(*variable) == 1;
+                SolveOutcome::Found(self.items.iter().positions(is_chosen).collect())
+            }
+            SolveOutcome::NoneExist => SolveOutcome::NoneExist,
+            SolveOutcome::SearchRanOut => SolveOutcome::SearchRanOut,
+        })
     }
 }

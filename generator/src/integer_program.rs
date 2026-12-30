@@ -1,9 +1,11 @@
-// An integer program for the HiGHS solver, built up in its own terms: whole-number variables, each
-// with the values it may take and a cost, and requirements that bound sums of the variables. The
-// solver finds values that meet every requirement at the lowest total cost, where each variable
-// adds its cost times its value.
+// An integer program: whole-number variables, each with the values it may take and a cost, and
+// requirements that bound sums of the variables. A solver finds values that meet every requirement
+// at the lowest total cost, where each variable adds its cost times its value.
 //
-// HiGHS sees the program as a grid, with a column for each variable and a row for each requirement.
+// Any code can pose a program, but solving one takes the HiGHS solver, which comes only with the
+// `highs` feature (see `highs_solver.rs`). Without the feature, every solve fails.
+//
+// A program can be seen as a grid, with a column for each variable and a row for each requirement.
 // A row's entries say how much each variable's value adds to the requirement's sum, and the row's
 // bounds say where that sum must land. For example, the answer search gives each candidate answer a
 // yes-or-no variable, and for the source AB, the quote letters `"AB LU MT OT NE DR"`, and three
@@ -21,13 +23,12 @@
 // BOTTLE in place of BUTTER makes two L's, one more than the quote holds. Every cost in the answer
 // search is zero, so any choice that meets the requirements serves equally well.
 
-use std::ops;
-use std::ops::Bound::{Included, Unbounded};
+use std::time::Duration;
 
 use anyhow::bail;
-use highs::{Col, ColProblem, RowProblem, Sense};
 
-use crate::highs_solver::{has_solution, make_deterministic, whole_number};
+#[cfg(feature = "highs")]
+use crate::highs_solver::run_solver;
 
 // Where a value must land: a variable's value, or the sum that a requirement bounds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,29 +40,29 @@ pub enum Bound {
     Between(usize, usize),
 }
 
-impl Bound {
-    // The lowest and highest numbers that the bound allows, in floating point as HiGHS takes them,
-    // either of which may be open.
-    fn as_highs_range(self) -> (ops::Bound<f64>, ops::Bound<f64>) {
-        let (lowest, highest) = match self {
-            Bound::Exactly(value) => (Included(value), Included(value)),
-            Bound::AtLeast(value) => (Included(value), Unbounded),
-            Bound::AtMost(value) => (Unbounded, Included(value)),
-            Bound::Between(low, high) => (Included(low), Included(high)),
-        };
-        let as_float = |value: usize| value as f64;
-        (lowest.map(as_float), highest.map(as_float))
-    }
+// A whole-number variable of an `IntegerProgram`: its index in the program's `variables`.
+#[derive(Clone, Copy, Debug)]
+pub struct Variable(pub usize);
+
+// What a program says about one of its variables.
+pub struct VariableSettings {
+    // The values that the variable may take.
+    pub bound: Bound,
+    // How much each unit of the variable's value adds to the total that the solver minimizes.
+    pub cost: f64,
 }
 
-// A whole-number variable of an `IntegerProgram`.
-#[derive(Clone, Copy, Debug)]
-pub struct Variable(Col);
+// A sum of variables, each times an amount, that must land within a bound.
+pub struct Requirement {
+    pub bound: Bound,
+    pub terms: Vec<(Variable, i32)>,
+}
 
 // An integer program, built up one variable and one requirement at a time.
 #[derive(Default)]
 pub struct IntegerProgram {
-    problem: RowProblem,
+    pub variables: Vec<VariableSettings>,
+    pub requirements: Vec<Requirement>,
 }
 
 impl IntegerProgram {
@@ -73,10 +74,8 @@ impl IntegerProgram {
     // Adds a whole-number variable whose value lands within `bound`, and which adds `cost` times
     // its value to the total that the solver minimizes.
     pub fn add_variable(&mut self, bound: Bound, cost: f64) -> Variable {
-        Variable(
-            self.problem
-                .add_integer_column(cost, bound.as_highs_range()),
-        )
+        self.variables.push(VariableSettings { bound, cost });
+        Variable(self.variables.len() - 1)
     }
 
     // Requires the sum of `variables`' values to land within `bound`.
@@ -93,10 +92,8 @@ impl IntegerProgram {
         bound: Bound,
         terms: impl IntoIterator<Item = (Variable, i32)>,
     ) {
-        let entries = terms
-            .into_iter()
-            .map(|(Variable(column), amount)| (column, f64::from(amount)));
-        self.problem.add_row(bound.as_highs_range(), entries);
+        let terms = terms.into_iter().collect();
+        self.requirements.push(Requirement { bound, terms });
     }
 
     // Penalizes how far the sum of `variables`' values goes past `limit`: each unit of excess adds
@@ -124,37 +121,61 @@ impl IntegerProgram {
 
     // Solves the program for the values with the lowest total cost, or fails when no values meet
     // every requirement.
-    pub fn solve(self) -> anyhow::Result<Solution> {
-        let mut model = self.into_highs_problem().optimise(Sense::Minimise);
-        make_deterministic(&mut model);
-        let solved = model.solve();
-        if !has_solution(&solved) {
-            bail!(
-                "no values meet every requirement, the solver reports {:?}",
-                solved.status()
-            );
+    pub fn solve(&self) -> anyhow::Result<Solution> {
+        match run_solver(self, None)? {
+            SolveOutcome::Found(solution) => Ok(solution),
+            SolveOutcome::NoneExist => bail!("no values meet every requirement"),
+            SolveOutcome::SearchRanOut => {
+                unreachable!("a solve without limits should never run out")
+            }
         }
-        let values = solved.get_solution().columns().to_vec();
-        Ok(Solution { values })
     }
 
-    // The finished program, laid out by column, as HiGHS takes it. Column `i` of a solution holds
-    // the value of the `i`th variable added.
-    pub fn into_highs_problem(self) -> ColProblem {
-        self.problem.into()
+    // Solves the program within `limits`. Fails when the solve runs past the time limit.
+    pub fn solve_within(&self, limits: SolveLimits) -> anyhow::Result<SolveOutcome<Solution>> {
+        run_solver(self, Some(limits))
     }
 }
 
-// The values that `IntegerProgram::solve` settled on.
+// Stands in for the solver when the `highs` feature is off.
+#[cfg(not(feature = "highs"))]
+fn run_solver(
+    _program: &IntegerProgram,
+    _limits: Option<SolveLimits>,
+) -> anyhow::Result<SolveOutcome<Solution>> {
+    bail!("solving an integer program needs the `highs` feature")
+}
+
+// How far a solve may go before it gives up.
+#[derive(Clone, Copy)]
+pub struct SolveLimits {
+    // How many search nodes the solve may explore. Unlike a time limit, a limit on work gives the
+    // same result under any machine load.
+    pub node_limit: i32,
+    // How long the solve may run before it counts as stuck.
+    pub time_limit: Duration,
+}
+
+// What a solve found.
+pub enum SolveOutcome<Values> {
+    Found(Values),
+    // The solver proved that no values meet every requirement.
+    NoneExist,
+    // The solve explored as many nodes as its limits allow without finding anything, which proves
+    // nothing about whether a solution exists.
+    SearchRanOut,
+}
+
+// The values that a solve settled on.
 pub struct Solution {
-    // The value of each variable, in the order the variables were added.
-    values: Vec<f64>,
+    // The value of each variable, in the order of the program's `variables`.
+    pub values: Vec<usize>,
 }
 
 impl Solution {
     // The whole number that `variable` holds.
     pub fn value(&self, variable: Variable) -> usize {
-        let Variable(column) = variable;
-        whole_number(self.values[column.index()])
+        let Variable(index) = variable;
+        self.values[index]
     }
 }

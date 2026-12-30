@@ -22,21 +22,18 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet, VecDeque};
 use std::fmt;
 use std::sync::Arc;
-use std::sync::mpsc::{self, RecvTimeoutError};
-use std::thread;
 use std::time::{Duration, Instant};
 
 use acrostic_core::letter::{Letter, LetterMap, LetterSet};
 use anyhow::{Context, anyhow, bail};
-use highs::{ColProblem, HighsModelStatus, Sense, SolvedModel};
 use itertools::Itertools;
 use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_xorshift::XorShiftRng;
 
 use crate::answer_lexicon::{AnswerLexicon, LexiconEntry, letters_of};
-use crate::highs_solver::{has_solution, make_deterministic, whole_number};
 use crate::integer_program::Bound::{AtLeast, AtMost, Between, Exactly};
+use crate::integer_program::{SolveLimits, SolveOutcome};
 use crate::letter_placement::{most_copies_in_one_word, place_letters};
 use crate::puzzle::{Clue, Puzzle};
 use crate::subset_problem::SubsetProblem;
@@ -447,9 +444,8 @@ fn choose_at_step(
     // answers that spread.
     let mut least_crowded: Option<AnswerChoice> = None;
     loop {
-        let problem = build_problem(constraints, step, candidates, &excluded_sets);
-        let chosen = match solve(problem)? {
-            SolveOutcome::Chosen(indices) => indices,
+        let chosen = match solve_for_answers(constraints, step, candidates, &excluded_sets)? {
+            SolveOutcome::Found(indices) => indices,
             // The allowance stops only a solve that has gone wrong, so the search reports it rather
             // than keeping or trying other answers.
             SolveOutcome::SearchRanOut => bail!(
@@ -487,14 +483,14 @@ fn choose_at_step(
     Ok(least_crowded)
 }
 
-// Poses the choice of answers among `candidates` at `step` as an integer program, ruling out the
-// answer sets in `excluded_sets`.
-fn build_problem(
+// Has the solver choose answers among `candidates` at `step`, ruling out the answer sets in
+// `excluded_sets`. Finds the answers' indices in `candidates`.
+fn solve_for_answers(
     constraints: &PuzzleConstraints,
     step: SearchStep,
     candidates: &[&LexiconEntry],
     excluded_sets: &[HashSet<&str>],
-) -> ColProblem {
+) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
     let PuzzleConstraints {
         source_counts,
         quote_counts,
@@ -571,72 +567,15 @@ fn build_problem(
             set.contains(entry.spelling.as_str())
         });
     }
-    problem.into_highs_problem()
+    problem.solve_within(SolveLimits {
+        node_limit: SEARCH_ALLOWANCE,
+        time_limit: STUCK_LIMIT,
+    })
 }
 
 // Whether `entry` counts as short: whether it has fewer than 6 letters, as GLOBE does.
 fn is_short(entry: &LexiconEntry) -> bool {
     entry.letters.count() < 6
-}
-
-// What one solve found.
-enum SolveOutcome {
-    // The indices of the candidates chosen as answers.
-    Chosen(Vec<usize>),
-    // The solver proved that no set of candidates fits the puzzle.
-    NoneExist,
-    // The solve explored its whole search allowance without finding answers, which proves nothing
-    // about whether answers exist.
-    SearchRanOut,
-}
-
-// Solves `problem` on a thread of its own, within `SEARCH_ALLOWANCE`, and gives up on the solve as
-// stuck after `STUCK_LIMIT`. The clock runs outside HiGHS, since HiGHS's own `time_limit` goes
-// unchecked in some loops, such as the presolve loop that hangs HiGHS 1.16.0. HiGHS can't be
-// interrupted from outside either, so a stuck solve's thread keeps a core busy while the rest of
-// the run goes on, and ends when the process exits at the end of the run.
-fn solve(problem: ColProblem) -> anyhow::Result<SolveOutcome> {
-    let (sender, receiver) = mpsc::channel();
-    thread::spawn(move || {
-        let mut model = problem.optimise(Sense::Minimise);
-        make_deterministic(&mut model);
-        model.set_option("mip_max_nodes", SEARCH_ALLOWANCE);
-        let solved = model.solve();
-        // The receiver is gone only when it gave up on this solve as stuck, so there's no one to
-        // tell.
-        sender.send(read_outcome(&solved)).ok();
-    });
-    match receiver.recv_timeout(STUCK_LIMIT) {
-        Ok(outcome) => outcome,
-        Err(RecvTimeoutError::Timeout) => bail!("the solve is stuck: it ran past {STUCK_LIMIT:?}"),
-        // The thread reports its outcome before ending unless it panics, and the panic has already
-        // printed its message.
-        Err(RecvTimeoutError::Disconnected) => {
-            panic!("the solve's thread should report its outcome before ending")
-        }
-    }
-}
-
-// Reads what a finished solve found.
-fn read_outcome(solved: &SolvedModel) -> anyhow::Result<SolveOutcome> {
-    if has_solution(solved) {
-        let chosen = solved
-            .get_solution()
-            .columns()
-            .iter()
-            .positions(|value| whole_number(*value) == 1)
-            .collect();
-        return Ok(SolveOutcome::Chosen(chosen));
-    }
-    match solved.status() {
-        // HiGHS reports a model without columns as empty. The model has one column per candidate,
-        // so a puzzle without candidates has no answers either.
-        HighsModelStatus::Infeasible | HighsModelStatus::ModelEmpty => Ok(SolveOutcome::NoneExist),
-        // HiGHS reports its node limit as a solution limit; the solve sets no other limit of that
-        // kind.
-        HighsModelStatus::ReachedSolutionLimit => Ok(SolveOutcome::SearchRanOut),
-        status => bail!("the solver stopped without answers, reporting {status:?}"),
-    }
 }
 
 // Orders the answers that `chosen` picks from `candidates` to follow the source's letters, and

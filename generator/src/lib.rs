@@ -7,7 +7,6 @@ use std::{env, io};
 
 pub mod add_letters;
 pub mod answer_lexicon;
-#[cfg(feature = "highs")]
 pub mod answer_search;
 pub mod cluebank;
 pub mod cluedb;
@@ -16,11 +15,9 @@ pub mod command_line;
 pub mod dict;
 pub mod giveaway;
 #[cfg(feature = "highs")]
-pub mod highs_solver;
-#[cfg(feature = "highs")]
+mod highs_solver;
 pub mod integer_program;
 pub mod joined_words;
-#[cfg(feature = "highs")]
 pub mod letter_placement;
 pub mod llm;
 pub mod maintenance;
@@ -32,7 +29,6 @@ pub mod search;
 pub mod site;
 pub mod string;
 pub mod subseq;
-#[cfg(feature = "highs")]
 pub mod subset_problem;
 pub mod trie;
 pub mod trie_table;
