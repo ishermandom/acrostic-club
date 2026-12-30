@@ -24,7 +24,7 @@ class Cell {
     render(selectedGrid, selectedValue) {
         this.nodeCell.className = "entry-cell ";
 
-        if (this.value.guess == " ") {
+        if (this.value.guess === " ") {
             this.nodeText.nodeValue = "";
             this.nodeCell.className += "content-space ";
         } else if (this.value.mutable) {
@@ -40,7 +40,7 @@ class Cell {
 
         this.nodeCursor.className = "cursor ";
         if (selectedGrid) {
-            if (selectedValue == this.value) {
+            if (selectedValue === this.value) {
                 this.nodeCursor.className += "cursor-both ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-both ";
@@ -52,7 +52,7 @@ class Cell {
                 }
             }
         } else {
-            if (selectedValue == this.value) {
+            if (selectedValue === this.value) {
                 this.nodeCursor.className += "cursor-cell ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-cell ";
@@ -82,7 +82,7 @@ class Grid {
                 var x = e.clientX - rect.left; //x position within the element.
                 var y = e.clientY - rect.top;
                 var right = rect.right;
-                if (i == grid.cells.length - 1) {
+                if (i === grid.cells.length - 1) {
                     right = Infinity;
                 }
                 if (
@@ -107,25 +107,25 @@ class Grid {
     }
     render(selectedGrid, selectedValue) {
         for (const cell of this.cells) {
-            cell.render(selectedGrid == this, selectedValue);
+            cell.render(selectedGrid === this, selectedValue);
         }
     }
     cellForValue(value) {
-        return this.cells.find((cell) => cell.value == value);
+        return this.cells.find((cell) => cell.value === value);
     }
     deltaCell(cell, delta) {
-        var index = this.cells.findIndex((c2) => cell == c2);
+        var index = this.cells.findIndex((c2) => cell === c2);
         let puzzleWidth = window
             .getComputedStyle(this.nodeGrid)
             .gridTemplateColumns.split(" ").length;
-        if (delta == 1 || delta == -1) {
+        if (delta === 1 || delta === -1) {
             index = (index + delta + this.cells.length * 100) % this.cells.length;
-        } else if (delta == 2) {
+        } else if (delta === 2) {
             index = index + puzzleWidth;
             if (index > this.cells.length) {
                 index = index % puzzleWidth;
             }
-        } else if (delta == -2) {
+        } else if (delta === -2) {
             index = index - puzzleWidth;
             if (index < 0) {
                 while (index + puzzleWidth < this.cells.length) {
@@ -177,7 +177,7 @@ class Puzzle {
                 input.select();
                 input.setSelectionRange(0, 9999);
                 navigator.clipboard.writeText(window.location.href);
-                if (div.style.display == "none") {
+                if (div.style.display === "none") {
                     div.style.display = "";
                     setTimeout(() => {
                         div.style.display = "none";
@@ -345,7 +345,7 @@ class Puzzle {
         this.sourceNote.hidden = hasMistake;
     }
     isSolved() {
-        return this.quote.cells.every((cell) => cell.value.guess == cell.value.correct);
+        return this.quote.cells.every((cell) => cell.value.guess === cell.value.correct);
     }
     // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
     moveCursor(grid, value) {
@@ -379,7 +379,7 @@ class Puzzle {
         if (time < value.time) {
             return;
         }
-        if (time == value.time && breaker <= value.breaker) {
+        if (time === value.time && breaker <= value.breaker) {
             return;
         }
         value.guess = guess;
@@ -400,27 +400,27 @@ class Puzzle {
             this.deltaCursor(1);
             this.saveToStorage();
             this.render();
-        } else if (event.code == "ArrowLeft") {
+        } else if (event.code === "ArrowLeft") {
             event.preventDefault();
             this.deltaCursor(-1);
             this.render();
-        } else if (event.code == "ArrowRight") {
+        } else if (event.code === "ArrowRight") {
             event.preventDefault();
             this.deltaCursor(1);
             this.render();
-        } else if (event.code == "ArrowUp") {
+        } else if (event.code === "ArrowUp") {
             event.preventDefault();
-            if (this.cursorGrid == this.quote) {
+            if (this.cursorGrid === this.quote) {
                 this.deltaCursor(-2);
                 this.render();
             }
-        } else if (event.code == "ArrowDown") {
+        } else if (event.code === "ArrowDown") {
             event.preventDefault();
-            if (this.cursorGrid == this.quote) {
+            if (this.cursorGrid === this.quote) {
                 this.deltaCursor(2);
                 this.render();
             }
-        } else if (event.code == "Tab" || event.code == "Enter") {
+        } else if (event.code === "Tab" || event.code === "Enter") {
             event.preventDefault();
             var delta = 1;
             if (event.shiftKey) {
@@ -433,7 +433,7 @@ class Puzzle {
                 ];
             this.moveCursor(grid, grid.cells[0].value);
             this.render();
-        } else if (event.code == "Backspace") {
+        } else if (event.code === "Backspace") {
             event.preventDefault();
             this.deltaCursor(-1);
             if (this.cursorValue.mutable) {
@@ -441,7 +441,7 @@ class Puzzle {
             }
             this.saveToStorage();
             this.render();
-        } else if (event.code == "Space") {
+        } else if (event.code === "Space") {
             event.preventDefault();
             if (this.cursorValue.mutable) {
                 this.setGuess("", "");
@@ -449,7 +449,7 @@ class Puzzle {
             this.deltaCursor(1);
             this.saveToStorage();
             this.render();
-        } else if (event.key == "`") {
+        } else if (event.key === "`") {
             event.preventDefault();
             this.pencil.checked = !this.pencil.checked;
         }
@@ -476,7 +476,7 @@ async function loadPuzzle(url, room) {
         socket.addEventListener("message", (event) => {
             let data = JSON.parse(event.data);
             if (firstMessage) {
-                if (Object.keys(data).length == 0) {
+                if (Object.keys(data).length === 0) {
                     puzzle.loadFromStorage();
                 }
             }
