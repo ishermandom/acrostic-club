@@ -55,7 +55,7 @@
     display: grid;
     gap: 1px;
     padding: 1px;
-    /* A click puts the puzzle's cursor between two letters, as in text. */
+    /* A click moves the puzzle's cursor, which sits between letters, as in text. */
     cursor: text;
 }
 

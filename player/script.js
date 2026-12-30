@@ -1,4 +1,6 @@
-CELL_SIZE = 10;
+// The width of the line between two squares, and around a grid. Each line counts as part of a
+// square beside it, so that a click on the line still moves the cursor.
+const GRID_LINE_WIDTH = 1;
 
 class CellValue {
     constructor(id, correct) {
@@ -86,11 +88,12 @@ class Grid {
                     right = Infinity;
                 }
                 if (
-                    e.clientY >= rect.top &&
-                    e.clientY < rect.bottom &&
-                    e.clientX >= rect.left - CELL_SIZE &&
-                    e.clientX < right - CELL_SIZE
+                    e.clientY >= rect.top - GRID_LINE_WIDTH &&
+                    e.clientY < rect.bottom + GRID_LINE_WIDTH &&
+                    e.clientX >= rect.left - GRID_LINE_WIDTH &&
+                    e.clientX < right + GRID_LINE_WIDTH
                 ) {
+                    // Puts the cursor before the square, so that the next letter goes in it.
                     puzzle.placeCursor(grid, cell.value);
                     puzzle.render();
                     return;
