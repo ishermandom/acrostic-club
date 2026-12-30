@@ -11,8 +11,7 @@ const Direction = Object.freeze({
 });
 
 class CellValue {
-    constructor(id, correct) {
-        this.id = id;
+    constructor(correct) {
         this.correct = correct;
         this.mutable = correct.match(/[A-Z]/i);
         this.marker = "";
@@ -183,52 +182,10 @@ class Grid {
 }
 
 class Puzzle {
-    constructor(url, puzzle, socket) {
+    constructor(url, puzzle) {
         this.div = document.createElement("div");
         this.puzzle = puzzle;
-        this.socket = socket;
         this.grids = [];
-        const controls = document.createElement("div");
-        controls.className = "puzzle-controls";
-        this.div.appendChild(controls);
-        if (!this.socket) {
-            var a = document.createElement("a");
-            a.appendChild(document.createTextNode("Enable multiplayer"));
-            a.setAttribute(
-                "href",
-                window.location.href +
-                    "&room=wss://ws.acrostic.club/room/" +
-                    (Math.random() + 1).toString(36).substring(7),
-            );
-            controls.appendChild(a);
-        } else {
-            let shareBox = document.createElement("p");
-            let input = document.createElement("input");
-            input.type = "text";
-            input.value = window.location.href;
-            input.readonly = "readonly";
-            shareBox.appendChild(input);
-            let button = document.createElement("button");
-            button.appendChild(document.createTextNode("Copy multiplayer link"));
-            let div = document.createElement("span");
-            alert = document.createTextNode("Copied multiplayer link to clipboard.");
-            div.style.display = "none";
-            button.addEventListener("click", () => {
-                input.select();
-                input.setSelectionRange(0, 9999);
-                navigator.clipboard.writeText(window.location.href);
-                if (div.style.display === "none") {
-                    div.style.display = "";
-                    setTimeout(() => {
-                        div.style.display = "none";
-                    }, 3000);
-                }
-            });
-            shareBox.appendChild(button);
-            div.appendChild(alert);
-            shareBox.appendChild(div);
-            controls.appendChild(shareBox);
-        }
         this.pencilp = document.createElement("p");
         this.pencilp.className = "pencil-checkbox";
         this.pencil = document.createElement("input");
@@ -239,7 +196,7 @@ class Puzzle {
         this.pencill.appendChild(document.createTextNode("Pencil (key: `)"));
         this.pencilp.appendChild(this.pencil);
         this.pencilp.appendChild(this.pencill);
-        controls.appendChild(this.pencilp);
+        this.div.appendChild(this.pencilp);
 
         this.solution = document.createElement("p");
         this.solution.className = "solution";
@@ -254,7 +211,7 @@ class Puzzle {
         this.quote.nodeGridHolder.className = "entry-grid-holder-quote";
         this.grids.push(this.quote);
         for (var i = 0; i < puzzle.quote_letters.length; i++) {
-            var cell = new Cell(new CellValue(i, puzzle.quote_letters[i]));
+            var cell = new Cell(new CellValue(puzzle.quote_letters[i]));
             this.quote.addCell(cell, i);
         }
         this.source = new Grid(this);
@@ -320,19 +277,14 @@ class Puzzle {
         this.typingPanel = new TypingPanel(this);
         this.div.appendChild(this.typingPanel.node);
         this.completionSound = new CompletionSound();
-        // Whether the page has filled in the letters saved from before. Until then, no sound plays.
-        // Otherwise, just opening a finished puzzle would play the sound.
-        this.hasFinishedLoading = false;
         this.url = url;
     }
     loadFromStorage() {
         var local = JSON.parse(localStorage.getItem(this.url));
-        var upload = {};
         if (local && local.guesses) {
             for (const [index, cell] of this.quote.cells.entries()) {
                 if (cell && cell.value.mutable && local.guesses[index]) {
                     cell.value.guess = local.guesses[index];
-                    upload[index] = { time: 1, breaker: 1, guess: local.guesses[index] };
                 }
             }
         }
@@ -341,18 +293,8 @@ class Puzzle {
                 if (cell && cell.value.mutable && local.values[index]) {
                     cell.value.guess = local.values[index].guess;
                     cell.value.marker = local.values[index].marker;
-                    upload[index] = {
-                        time: 1,
-                        breaker: 1,
-                        guess: local.values[index].guess,
-                        marker: local.values[index].marker,
-                    };
                 }
             }
-        }
-        if (this.socket) {
-            upload = JSON.stringify(upload);
-            this.socket.send(upload);
         }
     }
     saveToStorage() {
@@ -392,9 +334,9 @@ class Puzzle {
         if (wasHidden && !this.solution.hidden) {
             // The solution appears above the quotation, which the solver may have scrolled past.
             this.solution.scrollIntoView({ block: "nearest" });
-            if (this.hasFinishedLoading) {
-                this.completionSound.play();
-            }
+            // Just opening a finished puzzle plays nothing: the page can't make a sound before the
+            // solver's first key press, click, or tap.
+            this.completionSound.play();
         }
 
         // The note about a mistake takes the other note's place.
@@ -451,20 +393,8 @@ class Puzzle {
         target.scrollIntoView({ block: "nearest" });
     }
     setGuess(guess, marker) {
-        var time = Date.now();
-        if (this.selectedValue.time >= time) {
-            time = this.selectedValue.time + 1;
-        }
-        var breaker = Math.round(Math.random() * 1000000000);
         this.selectedValue.guess = guess;
         this.selectedValue.marker = marker;
-        this.selectedValue.time = time;
-        this.selectedValue.breaker = breaker;
-        if (this.socket) {
-            let message = {};
-            message[this.selectedValue.id] = { time, breaker, guess: guess, marker: marker };
-            this.socket.send(JSON.stringify(message));
-        }
     }
     // Writes a letter in the cursor's square, if the square takes letters.
     fillSquare(letter) {
@@ -480,20 +410,6 @@ class Puzzle {
     }
     togglePencil() {
         this.pencil.checked = !this.pencil.checked;
-        this.render();
-    }
-    setGuessAt(position, guess, marker, time, breaker) {
-        var value = this.quote.cells[position].value;
-        if (time < value.time) {
-            return;
-        }
-        if (time === value.time && breaker <= value.breaker) {
-            return;
-        }
-        value.guess = guess;
-        value.marker = marker;
-        value.time = time;
-        value.breaker = breaker;
         this.render();
     }
     onKeydown(event) {
@@ -558,62 +474,27 @@ class Puzzle {
     }
 }
 
-async function loadPuzzle(url, room) {
+async function loadPuzzle(url) {
     var data = await fetch(url);
-    var socket;
-    if (room) {
-        socket = new WebSocket(room);
-    }
     var puzzle = await data.json();
-    puzzle = new Puzzle(url, puzzle, socket);
+    puzzle = new Puzzle(url, puzzle);
     document.getElementById("contents").appendChild(puzzle.div);
     document.addEventListener("keydown", function (event) {
         puzzle.onKeydown(event);
     });
-    if (room) {
-        socket.addEventListener("open", (event) => {
-            console.log("connected websocket", event);
-        });
-        firstMessage = true;
-        socket.addEventListener("message", (event) => {
-            let data = JSON.parse(event.data);
-            if (firstMessage) {
-                if (Object.keys(data).length === 0) {
-                    puzzle.loadFromStorage();
-                }
-            }
-            firstMessage = false;
-            for (var x in data) {
-                puzzle.setGuessAt(x, data[x].guess, data[x].marker, data[x].time, data[x].breaker);
-            }
-            puzzle.saveToStorage();
-            puzzle.render();
-            puzzle.hasFinishedLoading = true;
-        });
-
-        socket.addEventListener("error", (event) => {
-            console.log("Error ", event);
-            // No letters will arrive, but the solver can still finish the puzzle alone.
-            puzzle.hasFinishedLoading = true;
-        });
-    } else {
-        puzzle.loadFromStorage();
-    }
+    puzzle.loadFromStorage();
     puzzle.render();
-    // In a multiplayer room, the earlier letters arrive with the first message instead.
-    puzzle.hasFinishedLoading = !room;
 }
 
 async function main() {
     var params = new URLSearchParams(window.location.search);
     var puzzle = params.get("puzzle");
-    var room = params.get("room");
 
     if (puzzle) {
         // The puzzle's number is in its file's name, as in `./puzzles/puzzle1455.json`.
         const puzzleNumber = puzzle.match(/(\d+)\.json$/)?.[1] ?? "";
         document.querySelector("h1").textContent = `Puzzle ${puzzleNumber}`;
-        await loadPuzzle(puzzle, room);
+        await loadPuzzle(puzzle);
     } else {
         // With no puzzle to open, go to the list of them.
         window.location.replace(".");

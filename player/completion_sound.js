@@ -327,12 +327,12 @@ class CompletionSound {
     constructor() {
         this.isPlaying = false;
         // A browser keeps a page silent until someone presses a key, clicks, or taps there. Safari
-        // also wants the page's first sound to start during such a press or tap. But the puzzle may
-        // get finished at another moment, by someone else in a multiplayer room. So the page starts
+        // also wants the page's first sound to start during such a press or tap, and a tap counts
+        // only once the finger lifts. That's too late for a puzzle finished on a touch screen,
+        // where `typing_panel.js` fills in a letter as soon as the finger lands. So the page starts
         // its audio early, at the first press or tap.
         //
-        // `pointerdown` is for a mouse, and `touchend` is for a finger, which counts only as it
-        // lifts.
+        // `pointerdown` is for a mouse. `touchend` is for a finger, since that's when a tap counts.
         for (const eventName of ["keydown", "pointerdown", "touchend"]) {
             // `capture` runs this before the page handles the key or the tap, which may finish the
             // puzzle.

@@ -14,41 +14,15 @@
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 16px;
+    margin-bottom: 8px;
 }
 
 .puzzle-page h1 {
     font-size: 1.75rem;
 }
 
-.puzzle-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 24px;
-    margin: 8px 0 14px;
-}
-
-.puzzle-controls p {
-    margin: 0;
-}
-
-.puzzle-controls input[type="text"],
-.puzzle-controls button {
-    margin-right: 10px;
-    padding: 4px 10px;
-    background: none;
-    font: inherit;
-}
-
-.puzzle-controls input[type="text"] {
-    border: 1px solid var(--line);
-    color: inherit;
-}
-
-.puzzle-controls button {
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    cursor: pointer;
+.pencil-checkbox {
+    margin: 0 0 14px;
 }
 
 .entry-grid {
