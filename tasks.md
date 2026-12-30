@@ -112,6 +112,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 
 ### Player
 
+- [ ] **Keep a solver's saved letters when a multiplayer room can't connect** —
+      the room's page never shows the saved letters, and typing one letter then
+      saves over all of them. Every room fails to connect until the server's
+      certificate is renewed.
 - [ ] **Test the player in a browser** — nothing tests the pages in `player/`,
       so a change could break solving, saved progress, or old links to puzzles
       without anyone noticing.
