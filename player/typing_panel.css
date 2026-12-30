@@ -1,0 +1,157 @@
+/* The puzzle page's typing panel, which `typing_panel.js` makes, and the page's other changes for
+   touch screens. */
+
+.typing-panel {
+    display: none;
+}
+
+/* Touch screens, as `isTouchScreen` in `script.js` tells them apart. */
+@media (pointer: coarse) {
+    .typing-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: sticky;
+        bottom: 0;
+        /* reaches past the page's padding to both edges of the screen */
+        margin: 16px calc(50% - 50vw) 0;
+        padding: 6px 4px;
+        border-top: 1px solid var(--line);
+        background: var(--page-background);
+    }
+
+    /* The panel's Pencil key takes its place. */
+    .pencil-checkbox {
+        display: none;
+    }
+
+    /* Keeps quick taps from zooming the page, and long ones from selecting text. Safari knows
+       `user-select` only by its prefixed name. */
+    .typing-panel,
+    .entry-grid {
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+.panel-clue-area,
+.panel-keys {
+    width: 100%;
+    /* keeps the keys within reach of each other on a tablet */
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.panel-clue-area {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.panel-clue {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    /* Two lines of clue, the gap below them, and the squares with the lines around them. Few clues
+       need more, so the panel rarely changes height between clues. */
+    min-height: calc(2 * 1.2rem + 4px + 30px);
+    text-align: center;
+}
+
+.panel-clue .clue-text {
+    margin: auto 0;
+}
+
+.panel-clue .entry-grid-holder {
+    max-width: 100%;
+}
+
+/* larger than the page's squares, unless a long answer needs them to shrink */
+.panel-clue .entry-grid-answer {
+    grid-auto-columns: minmax(0, 28px);
+    grid-template-rows: 28px;
+}
+
+/* The grid's columns and row, set just above, give the squares their size. Elsewhere on the page,
+   each square is a fixed 20px. */
+.panel-clue .entry-cell {
+    width: auto;
+    height: auto;
+    font-size: 19px;
+}
+
+.panel-clue .cursor {
+    height: 100%;
+}
+
+.clue-arrow {
+    flex: 0 0 40px;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 2rem;
+}
+
+.panel-keys {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.key-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key {
+    /* a tenth of the longest row, less the gaps between its keys */
+    flex: 0 1 calc((100% - 9 * 5px) / 10);
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: var(--key-background);
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+}
+
+.wide-key {
+    flex: 1 1 0;
+    font-size: 0.875rem;
+}
+
+.key:active {
+    background: var(--pressed-key-background);
+}
+
+.key[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--page-background);
+}
+
+/* A phone on its side has little height, so the clue goes beside the keys. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .typing-panel {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .panel-clue-area,
+    .panel-keys {
+        flex: 1;
+    }
+
+    .key {
+        height: 36px;
+    }
+}

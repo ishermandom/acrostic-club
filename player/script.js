@@ -77,6 +77,13 @@ class Cell {
     }
 }
 
+// Tells whether the solver mainly points with a finger, as on a phone or a tablet. The page's width
+// can't tell: zooming in on a computer makes the page as narrow as a phone's. `typing_panel.css`
+// asks the same question.
+function isTouchScreen() {
+    return window.matchMedia("(pointer: coarse)").matches;
+}
+
 // Makes the page element that shows a clue's text after its number, as in "7. Tall tree".
 function makeClueText(number, text) {
     const clueNumber = document.createElement("span");
@@ -89,7 +96,11 @@ function makeClueText(number, text) {
 }
 
 class Grid {
-    constructor(puzzle) {
+    // The typing panel shows a copy of the current answer's grid. For a copy, `original` is the grid
+    // that it shows. Selecting a square in the copy puts the cursor in the original, and both then
+    // show the cursor.
+    constructor(puzzle, original = null) {
+        this.original = original ?? this;
         this.nodeGridHolder = document.createElement("div");
         this.nodeGridHolder.className = "entry-grid-holder";
         this.nodeGrid = document.createElement("div");
@@ -113,7 +124,7 @@ class Grid {
                     e.clientX < right + GRID_LINE_WIDTH
                 ) {
                     // Puts the cursor before the square, so that the next letter goes in it.
-                    puzzle.placeCursor(grid, cell.value);
+                    puzzle.placeCursor(grid.original, cell.value);
                     puzzle.render();
                     return;
                 }
@@ -128,8 +139,12 @@ class Grid {
     }
     render(selectedGrid, highlightedValue) {
         for (const cell of this.cells) {
-            cell.render(selectedGrid === this, highlightedValue);
+            cell.render(selectedGrid === this.original, highlightedValue);
         }
+    }
+    // Draws the cursor after the grid's last square.
+    drawCursorAtEnd() {
+        this.cells.at(-1).nodeCursor.className = "cursor cursor-end";
     }
     cellForValue(value) {
         return this.cells.find((cell) => cell.value === value);
@@ -215,6 +230,7 @@ class Puzzle {
             controls.appendChild(shareBox);
         }
         this.pencilp = document.createElement("p");
+        this.pencilp.className = "pencil-checkbox";
         this.pencil = document.createElement("input");
         this.pencil.type = "checkbox";
         this.pencil.id = "pencil";
@@ -277,12 +293,21 @@ class Puzzle {
             var p = document.createElement("div");
             p.className = "clue";
             this.nodeClues.appendChild(p);
-            var grid = new Grid(this);
+            const grid = new Grid(this);
             // the clue's text and answer
             grid.nodeClue = p;
             grid.nodeGrid.className += " entry-grid-answer";
             grid.clue = clue;
-            p.appendChild(makeClueText(index + 1, clue.clue));
+            const clueText = makeClueText(index + 1, clue.clue);
+            // On a touch screen, tapping the clue's text selects its answer too, since the answer's
+            // squares are small targets for a finger.
+            clueText.addEventListener("click", () => {
+                if (isTouchScreen()) {
+                    this.placeCursor(grid, grid.cells[0].value);
+                    this.render();
+                }
+            });
+            p.appendChild(clueText);
             p.appendChild(grid.nodeGridHolder);
             for (var i = 0; i < clue.answer_letters.length; i++) {
                 var cell = new Cell(this.quote.cells[clue.indices[i]].value);
@@ -292,6 +317,8 @@ class Puzzle {
             this.grids.push(grid);
         }
         this.placeCursor(this.quote, this.quote.cells[0].value);
+        this.typingPanel = new TypingPanel(this);
+        this.div.appendChild(this.typingPanel.node);
         this.url = url;
     }
     loadFromStorage() {
@@ -353,8 +380,9 @@ class Puzzle {
             clue.nodeClue.classList.toggle("is-current", hasSelectedLetter);
         }
         if (this.isCursorAtEnd) {
-            this.selectedGrid.cells.at(-1).nodeCursor.className = "cursor cursor-end";
+            this.selectedGrid.drawCursorAtEnd();
         }
+        this.typingPanel.render(highlightedValue);
         const wasHidden = this.solution.hidden;
         this.solution.hidden = !this.isSolved();
         // The solution appears above the quotation, which the solver may have scrolled past.
@@ -381,6 +409,9 @@ class Puzzle {
         // an answer's last letter. The next letter then goes in the first square, so
         // `selectedValue` is that square's value.
         this.isCursorAtEnd = false;
+        // Whether the solver has just typed a letter on the typing panel, which moved the cursor on
+        // to this square. The panel sets this after each letter, and any other move ends it.
+        this.hasJustTyped = false;
     }
     // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
     moveCursor(grid, value) {
@@ -403,6 +434,10 @@ class Puzzle {
     }
     scrollToCursor() {
         const grid = this.selectedGrid;
+        // On a touch screen, an answer's square is always in view: the typing panel shows it.
+        if (grid.nodeClue && isTouchScreen()) {
+            return;
+        }
         const cell = this.isCursorAtEnd ? grid.cells.at(-1) : grid.cellForValue(this.selectedValue);
         // An answer's square needs its clue in view too. The quotation and source have no clues.
         const target = grid.nodeClue ?? cell.nodeCell;
@@ -435,6 +470,10 @@ class Puzzle {
         if (this.selectedValue.mutable) {
             this.setGuess("", "");
         }
+    }
+    togglePencil() {
+        this.pencil.checked = !this.pencil.checked;
+        this.render();
     }
     setGuessAt(position, guess, marker, time, breaker) {
         var value = this.quote.cells[position].value;
@@ -507,7 +546,7 @@ class Puzzle {
             this.render();
         } else if (event.key === "`") {
             event.preventDefault();
-            this.pencil.checked = !this.pencil.checked;
+            this.togglePencil();
         }
     }
 }
