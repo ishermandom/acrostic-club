@@ -21,7 +21,7 @@ class Cell {
         this.nodeCell.appendChild(this.nodeCursor);
         this.value = value;
     }
-    render(selected_grid, selected_value) {
+    render(selectedGrid, selectedValue) {
         this.nodeCell.className = "entry-cell ";
 
         if (this.value.guess == " ") {
@@ -39,8 +39,8 @@ class Cell {
         }
 
         this.nodeCursor.className = "cursor ";
-        if (selected_grid) {
-            if (selected_value == this.value) {
+        if (selectedGrid) {
+            if (selectedValue == this.value) {
                 this.nodeCursor.className += "cursor-both ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-both ";
@@ -52,7 +52,7 @@ class Cell {
                 }
             }
         } else {
-            if (selected_value == this.value) {
+            if (selectedValue == this.value) {
                 this.nodeCursor.className += "cursor-cell ";
                 if (this.value.mutable) {
                     this.nodeCell.className += "content-guess-cell ";
@@ -91,8 +91,8 @@ class Grid {
                     e.clientX >= rect.left - CELL_SIZE &&
                     e.clientX < right - CELL_SIZE
                 ) {
-                    puzzle.cursor_value = cell.value;
-                    puzzle.cursor_grid = grid;
+                    puzzle.cursorValue = cell.value;
+                    puzzle.cursorGrid = grid;
                     puzzle.render();
                     return;
                 }
@@ -105,31 +105,31 @@ class Grid {
         this.nodeGrid.appendChild(cell.nodeCell);
         this.cells.push(cell);
     }
-    render(selected_grid, selected_value) {
+    render(selectedGrid, selectedValue) {
         for (const cell of this.cells) {
-            cell.render(selected_grid == this, selected_value);
+            cell.render(selectedGrid == this, selectedValue);
         }
     }
-    cell_for_value(value) {
+    cellForValue(value) {
         return this.cells.find((cell) => cell.value == value);
     }
-    delta_cell(cell, delta) {
+    deltaCell(cell, delta) {
         var index = this.cells.findIndex((c2) => cell == c2);
-        let puzzle_width = window
+        let puzzleWidth = window
             .getComputedStyle(this.nodeGrid)
             .gridTemplateColumns.split(" ").length;
         if (delta == 1 || delta == -1) {
             index = (index + delta + this.cells.length * 100) % this.cells.length;
         } else if (delta == 2) {
-            index = index + puzzle_width;
+            index = index + puzzleWidth;
             if (index > this.cells.length) {
-                index = index % puzzle_width;
+                index = index % puzzleWidth;
             }
         } else if (delta == -2) {
-            index = index - puzzle_width;
+            index = index - puzzleWidth;
             if (index < 0) {
-                while (index + puzzle_width < this.cells.length) {
-                    index += puzzle_width;
+                while (index + puzzleWidth < this.cells.length) {
+                    index += puzzleWidth;
                 }
             }
         }
@@ -137,8 +137,8 @@ class Grid {
         console.assert(result);
         return result;
     }
-    delta_value(value, delta) {
-        return this.delta_cell(this.cell_for_value(value), delta).value;
+    deltaValue(value, delta) {
+        return this.deltaCell(this.cellForValue(value), delta).value;
     }
 }
 
@@ -162,12 +162,12 @@ class Puzzle {
             );
             controls.appendChild(a);
         } else {
-            let share_box = document.createElement("p");
+            let shareBox = document.createElement("p");
             let input = document.createElement("input");
             input.type = "text";
             input.value = window.location.href;
             input.readonly = "readonly";
-            share_box.appendChild(input);
+            shareBox.appendChild(input);
             let button = document.createElement("button");
             button.appendChild(document.createTextNode("Copy multiplayer link"));
             let div = document.createElement("span");
@@ -184,10 +184,10 @@ class Puzzle {
                     }, 3000);
                 }
             });
-            share_box.appendChild(button);
+            shareBox.appendChild(button);
             div.appendChild(alert);
-            share_box.appendChild(div);
-            controls.appendChild(share_box);
+            shareBox.appendChild(div);
+            controls.appendChild(shareBox);
         }
         this.pencilp = document.createElement("p");
         this.pencil = document.createElement("input");
@@ -272,8 +272,8 @@ class Puzzle {
             this.clues[index] = grid;
             this.grids.push(grid);
         }
-        this.cursor_grid = this.quote;
-        this.cursor_value = this.quote.cells[0].value;
+        this.cursorGrid = this.quote;
+        this.cursorValue = this.quote.cells[0].value;
         this.url = url;
     }
     loadFromStorage() {
@@ -324,11 +324,11 @@ class Puzzle {
         );
     }
     render() {
-        this.quote.render(this.cursor_grid, this.cursor_value);
-        this.source.render(this.cursor_grid, this.cursor_value);
+        this.quote.render(this.cursorGrid, this.cursorValue);
+        this.source.render(this.cursorGrid, this.cursorValue);
         for (var clue of this.clues) {
-            clue.render(this.cursor_grid, this.cursor_value);
-            const hasCursorLetter = clue.cell_for_value(this.cursor_value) !== undefined;
+            clue.render(this.cursorGrid, this.cursorValue);
+            const hasCursorLetter = clue.cellForValue(this.cursorValue) !== undefined;
             clue.nodeClue.classList.toggle("is-current", hasCursorLetter);
         }
         const wasHidden = this.solution.hidden;
@@ -349,32 +349,32 @@ class Puzzle {
     }
     // Moves the cursor to a square in a grid, and scrolls the page if the square is out of view.
     moveCursor(grid, value) {
-        this.cursor_grid = grid;
-        this.cursor_value = value;
+        this.cursorGrid = grid;
+        this.cursorValue = value;
         // An answer's square needs its clue in view too. The quotation and source have no clues.
-        const target = grid.nodeClue ?? grid.cell_for_value(value).nodeCell;
+        const target = grid.nodeClue ?? grid.cellForValue(value).nodeCell;
         target.scrollIntoView({ block: "nearest" });
     }
-    delta_cursor(delta) {
-        this.moveCursor(this.cursor_grid, this.cursor_grid.delta_value(this.cursor_value, delta));
+    deltaCursor(delta) {
+        this.moveCursor(this.cursorGrid, this.cursorGrid.deltaValue(this.cursorValue, delta));
     }
-    set_guess(guess, marker) {
+    setGuess(guess, marker) {
         var time = Date.now();
-        if (this.cursor_value.time >= time) {
-            time = this.cursor_value.time + 1;
+        if (this.cursorValue.time >= time) {
+            time = this.cursorValue.time + 1;
         }
         var breaker = Math.round(Math.random() * 1000000000);
-        this.cursor_value.guess = guess;
-        this.cursor_value.marker = marker;
-        this.cursor_value.time = time;
-        this.cursor_value.breaker = breaker;
+        this.cursorValue.guess = guess;
+        this.cursorValue.marker = marker;
+        this.cursorValue.time = time;
+        this.cursorValue.breaker = breaker;
         if (this.socket) {
             let message = {};
-            message[this.cursor_value.id] = { time, breaker, guess: guess, marker: marker };
+            message[this.cursorValue.id] = { time, breaker, guess: guess, marker: marker };
             this.socket.send(JSON.stringify(message));
         }
     }
-    set_guess_at(position, guess, marker, time, breaker) {
+    setGuessAt(position, guess, marker, time, breaker) {
         var value = this.quote.cells[position].value;
         if (time < value.time) {
             return;
@@ -394,30 +394,30 @@ class Puzzle {
         }
         if (event.key.match(/^[a-zA-Z0-9]$/)) {
             event.preventDefault();
-            if (this.cursor_value.mutable) {
-                this.set_guess(event.key.toUpperCase(), this.pencil.checked ? "pencil" : "pen");
+            if (this.cursorValue.mutable) {
+                this.setGuess(event.key.toUpperCase(), this.pencil.checked ? "pencil" : "pen");
             }
-            this.delta_cursor(1);
+            this.deltaCursor(1);
             this.saveToStorage();
             this.render();
         } else if (event.code == "ArrowLeft") {
             event.preventDefault();
-            this.delta_cursor(-1);
+            this.deltaCursor(-1);
             this.render();
         } else if (event.code == "ArrowRight") {
             event.preventDefault();
-            this.delta_cursor(1);
+            this.deltaCursor(1);
             this.render();
         } else if (event.code == "ArrowUp") {
             event.preventDefault();
-            if (this.cursor_grid == this.quote) {
-                this.delta_cursor(-2);
+            if (this.cursorGrid == this.quote) {
+                this.deltaCursor(-2);
                 this.render();
             }
         } else if (event.code == "ArrowDown") {
             event.preventDefault();
-            if (this.cursor_grid == this.quote) {
-                this.delta_cursor(2);
+            if (this.cursorGrid == this.quote) {
+                this.deltaCursor(2);
                 this.render();
             }
         } else if (event.code == "Tab" || event.code == "Enter") {
@@ -428,25 +428,25 @@ class Puzzle {
             }
             const grid =
                 this.grids[
-                    (this.grids.indexOf(this.cursor_grid) + delta + this.grids.length) %
+                    (this.grids.indexOf(this.cursorGrid) + delta + this.grids.length) %
                         this.grids.length
                 ];
             this.moveCursor(grid, grid.cells[0].value);
             this.render();
         } else if (event.code == "Backspace") {
             event.preventDefault();
-            this.delta_cursor(-1);
-            if (this.cursor_value.mutable) {
-                this.set_guess("", "");
+            this.deltaCursor(-1);
+            if (this.cursorValue.mutable) {
+                this.setGuess("", "");
             }
             this.saveToStorage();
             this.render();
         } else if (event.code == "Space") {
             event.preventDefault();
-            if (this.cursor_value.mutable) {
-                this.set_guess("", "");
+            if (this.cursorValue.mutable) {
+                this.setGuess("", "");
             }
-            this.delta_cursor(1);
+            this.deltaCursor(1);
             this.saveToStorage();
             this.render();
         } else if (event.key == "`") {
@@ -456,7 +456,7 @@ class Puzzle {
     }
 }
 
-async function load_puzzle(url, room) {
+async function loadPuzzle(url, room) {
     var data = await fetch(url);
     var socket;
     if (room) {
@@ -472,23 +472,17 @@ async function load_puzzle(url, room) {
         socket.addEventListener("open", (event) => {
             console.log("connected websocket", event);
         });
-        first_message = true;
+        firstMessage = true;
         socket.addEventListener("message", (event) => {
             let data = JSON.parse(event.data);
-            if (first_message) {
+            if (firstMessage) {
                 if (Object.keys(data).length == 0) {
                     puzzle.loadFromStorage();
                 }
             }
-            first_message = false;
+            firstMessage = false;
             for (var x in data) {
-                puzzle.set_guess_at(
-                    x,
-                    data[x].guess,
-                    data[x].marker,
-                    data[x].time,
-                    data[x].breaker,
-                );
+                puzzle.setGuessAt(x, data[x].guess, data[x].marker, data[x].time, data[x].breaker);
             }
             puzzle.saveToStorage();
             puzzle.render();
@@ -512,7 +506,7 @@ async function main() {
         // The puzzle's number is in its file's name, as in `./puzzles/puzzle1455.json`.
         const puzzleNumber = puzzle.match(/(\d+)\.json$/)?.[1] ?? "";
         document.querySelector("h1").textContent = `Puzzle ${puzzleNumber}`;
-        await load_puzzle(puzzle, room);
+        await loadPuzzle(puzzle, room);
     } else {
         // With no puzzle to open, go to the list of them.
         window.location.replace(".");
