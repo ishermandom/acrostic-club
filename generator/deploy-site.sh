@@ -16,5 +16,6 @@ cd "$(dirname "$0")/.." || exit 1
 # too.
 RUSTC_BOOTSTRAP=1 cargo run -p acrostic-generator -- global site || exit 1
 
-# `firebase.json` names the folder to upload.
+# `firebase.json` names the folder to upload. Its `no-cache` setting still lets
+# browsers keep the files, but has them check for new versions before each use.
 npx firebase-tools deploy --only hosting --project acrostic-club
