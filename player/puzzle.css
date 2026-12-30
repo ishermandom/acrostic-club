@@ -21,10 +21,6 @@
     font-size: 1.75rem;
 }
 
-.pencil-checkbox {
-    margin: 0 0 14px;
-}
-
 .entry-grid {
     display: grid;
     gap: 1px;
@@ -70,6 +66,29 @@
 
 .source-note {
     color: var(--quiet-text);
+}
+
+/* The pencil checkbox and the key that switches it, at the far end of the source's row. */
+.pencil-label {
+    margin-left: auto;
+}
+
+.pencil-label kbd {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    border-radius: 4px;
+    background: var(--key-background);
+    font: inherit;
+    /* The backquote is a small mark near the top of its line. A large font makes it readable, and a
+       line taller than the key lowers the mark to the key's middle. The rest of the line is empty, so
+       `overflow` can cut it off. */
+    font-size: 1.5rem;
+    line-height: 32px;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: middle;
 }
 
 .clues-holder {

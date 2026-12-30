@@ -20,7 +20,7 @@
     --pen: rgb(0, 0, 0);
     --pencil: rgb(120, 120, 128);
 
-    /* the keys on a touch screen's typing panel */
+    /* the keys on a touch screen's typing panel, and the backquote key beside the pencil checkbox */
     --key-background: rgb(232, 232, 238);
     --pressed-key-background: rgb(200, 200, 210);
 

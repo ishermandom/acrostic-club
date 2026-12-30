@@ -31,17 +31,20 @@
 
       <!-- `puzzle.js` fills this in and shows it once the puzzle loads. -->
       <div id="contents" hidden>
-        <p class="pencil-checkbox">
-          <input type="checkbox" id="pencil" /><label for="pencil">Pencil (key: `)</label>
-        </p>
         <p class="solution" hidden></p>
 
-        <!-- The quotation and its source stay in view together while the clues scroll. The script puts
-             the quotation's squares above the row, and the source's squares at the row's start. -->
+        <!-- The quotation, its source, and the pencil checkbox stay in view together while the clues
+             scroll. The script puts the quotation's squares above the row, and the source's squares at
+             the row's start. -->
         <div class="quotation">
           <div class="source-row">
             <span class="source-note">Quotation’s source: the answers’ first letters</span>
             <span class="mistake-note" hidden>All filled in, with a mistake somewhere</span>
+            <label class="pencil-label">
+              <input type="checkbox" id="pencil" />
+              <!-- The word "pencil" looks the way that penciled letters do. -->
+              Write guesses in <span class="content-guess-pencil">pencil</span> <kbd>`</kbd> key
+            </label>
           </div>
         </div>
 
