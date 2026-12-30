@@ -47,6 +47,9 @@ To run only these tests, use `npm test` in `player-tests/`. To run all the other
 checks, without installing Playwright, use
 `./run_tests.sh --skip-browser-tests`.
 
+`generator/deploy-site.sh` runs `./run_tests.sh` before it publishes the site,
+and takes `--skip-browser-tests` too.
+
 ## License
 
 Everything here is licensed under the GNU General Public License, version 3, in

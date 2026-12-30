@@ -3,11 +3,24 @@
 # Hosting serves. The script rebuilds `build/site` from this checkout's files as
 # they stand, so run it from an up-to-date `main` with no uncommitted changes.
 #
+# Usage: deploy-site.sh [--skip-browser-tests]
+#
+# The script first runs `run_tests.sh`, and publishes nothing if a check fails.
+# The first time, that installs Playwright and the browser it uses, for the
+# browser tests. To publish without those, pass `--skip-browser-tests`.
+#
 # The upload needs a Google account that can deploy to the `acrostic-club`
 # Firebase project. Log in once beforehand with `npx firebase-tools login`.
 
 # `$0` is this script's path, so its folder's parent is the checkout root.
 cd "$(dirname "$0")/.." || exit 1
+
+# `$@` passes on `--skip-browser-tests`, if given.
+if ! ./run_tests.sh "$@"; then
+  echo "Published nothing, since a check failed. If the browser tests can't" \
+    "run on this computer, pass --skip-browser-tests." >&2
+  exit 1
+fi
 
 # The generator uses unstable Rust features, which only a nightly compiler
 # accepts by default. `RUSTC_BOOTSTRAP=1` makes a stable compiler accept them
