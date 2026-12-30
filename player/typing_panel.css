@@ -1,5 +1,5 @@
-/* The puzzle page's typing panel, which `typing_panel.js` makes, and the page's other changes for
-   touch screens. */
+/* The puzzle page's typing panel, whose script is `typing_panel.js`, and the page's other changes
+   for touch screens. */
 
 .typing-panel {
     display: none;

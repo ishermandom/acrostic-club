@@ -4,24 +4,31 @@
 
 const LETTER_KEY_ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 
-// Makes a button that acts as soon as a finger lands. Waiting for a click would lose letters: when
-// two thumbs type quickly, the second lands before the first lifts, and overlapping touches don't
+// Makes a button act as soon as a finger lands. Waiting for a click would lose presses: when two
+// thumbs type quickly, the second lands before the first lifts, and overlapping touches don't
 // reliably click.
+function actOnPress(button, action) {
+    button.addEventListener("pointerdown", action);
+}
+
+// Makes one of the panel's keys.
 function makeKey(label, className, action) {
     const key = document.createElement("button");
     key.type = "button";
     key.className = className;
     key.append(label);
-    key.addEventListener("pointerdown", action);
+    actOnPress(key, action);
     return key;
 }
 
 class TypingPanel {
     constructor(puzzle) {
         this.puzzle = puzzle;
-        this.node = document.createElement("div");
-        this.node.className = "typing-panel";
-        this.node.append(this.makeClueArea(), this.makeKeys());
+        this.node = document.querySelector(".typing-panel");
+        this.node.append(this.makeKeys());
+        this.nodeClue = document.querySelector(".panel-clue");
+        actOnPress(document.getElementById("previous-clue"), () => this.moveToClue(-1));
+        actOnPress(document.getElementById("next-clue"), () => this.moveToClue(1));
         // The cursor may start on a square without a clue, such as a digit.
         this.showClue(puzzle.clues[0]);
         // Whatever the page scrolls to should stop above the panel, not behind it. The height is 0
@@ -29,20 +36,6 @@ class TypingPanel {
         new ResizeObserver(() => {
             document.documentElement.style.scrollPaddingBottom = `${this.node.offsetHeight}px`;
         }).observe(this.node);
-    }
-    makeClueArea() {
-        this.nodeClue = document.createElement("div");
-        this.nodeClue.className = "panel-clue";
-
-        const previousClue = makeKey("‹", "clue-arrow", () => this.moveToClue(-1));
-        previousClue.ariaLabel = "Previous clue";
-        const nextClue = makeKey("›", "clue-arrow", () => this.moveToClue(1));
-        nextClue.ariaLabel = "Next clue";
-
-        const clueArea = document.createElement("div");
-        clueArea.className = "panel-clue-area";
-        clueArea.append(previousClue, this.nodeClue, nextClue);
-        return clueArea;
     }
     makeKeys() {
         const rows = LETTER_KEY_ROWS.map((letters) => {

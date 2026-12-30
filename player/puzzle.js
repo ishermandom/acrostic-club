@@ -183,28 +183,11 @@ class Grid {
 
 class Puzzle {
     constructor(url, puzzle) {
-        this.div = document.createElement("div");
         this.puzzle = puzzle;
         this.grids = [];
-        this.pencilp = document.createElement("p");
-        this.pencilp.className = "pencil-checkbox";
-        this.pencil = document.createElement("input");
-        this.pencil.type = "checkbox";
-        this.pencil.id = "pencil";
-        this.pencill = document.createElement("label");
-        this.pencill.htmlFor = "pencil";
-        this.pencill.appendChild(document.createTextNode("Pencil (key: `)"));
-        this.pencilp.appendChild(this.pencil);
-        this.pencilp.appendChild(this.pencill);
-        this.div.appendChild(this.pencilp);
 
-        this.solution = document.createElement("p");
-        this.solution.className = "solution";
-        this.solution.appendChild(document.createTextNode(puzzle.quote));
-        this.solution.appendChild(document.createElement("br"));
-        this.solution.appendChild(document.createTextNode(puzzle.source));
-        this.solution.hidden = true;
-        this.div.appendChild(this.solution);
+        this.solution = document.querySelector(".solution");
+        this.solution.append(puzzle.quote, document.createElement("br"), puzzle.source);
 
         this.quote = new Grid(this);
         this.quote.nodeGrid.className += " entry-grid-quote";
@@ -217,22 +200,15 @@ class Puzzle {
         this.source = new Grid(this);
         this.source.nodeGrid.className += " entry-grid-source";
         this.grids.push(this.source);
-        this.sourceNote = document.createElement("span");
-        this.sourceNote.className = "source-note";
-        this.sourceNote.append("Quotation’s source: the answers’ first letters");
-        this.mistakeNote = document.createElement("span");
-        this.mistakeNote.append("All filled in, with a mistake somewhere");
-        const sourceRow = document.createElement("div");
-        sourceRow.className = "source-row";
-        sourceRow.append(this.source.nodeGridHolder, this.sourceNote, this.mistakeNote);
-        // The quotation and its source stay in view together.
-        const quotation = document.createElement("div");
-        quotation.className = "quotation";
-        quotation.append(this.quote.nodeGridHolder, sourceRow);
-        this.div.appendChild(quotation);
+        this.sourceNote = document.querySelector(".source-note");
+        this.mistakeNote = document.querySelector(".mistake-note");
+        // The checkbox for writing letters in pencil rather than pen.
+        this.pencil = document.getElementById("pencil");
+        const quotation = document.querySelector(".quotation");
+        quotation.prepend(this.quote.nodeGridHolder);
+        document.querySelector(".source-row").prepend(this.source.nodeGridHolder);
         this.clues = [];
-        this.nodeClues = document.createElement("div");
-        this.nodeClues.className = "clues-holder";
+        this.nodeClues = document.querySelector(".clues-holder");
         // The stylesheet makes the columns of clues wide enough for the longest answer.
         const longestAnswer = Math.max(...puzzle.clues.map((clue) => clue.answer_letters.length));
         this.nodeClues.style.setProperty("--longest-answer", longestAnswer);
@@ -243,7 +219,6 @@ class Puzzle {
             const quotationHeight = `${quotation.offsetHeight}px`;
             this.nodeClues.style.setProperty("--quotation-height", quotationHeight);
         }).observe(quotation);
-        this.div.appendChild(this.nodeClues);
         for (const [index, clue] of puzzle.clues.entries()) {
             var cell = new Cell(this.quote.cells[clue.indices[0]].value);
             this.source.addCell(cell);
@@ -275,7 +250,6 @@ class Puzzle {
         }
         this.placeCursor(this.quote, this.quote.cells[0].value);
         this.typingPanel = new TypingPanel(this);
-        this.div.appendChild(this.typingPanel.node);
         this.completionSound = new CompletionSound();
         this.url = url;
     }
@@ -478,7 +452,7 @@ async function loadPuzzle(url) {
     var data = await fetch(url);
     var puzzle = await data.json();
     puzzle = new Puzzle(url, puzzle);
-    document.getElementById("contents").appendChild(puzzle.div);
+    document.getElementById("contents").hidden = false;
     document.addEventListener("keydown", function (event) {
         puzzle.onKeydown(event);
     });

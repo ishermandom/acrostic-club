@@ -29,7 +29,37 @@
         </p>
       </header>
 
-      <div id="contents"></div>
+      <!-- `puzzle.js` fills this in and shows it once the puzzle loads. -->
+      <div id="contents" hidden>
+        <p class="pencil-checkbox">
+          <input type="checkbox" id="pencil" /><label for="pencil">Pencil (key: `)</label>
+        </p>
+        <p class="solution" hidden></p>
+
+        <!-- The quotation and its source stay in view together while the clues scroll. The script puts
+             the quotation's squares above the row, and the source's squares at the row's start. -->
+        <div class="quotation">
+          <div class="source-row">
+            <span class="source-note">Quotation’s source: the answers’ first letters</span>
+            <span class="mistake-note" hidden>All filled in, with a mistake somewhere</span>
+          </div>
+        </div>
+
+        <div class="clues-holder"></div>
+
+        <!-- Only touch screens show this panel. `typing_panel.js` adds its keys. -->
+        <div class="typing-panel">
+          <div class="panel-clue-area">
+            <button type="button" id="previous-clue" class="clue-arrow" aria-label="Previous clue">
+              ‹
+            </button>
+            <div class="panel-clue"></div>
+            <button type="button" id="next-clue" class="clue-arrow" aria-label="Next clue">
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
 
       <footer>
         <a href="./ACKNOWLEDGEMENTS.txt">Acknowledgements</a>
