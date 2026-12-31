@@ -49,10 +49,6 @@ chooses.
 - [ ] **[maybe] Add rarer short words to the lexicon** — it lacks familiar ones
       such as `yodel` and `zesty`. Lowering wordfreq's cutoff for short words
       from Zipf 2.5 to 2 would add about 11,000 words, most of them junk.
-- [ ] **[maybe] Keep out words that the quote spells across a space** — the
-      answer I DIG IT keeps out the answer DIGIT, but a quote that says "I dig
-      it" doesn't. `run_together_stretches` in `answer_lexicon.rs` finds such
-      words.
 - [ ] **Choose the fresh puzzles' answers** — run the `quote`, `letters`, and
       `answers` stages on each quote that stage 0 now accepts but has no puzzle,
       leaving the existing puzzles untouched.
@@ -205,3 +201,15 @@ losing work.
 - [ ] **Save the reply cache when a run fails** — `run_with_interrupts` returns
       the main future's error before running the cleanup that writes cached
       replies, so one failed model request loses every reply the run gathered.
+
+---
+
+## Backlog
+
+**Goal:** keep track of ideas that are worth remembering, but that no milestone
+needs.
+
+- [ ] **[maybe] Keep out words that the quote spells across a space** — the
+      answer I DIG IT keeps out the answer DIGIT, but a quote that says "I dig
+      it" doesn't. The search would so rarely choose such an answer that a rule
+      against it would hardly ever change a puzzle.
