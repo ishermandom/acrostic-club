@@ -1,6 +1,6 @@
-// An integer program: whole-number variables, each with the values it may take and a cost, and
-// requirements that bound sums of the variables. A solver finds values that meet every requirement
-// at the lowest total cost, where each variable adds its cost times its value.
+// An integer program: whole-number variables, each with the values it may take, and requirements
+// that bound sums of the variables. A solver finds values that meet every requirement. Any values
+// that meet them all serve equally well.
 //
 // Any code can pose a program, but solving one takes the HiGHS solver, which comes only with the
 // `highs` feature (see `highs_solver.rs`). Without the feature, every solve fails.
@@ -20,8 +20,7 @@
 // ```
 //
 // Choosing ALMOND and BUTTER gives the sums 1, 1, 2, and 1, which meets every requirement. Choosing
-// BOTTLE in place of BUTTER makes two L's, one more than the quote holds. Every cost in the answer
-// search is zero, so any choice that meets the requirements serves equally well.
+// BOTTLE in place of BUTTER makes two L's, one more than the quote holds.
 
 use std::time::Duration;
 
@@ -63,14 +62,6 @@ impl Bound {
 #[derive(Clone, Copy, Debug)]
 pub struct Variable(pub usize);
 
-// What a program says about one of its variables.
-pub struct VariableSettings {
-    // The values that the variable may take.
-    pub bound: Bound,
-    // How much each unit of the variable's value adds to the total that the solver minimizes.
-    pub cost: f64,
-}
-
 // A sum of variables, each times an amount, that must land within a bound.
 pub struct Requirement {
     pub bound: Bound,
@@ -80,7 +71,9 @@ pub struct Requirement {
 // An integer program, built up one variable and one requirement at a time.
 #[derive(Default)]
 pub struct IntegerProgram {
-    pub variables: Vec<VariableSettings>,
+    // The values that each variable may take.
+    pub variables: Vec<Bound>,
+    // The requirements that the variables' values must meet together.
     pub requirements: Vec<Requirement>,
 }
 
@@ -90,10 +83,9 @@ impl IntegerProgram {
         Self::default()
     }
 
-    // Adds a whole-number variable whose value lands within `bound`, and which adds `cost` times
-    // its value to the total that the solver minimizes.
-    pub fn add_variable(&mut self, bound: Bound, cost: f64) -> Variable {
-        self.variables.push(VariableSettings { bound, cost });
+    // Adds a whole-number variable whose value lands within `bound`.
+    pub fn add_variable(&mut self, bound: Bound) -> Variable {
+        self.variables.push(bound);
         Variable(self.variables.len() - 1)
     }
 
@@ -115,31 +107,7 @@ impl IntegerProgram {
         self.requirements.push(Requirement { bound, terms });
     }
 
-    // Penalizes how far the sum of `variables`' values goes past `limit`: each unit of excess adds
-    // `cost` to the total that the solver minimizes. Returns a variable that settles on the excess,
-    // or on 0 when the sum stays within `limit`. For example, with a limit of 1, a sum of 4 makes
-    // an excess of 3, which adds 3 times `cost`.
-    //
-    // The program only requires the variable to be at least the sum less `limit`. The penalty keeps
-    // the solver from setting it any higher, so `cost` must be positive.
-    pub fn penalize_excess(
-        &mut self,
-        variables: impl IntoIterator<Item = Variable>,
-        limit: usize,
-        cost: f64,
-    ) -> Variable {
-        assert!(
-            cost > 0.0,
-            "an excess needs a positive cost to settle on the excess, not {cost}"
-        );
-        let excess = self.add_variable(Bound::AtLeast(0), cost);
-        let terms = variables.into_iter().map(|variable| (variable, 1));
-        self.require_weighted_sum(Bound::AtMost(limit), terms.chain([(excess, -1)]));
-        excess
-    }
-
-    // Solves the program for the values with the lowest total cost, or returns `None` when no
-    // values meet every requirement.
+    // Solves the program, or returns `None` when no values meet every requirement.
     pub fn solve(&self) -> anyhow::Result<Option<Solution>> {
         match run_solver(self, None)? {
             SolveOutcome::Found(solution) => Ok(Some(solution)),

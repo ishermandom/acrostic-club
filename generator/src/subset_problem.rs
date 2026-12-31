@@ -22,12 +22,9 @@ impl<Item> SubsetProblem<Item> {
         let mut program = IntegerProgram::new();
         // Each item's variable is a whole number from 0 to 1: a yes-or-no choice.
         let yes_or_no = Between(0, 1);
-        // Each variable's cost, its weight in the total that the solver minimizes, is zero, so that
-        // no choice is preferred over another.
-        let cost = 0.0;
         let items = items
             .into_iter()
-            .map(|item| (item, program.add_variable(yes_or_no, cost)))
+            .map(|item| (item, program.add_variable(yes_or_no)))
             .collect();
         Self { program, items }
     }

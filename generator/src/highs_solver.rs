@@ -62,10 +62,13 @@ fn solve_within(
 // requirement.
 fn lay_out(program: &IntegerProgram) -> ColProblem {
     let mut problem = RowProblem::default();
+    // HiGHS minimizes the variables' total cost, but any values that meet the requirements serve
+    // equally well, so every variable costs nothing.
+    let cost = 0.0;
     let columns: Vec<Col> = program
         .variables
         .iter()
-        .map(|settings| problem.add_integer_column(settings.cost, as_range(settings.bound)))
+        .map(|&bound| problem.add_integer_column(cost, as_range(bound)))
         .collect();
     for Requirement { bound, terms } in &program.requirements {
         let entries = terms
@@ -89,7 +92,7 @@ fn as_range(bound: Bound) -> (RangeBound<f64>, RangeBound<f64>) {
     (lowest.map(as_float), highest.map(as_float))
 }
 
-// A model that solves `problem` for the lowest total cost.
+// A model that solves `problem`.
 //
 // The settings quiet the solver and make it deterministic, so that a puzzle gets the same answers
 // on every run, under any load: with one thread and a fixed seed, one build of the solver takes the

@@ -163,8 +163,6 @@ fn add_pairings(
     quote_words: &[Vec<QuoteCell>],
 ) -> Vec<Pairing> {
     let yes_or_no = Between(0, 1);
-    // Filling a cell costs nothing: any placement that spreads the letters serves equally well.
-    let filling_cost = 0.0;
     let mut pairings = vec![];
     for (answer, spelling) in answers.iter().enumerate() {
         for (position, character) in spelling.chars().enumerate() {
@@ -179,7 +177,7 @@ fn add_pairings(
                     position,
                     quote_word: cell.word,
                     cell: cell.index,
-                    is_chosen: program.add_variable(yes_or_no, filling_cost),
+                    is_chosen: program.add_variable(yes_or_no),
                 });
             }
         }
