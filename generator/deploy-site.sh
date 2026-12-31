@@ -24,8 +24,11 @@ fi
 
 # The generator uses unstable Rust features, which only a nightly compiler
 # accepts by default. `RUSTC_BOOTSTRAP=1` makes a stable compiler accept them
-# too.
-RUSTC_BOOTSTRAP=1 cargo run -p acrostic-generator -- global site || exit 1
+# too. `--quiet` leaves out Cargo's status lines. It hides the progress bar too,
+# but the tests have already compiled the generator by now.
+echo "Building the site..."
+RUSTC_BOOTSTRAP=1 cargo run --quiet -p acrostic-generator -- global site ||
+  exit 1
 
 # `firebase.json` names the folder to upload. Its `no-cache` setting still lets
 # browsers keep the files, but has them check for new versions before each use.
