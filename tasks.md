@@ -53,13 +53,6 @@ chooses.
       answer I DIG IT keeps out the answer DIGIT, but a quote that says "I dig
       it" doesn't. `run_together_stretches` in `answer_lexicon.rs` finds such
       words.
-- [ ] **[maybe] Prune British spellings from `data/lexicon.json`** — it keeps
-      words such as `centre` and `humour`, whose clues must then signal the
-      spelling; the clue grader flags most clues that don't, but can miss some.
-  - Note: pruning could run the English Speller Database's British detector over
-    the lexicon once, offline.
-  - Note: some British spellings, such as `theatre`, are considered acceptable
-    in American crosswords even when they are unflagged.
 - [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs one
       puzzle at a time, which the chat stage needs, but each HiGHS solve uses
       one thread, so the answers stage keeps only one core busy.
