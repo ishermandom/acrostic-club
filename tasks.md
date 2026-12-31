@@ -18,27 +18,11 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` droppe
 after finishing or dropping the changes below that affect which answers it
 chooses.
 
-- [ ] **Relax the familiarity floors for quotes with no solution**
-      {#relaxed-floors} — the floors in `answer_lexicon.rs` keep out answers
-      that too few solvers know. When even the search's last step finds no
-      answers that fit a quote, try again with lower floors, for that puzzle
-      alone.
-  - Note: lower `POP_CULTURE_COMBINED_FLOOR`, which weighs familiarity together
-    with liveliness, from 13 to 12 and then 11. Only then lower
-    `FAMILIARITY_FLOOR` from 3 to 2. The floors on liveliness alone stay put.
-  - Note: a floor of 2 also needs a change to `FAMILIARITY_SHARES`. It covers
-    ratings 3 to 7, and the search fails on a candidate rated outside them.
 - [ ] **Label the words that only phrases use** {#phrase-word-relations} — about
       220 words, such as `limos`, lack an entry in `data/word_relations.json`.
       About 40 of the phrases that use them are inflected forms such as STRETCH
       LIMOS, which may appear beside LIMO and escapes the cap on inflected
       forms.
-- [ ] **Keep answers without a satisfying clue out of new puzzles** — a few
-      little-known names and terms in published puzzles, such as `bromwich` and
-      `sahitya`, resisted every kind of clue.
-  - Note: neither can be an answer today: the lexicon lacks `sahitya`, and the
-    floors keep out `bromwich`. But #relaxed-floors would let `bromwich` back
-    in.
 - [ ] **[maybe] Add rarer short words to the lexicon** — it lacks familiar ones
       such as `yodel` and `zesty`. Lowering wordfreq's cutoff for short words
       from Zipf 2.5 to 2 would add about 11,000 words, most of them junk.
