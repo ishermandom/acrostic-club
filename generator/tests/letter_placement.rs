@@ -27,9 +27,9 @@ fn answers_that_can_spread_fill_distinct_quote_words() {
     let quote_letters = "Ab Lu Mt Ot Ne Dr";
 
     let placement = place_letters(&["almond", "butter"], quote_letters)
-        .expect("the letters should be placeable");
+        .expect("the letters should match the quote's")
+        .expect("the letters should spread");
 
-    assert_eq!(placement.crowded_letter_count, 0);
     let words = word_of_each_cell(quote_letters);
     for indices in &placement.indices {
         let answer_words: HashSet<usize> = indices.iter().map(|index| words[*index]).collect();
@@ -42,7 +42,8 @@ fn every_cell_holds_the_answer_letter_placed_there() {
     let quote_letters = "Ab Lu Mt Ot Ne Dr";
 
     let placement = place_letters(&["almond", "butter"], quote_letters)
-        .expect("the letters should be placeable");
+        .expect("the letters should match the quote's")
+        .expect("the letters should spread");
 
     let cells: Vec<char> = quote_letters.chars().collect();
     for (answer, indices) in ["ALMOND", "BUTTER"].iter().zip(&placement.indices) {
@@ -58,13 +59,12 @@ fn every_cell_holds_the_answer_letter_placed_there() {
 }
 
 #[test]
-fn a_quote_word_that_one_answer_must_crowd_is_counted() {
-    // A one-word quote leaves each answer one word to fill: FUZZ crowds 3 letters into it beyond
-    // its first, and ED crowds 1.
+fn answers_that_must_crowd_a_quote_word_get_no_placement() {
+    // A one-word quote leaves each answer one word to fill.
     let placement =
-        place_letters(&["fuzz", "ed"], "FUZZED").expect("the letters should be placeable");
+        place_letters(&["fuzz", "ed"], "FUZZED").expect("the letters should match the quote's");
 
-    assert_eq!(placement.crowded_letter_count, 4);
+    assert!(placement.is_none());
 }
 
 #[test]
@@ -74,25 +74,25 @@ fn the_first_answers_that_spread_are_placed() {
         .map(|answers| answers.map(str::to_string).to_vec())
         .to_vec();
 
-    let (answers, placement) =
-        place_first_that_spreads(answer_sets, "AB CD EF").expect("the letters should be placeable");
+    let (answers, _) = place_first_that_spreads(answer_sets, "AB CD EF")
+        .expect("the letters should match the quote's")
+        .expect("the letters should spread");
 
     assert_eq!(answers, ["ade", "cbf"]);
-    assert_eq!(placement.crowded_letter_count, 0);
 }
 
 #[test]
-fn the_least_crowded_answers_are_placed_when_none_spread() {
-    // AB crowds one letter and CDEF two. AE spreads its letters, and CBDF crowds one.
+fn nothing_is_placed_when_no_answers_spread() {
+    // In the first set, AB puts both of its letters into one quote word. In the second, CBDF does
+    // the same with C and D.
     let answer_sets = [["ab", "cdef"], ["ae", "cbdf"]]
         .map(|answers| answers.map(str::to_string).to_vec())
         .to_vec();
 
-    let (answers, placement) =
-        place_first_that_spreads(answer_sets, "AB CD EF").expect("the letters should be placeable");
+    let placed = place_first_that_spreads(answer_sets, "AB CD EF")
+        .expect("the letters should match the quote's");
 
-    assert_eq!(answers, ["ae", "cbdf"]);
-    assert_eq!(placement.crowded_letter_count, 1);
+    assert!(placed.is_none());
 }
 
 #[test]

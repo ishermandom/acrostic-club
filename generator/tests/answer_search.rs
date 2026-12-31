@@ -159,6 +159,8 @@ fn build_priced_search(spellings: &[&'static str], prices: &str) -> AnswerSearch
 }
 
 // A puzzle whose written quote and source are left empty, so that neither rules out any answers.
+// Many tests give each letter a quote word of its own, as in `"A L E R T"`, so that the letters of
+// any answer can spread.
 fn build_puzzle(quote_letters: &str, source_letters: &str) -> PuzzleText {
     PuzzleText {
         quote: String::new(),
@@ -199,14 +201,13 @@ fn the_answers_follow_the_order_of_the_source() {
 }
 
 #[test]
-fn every_letter_fills_its_own_cell_in_a_distinct_quote_word() {
+fn every_letter_fills_its_own_cell() {
     let search = build_search(&["almond", "butter"]);
 
     let choice = search
         .choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"))
         .expect("the puzzle should have answers");
 
-    assert_eq!(choice.crowded_letter_count, 0);
     let cells: HashSet<usize> = choice
         .answers
         .iter()
@@ -273,17 +274,14 @@ fn entries_that_need_letters_the_quote_lacks_are_never_chosen() {
 }
 
 #[test]
-fn answers_that_cannot_spread_are_kept_with_their_crowded_letters_counted() {
-    // The quote's only word must hold all four letters of HAND and all four of SOME, so each answer
-    // crowds the three letters after its first.
+fn a_puzzle_whose_only_answers_cannot_spread_fails() {
+    // The quote's only word must hold all four letters of HAND and all four of SOME.
     let search = build_search(&["hand", "some"]);
 
-    let choice = search
-        .choose_answers(PUZZLE_NUMBER, &build_puzzle("HANDSOME", "HS"))
-        .expect("crowded answers should still be chosen");
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("HANDSOME", "HS"));
 
-    assert_eq!(answers_of(&choice), ["hand", "some"]);
-    assert_eq!(choice.crowded_letter_count, 6);
+    let error = result.expect_err("the letters should crowd");
+    assert!(error.to_string().contains("letters crowd"), "{error}");
 }
 
 #[test]
@@ -312,7 +310,6 @@ fn the_answers_leave_room_to_spread() {
         .expect("the puzzle should have answers");
 
     assert_eq!(answers_of(&choice), ["azd", "czb"]);
-    assert_eq!(choice.crowded_letter_count, 0);
 }
 
 // --- rating targets ---
@@ -610,7 +607,7 @@ fn an_entry_that_appears_in_the_quote_is_never_chosen() {
     let search = build_search(&["alert", "alter"]);
     let puzzle = PuzzleText {
         quote: "Alert!".to_string(),
-        ..build_puzzle("ALERT", "A")
+        ..build_puzzle("A L E R T", "A")
     };
 
     let choice = search
@@ -626,7 +623,7 @@ fn an_entry_whose_possessive_appears_in_the_quote_is_never_chosen() {
     let search = build_search(&["baker", "brake", "soda"]);
     let puzzle = PuzzleText {
         quote: "Baker's ado".to_string(),
-        ..build_puzzle("BAKERS ADO", "BS")
+        ..build_puzzle("B A K E R S A D O", "BS")
     };
 
     let choice = search
@@ -642,7 +639,7 @@ fn an_entry_that_appears_in_the_quote_with_accents_is_never_chosen() {
     let search = build_search(&["pate", "peat"]);
     let puzzle = PuzzleText {
         quote: "Pâté!".to_string(),
-        ..build_puzzle("PATE", "P")
+        ..build_puzzle("P A T E", "P")
     };
 
     let choice = search
@@ -772,7 +769,6 @@ fn swaps_that_crowd_letters_are_undone() {
         .expect("the puzzle should have answers");
 
     assert_eq!(answers_of(&choice), ["alert", "binge", "coast", "dusty"]);
-    assert_eq!(choice.crowded_letter_count, 0);
 }
 
 #[test]

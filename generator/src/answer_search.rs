@@ -24,11 +24,11 @@
 // draw on every candidate, since the shortlist holds too few replacements.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
-// out the search space. Two rules keep that order from crowding letters into a quote word: The
-// chosen answers must at least naively leave room to spread each quote word's copies of a letter.
-// When the letters crowd anyway after the swaps, the search undoes the last swaps, as far back as
-// it takes for the letters to spread. In the rare puzzle where they never do, it keeps the least
-// crowded answers.
+// out the search space. Two rules keep that order from crowding an answer's letters into one quote
+// word: The chosen answers must at least naively leave room to spread each quote word's copies of a
+// letter. When the letters crowd anyway after the swaps, the search undoes the last swaps, as far
+// back as it takes for the letters to spread. In the rare puzzle where they never do, the puzzle
+// fails.
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::sync::Arc;
@@ -265,11 +265,6 @@ pub struct AnswerChoice {
     // quote letters `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and
     // ALMOND is stored as `("almond", [0, 3, 6, 9, 12, 15])`.
     pub answers: Vec<(String, Vec<usize>)>,
-    // How many letters are crowded: placed in a quote word that already holds a letter of the same
-    // answer. Zero means every answer's letters went to distinct quote words. Placing the answers
-    // HAND and SOME into the one-word quote HANDSOME crowds 6 letters: every letter after each
-    // answer's first.
-    pub crowded_letter_count: usize,
 }
 
 // The answer search, holding the data it shares across puzzles.
@@ -368,12 +363,18 @@ impl AnswerSearch {
         .map(|answers| order_by_source(answers, &candidates, &constraints.source))
         .collect::<anyhow::Result<Vec<Vec<String>>>>()?;
 
-        // Takes the highest-scoring set whose letters spread, or if none do, the least crowded. The
-        // quotas leave room to spread, but that doesn't guarantee that the letters can.
-        let (answers, placement) = place_first_that_spreads(answer_sets, &text.quote_letters)?;
+        // Takes the highest-scoring set whose letters spread. The quotas leave room to spread, but
+        // that doesn't guarantee that the letters can.
+        let (answers, placement) = place_first_that_spreads(answer_sets, &text.quote_letters)?
+            .with_context(|| {
+                format!(
+                    "the letters crowd in every set of answers that the search tried for the \
+                     source {:?}",
+                    text.source_letters
+                )
+            })?;
         Ok(AnswerChoice {
             answers: answers.into_iter().zip(placement.indices).collect(),
-            crowded_letter_count: placement.crowded_letter_count,
         })
     }
 
@@ -605,12 +606,7 @@ pub async fn add_answers(puzzle_number: usize, search: &Arc<AnswerSearch>) -> an
         .await
         .with_context(|| format!("while choosing answers for puzzle {puzzle_number}"))?;
     let elapsed = started.elapsed();
-    // A puzzle that crowds letters is worth a look, so its log line says so.
-    let crowding_note = match choice.crowded_letter_count {
-        0 => String::new(),
-        count => format!(", with crowded letters: {count}"),
-    };
-    println!("Puzzle {puzzle_number}: answers in {elapsed:.1?}{crowding_note}");
+    println!("Puzzle {puzzle_number}: answers in {elapsed:.1?}");
     let clues = choice
         .answers
         .into_iter()
