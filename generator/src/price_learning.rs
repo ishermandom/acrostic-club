@@ -81,8 +81,8 @@ pub async fn learn_answer_prices() -> anyhow::Result<()> {
 }
 
 // Chooses answers for `PUZZLE_COUNT` puzzles, without touching the puzzles' own files. Takes quotes
-// in a random order that's the same on every run, and passes over the few puzzles that the search
-// can't answer well.
+// in a random order that's the same on every run, and passes over any puzzle that the search can't
+// answer.
 async fn answer_puzzles(search: &Arc<AnswerSearch>) -> anyhow::Result<Vec<Arc<AnsweredPuzzle>>> {
     let joined_word_bank = JoinedWordBank::read(&joined_word_bank_path()).await?;
     let quote_catalog = QuoteCatalog::load(joined_word_bank).await?;
@@ -126,15 +126,6 @@ async fn answer_puzzles(search: &Arc<AnswerSearch>) -> anyhow::Result<Vec<Arc<An
                 continue;
             }
         };
-        // The swaps can only start from answers without shortfalls.
-        let shortfalls = choice.shortfalls();
-        if !shortfalls.is_empty() {
-            println!(
-                "Skipping puzzle {number}, with {}",
-                shortfalls.join(" and ")
-            );
-            continue;
-        }
         let answers = choice.answers.into_iter().map(|(answer, _)| answer);
         puzzles.push(Arc::new(AnsweredPuzzle {
             number,

@@ -28,13 +28,6 @@ chooses.
     `FAMILIARITY_FLOOR` from 3 to 2. The floors on liveliness alone stay put.
   - Note: a floor of 2 also needs a change to `FAMILIARITY_SHARES`. It covers
     ratings 3 to 7, and the search fails on a candidate rated outside them.
-- [ ] **Cap the solves that one puzzle may take** — rethink the answer search's
-      steps together under a reasonable cap on each puzzle's total. Depends on
-      #relaxed-floors, which adds to those steps.
-  - Note: one puzzle can now take 9 solves: one from the shortlist, then one
-    with and one without room to spread at each of 4 count ranges.
-  - Note: a quote whose words hold no letter twice repeats the same problems in
-    its steps without room to spread.
 - [ ] **Label the words that only phrases use** {#phrase-word-relations} — about
       220 words, such as `limos`, lack an entry in `data/word_relations.json`.
       About 40 of the phrases that use them are inflected forms such as STRETCH

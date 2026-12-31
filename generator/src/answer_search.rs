@@ -11,8 +11,8 @@
 // puzzle are its candidates, and the candidates chosen are its answers.
 //
 // Unlike the annealing search, integer programming can prove that no answers fit a puzzle, rather
-// than merely failing to find them. When no answers match a puzzle's rating distributions closely,
-// the search progressively loosens the match.
+// than merely failing to find them. When the solver finds none that meet these rules, the puzzle
+// fails instead of settling for worse answers, since plenty of other quotes can make puzzles.
 //
 // To save time, the solver first chooses among a shortlist: the candidates that have a price in
 // `data/answer_prices.json`. An answer earns a price when enough of the puzzles that taught the
@@ -24,14 +24,13 @@
 // draw on every candidate, since the shortlist holds too few replacements.
 //
 // Letters are mapped onto the quote after the answers are chosen, to avoid needlessly multiplying
-// out the search space. Two rules keep that order from crowding letters into a quote word: Whenever
-// possible, the chosen answers must at least naively leave room to spread each quote word's copies
-// of a letter. When the letters crowd anyway after the swaps, the search undoes the last swaps, as
-// far back as it takes for the letters to spread.
+// out the search space. Two rules keep that order from crowding letters into a quote word: The
+// chosen answers must at least naively leave room to spread each quote word's copies of a letter.
+// When the letters crowd anyway after the swaps, the search undoes the last swaps, as far back as
+// it takes for the letters to spread. In the rare puzzle where they never do, it keeps the least
+// crowded answers.
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
-use std::fmt;
-use std::iter;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -180,94 +179,9 @@ fn draw_rating_targets(
     targets
 }
 
-// How far the number of answers at each rating may stray from its rating target. At `Within(1)`, a
-// target of 5 answers allows 4 to 6.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum CountRange {
-    // The number of answers at each rating lies within this many of its target.
-    Within(usize),
-    // Any number of answers may take each rating: the rating targets are ignored, as a fallback.
-    Unbounded,
-}
-
-// The count ranges in the order the search tries them, progressively wider. The last ignores the
-// rating targets entirely, as a fallback.
-const COUNT_RANGES: [CountRange; 4] = [
-    CountRange::Within(1),
-    CountRange::Within(2),
-    CountRange::Within(3),
-    CountRange::Unbounded,
-];
-
-impl fmt::Display for CountRange {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        match self {
-            CountRange::Within(range) => {
-                write!(formatter, "rating counts within {range} of their targets")
-            }
-            CountRange::Unbounded => write!(formatter, "rating targets ignored"),
-        }
-    }
-}
-
-// One step of the search: which candidates the solver chooses among, whether the answers must leave
-// room to spread their letters, and how far they may stray from their rating targets.
-#[derive(Clone, Copy, Debug)]
-struct SearchStep {
-    // Whether the solver chooses among the shortlist, rather than among every candidate.
-    uses_shortlist: bool,
-    requires_room_to_spread: bool,
-    count_range: CountRange,
-}
-
-impl fmt::Display for SearchStep {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        let spreading = if self.requires_room_to_spread {
-            "room to spread required"
-        } else {
-            "room to spread not required"
-        };
-        let candidates = if self.uses_shortlist {
-            "the shortlist"
-        } else {
-            "every candidate"
-        };
-        write!(
-            formatter,
-            "{}, {spreading}, choosing among {candidates}",
-            self.count_range
-        )
-    }
-}
-
-// The steps in the order the search tries them: the strictest rules among the shortlist, then every
-// candidate under every count range with room to spread, then every candidate under every count
-// range without it. A puzzle tries every candidate before it loosens a rule, since trying them
-// costs only time. It widens its count ranges before it gives up room to spread: people solving the
-// puzzle can see crowded letters, but would hardly notice a rating target missed by 2 or 3 answers.
-fn search_steps() -> impl Iterator<Item = SearchStep> {
-    let shortlist_step = SearchStep {
-        uses_shortlist: true,
-        requires_room_to_spread: true,
-        count_range: COUNT_RANGES[0],
-    };
-    let every_candidate_steps = [true, false]
-        .into_iter()
-        .cartesian_product(COUNT_RANGES)
-        .map(|(requires_room_to_spread, count_range)| SearchStep {
-            uses_shortlist: false,
-            requires_room_to_spread,
-            count_range,
-        });
-    iter::once(shortlist_step).chain(every_candidate_steps)
-}
-
-// The search's first step, with its strictest rules, where nearly every puzzle finds its answers.
-fn first_step() -> SearchStep {
-    search_steps()
-        .next()
-        .expect("the search should have at least one step")
-}
+// How far the number of answers at each rating may stray from its rating target: a target of 5
+// answers allows 4 to 6.
+const RATING_COUNT_LEEWAY: usize = 1;
 
 // The parts of a puzzle that its answers depend on.
 pub struct PuzzleText {
@@ -351,31 +265,11 @@ pub struct AnswerChoice {
     // quote letters `"AB LU MT OT NE DR"` pair each letter of ALMOND with a letter of BUTTER, and
     // ALMOND is stored as `("almond", [0, 3, 6, 9, 12, 15])`.
     pub answers: Vec<(String, Vec<usize>)>,
-    // How closely the answers meet their rating targets: `Within(1)` unless no answers come that
-    // close.
-    pub count_range: CountRange,
     // How many letters are crowded: placed in a quote word that already holds a letter of the same
     // answer. Zero means every answer's letters went to distinct quote words. Placing the answers
-    // FUZZ and ED into the one-word quote FUZZED crowds 4 letters: every letter after each answer's
-    // first.
+    // HAND and SOME into the one-word quote HANDSOME crowds 6 letters: every letter after each
+    // answer's first.
     pub crowded_letter_count: usize,
-}
-
-impl AnswerChoice {
-    // How the answers fall short: by missing their rating targets by more than the narrowest count
-    // range allows, or by crowding letters. For example,
-    // `["rating counts within 2 of their targets", "3 crowded letters"]`. Answers that do neither
-    // have no shortfalls.
-    pub fn shortfalls(&self) -> Vec<String> {
-        let mut shortfalls = vec![];
-        if self.count_range != COUNT_RANGES[0] {
-            shortfalls.push(self.count_range.to_string());
-        }
-        if self.crowded_letter_count > 0 {
-            shortfalls.push(format!("{} crowded letters", self.crowded_letter_count));
-        }
-        shortfalls
-    }
 }
 
 // The answer search, holding the data it shares across puzzles.
@@ -445,30 +339,42 @@ impl AnswerSearch {
         let shortlist_length = candidates.partition_point(|candidate| is_shortlisted(candidate));
 
         let scores = score_candidates(&candidates, &self.prices, puzzle_number);
-        for step in search_steps() {
-            let solver_candidate_count = if step.uses_shortlist {
-                shortlist_length
-            } else {
-                candidates.len()
-            };
-            let choice = choose_at_step(
-                &constraints,
-                text,
-                step,
-                &candidates,
-                solver_candidate_count,
-                &scores,
-                puzzle_number,
-            )?;
-            if let Some(choice) = choice {
-                return Ok(choice);
-            }
-        }
-        bail!(
-            "no answers exist for the source {:?} among {} candidates",
-            text.source_letters,
-            candidates.len()
+        let quotas = list_quotas(&constraints);
+        // Nearly every puzzle finds its answers on the shortlist. The others try again among every
+        // candidate, which takes longer but keeps to the same rules.
+        let shortlist = &candidates[..shortlist_length];
+        let solver_answers = match solve_for_answers(&constraints, &quotas, shortlist)? {
+            Some(answers) => answers,
+            None => solve_for_answers(&constraints, &quotas, &candidates)?.with_context(|| {
+                format!(
+                    "no answers exist for the source {:?} among {} candidates",
+                    text.source_letters,
+                    candidates.len()
+                )
+            })?,
+        };
+
+        // Swaps the solver's answers for higher-scoring ones, and lists every set of answers along
+        // the way, from the highest score to the lowest.
+        let answer_sets = swap_answers(
+            &solver_answers,
+            &candidates,
+            &scores,
+            &quotas,
+            puzzle_number,
         )
+        .iter()
+        .rev()
+        .map(|answers| order_by_source(answers, &candidates, &constraints.source))
+        .collect::<anyhow::Result<Vec<Vec<String>>>>()?;
+
+        // Takes the highest-scoring set whose letters spread, or if none do, the least crowded. The
+        // quotas leave room to spread, but that doesn't guarantee that the letters can.
+        let (answers, placement) = place_first_that_spreads(answer_sets, &text.quote_letters)?;
+        Ok(AnswerChoice {
+            answers: answers.into_iter().zip(placement.indices).collect(),
+            crowded_letter_count: placement.crowded_letter_count,
+        })
     }
 
     // The entries that suit the puzzle: they start with a source letter, fit within the quote's
@@ -496,8 +402,7 @@ impl AnswerSearch {
     }
 
     // Takes `answers` that `choose_answers` chose for the puzzle, and swaps them for ones that
-    // score higher. The answers must have no shortfalls, so that they meet the quotas of the
-    // search's first step.
+    // score higher.
     //
     // This is for price learning, which goes in rounds. `prices` replace the search's own, since
     // each round changes them. `draw_number` replaces the puzzle's number in scoring and swapping,
@@ -513,7 +418,7 @@ impl AnswerSearch {
     ) -> anyhow::Result<Vec<String>> {
         let constraints = PuzzleConstraints::new(puzzle_number, text, self.length_limits)?;
         let candidates = self.find_candidates(&constraints, text);
-        let quotas = list_quotas(&constraints, first_step());
+        let quotas = list_quotas(&constraints);
         let chosen: Vec<usize> = candidates
             .iter()
             .positions(|candidate| answers.contains(&candidate.spelling))
@@ -547,53 +452,8 @@ fn score_candidates(
         .collect()
 }
 
-// Has the solver choose answers at `step` among the first `solver_candidate_count` of `candidates`,
-// then swaps those answers for any of `candidates` that score higher in `scores`. Returns `None`
-// when no answers exist at the step.
-//
-// At best, the quotas leave room to spread the letters, which doesn't always mean that the letters
-// can spread. So this takes the highest-scoring answers along the way whose letters do spread, or
-// if none do, the least crowded.
-fn choose_at_step(
-    constraints: &PuzzleConstraints,
-    text: &PuzzleText,
-    step: SearchStep,
-    candidates: &[&LexiconEntry],
-    solver_candidate_count: usize,
-    scores: &[f64],
-    puzzle_number: usize,
-) -> anyhow::Result<Option<AnswerChoice>> {
-    let solver_candidates = &candidates[..solver_candidate_count];
-    let quotas = list_quotas(constraints, step);
-    let solver_answers = match solve_for_answers(constraints, &quotas, solver_candidates)? {
-        SolveOutcome::Found(indices) => indices,
-        SolveOutcome::NoneExist => return Ok(None),
-        // The allowance stops only a solve that has gone wrong, so the search reports it rather
-        // than trying the next step.
-        SolveOutcome::SearchRanOut => bail!(
-            "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
-             source {:?} among {} candidates, at the step with {step}",
-            text.source_letters,
-            solver_candidates.len()
-        ),
-    };
-    // The sets of answers along the way, from the highest score to the lowest.
-    let answer_sets = swap_answers(&solver_answers, candidates, scores, &quotas, puzzle_number)
-        .iter()
-        .rev()
-        .map(|answers| order_by_source(answers, candidates, &constraints.source))
-        .collect::<anyhow::Result<Vec<Vec<String>>>>()?;
-    let (answers, placement) = place_first_that_spreads(answer_sets, &text.quote_letters)?;
-    Ok(Some(AnswerChoice {
-        answers: answers.into_iter().zip(placement.indices).collect(),
-        count_range: step.count_range,
-        crowded_letter_count: placement.crowded_letter_count,
-    }))
-}
-
-// The quotas that a puzzle's answers must meet at `step`, which both the solver and the swaps keep
-// to.
-fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> {
+// The quotas that a puzzle's answers must meet, which both the solver and the swaps keep to.
+fn list_quotas(constraints: &PuzzleConstraints) -> Vec<Quota> {
     let short_answer_cap = constraints.length_limits.short_answer_cap;
     let mut quotas = vec![
         Quota {
@@ -614,9 +474,9 @@ fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> 
         },
     ];
 
-    // At the steps that require room to spread: when a quote word holds a letter more than once, at
-    // least that many answers must contain the letter. FUZZED holds two Z's, so two answers must
-    // contain Z, and each can place one Z in FUZZED.
+    // When a quote word holds a letter more than once, at least that many answers must contain the
+    // letter. FUZZED holds two Z's, so two answers must contain Z, and each can place one Z in
+    // FUZZED.
     //
     // Without this quota, the search could choose answers that no placement can spread, such as
     // BLIZZARD for a quote whose only Z's are the two in FUZZED: both of BLIZZARD's Z's would have
@@ -624,51 +484,51 @@ fn list_quotas(constraints: &PuzzleConstraints, step: SearchStep) -> Vec<Quota> 
     //
     // Counts below 2 need no quota, since matching the quote's letters already puts each of them
     // into some answer.
-    if step.requires_room_to_spread {
-        for (letter, count) in constraints
-            .most_copies_in_one_word
-            .iter()
-            .filter(|(_, count)| *count >= 2)
-        {
-            quotas.push(Quota {
-                kind: AnswerKind::WithLetter(letter),
-                bound: AtLeast(count),
-            });
-        }
+    for (letter, count) in constraints
+        .most_copies_in_one_word
+        .iter()
+        .filter(|(_, count)| *count >= 2)
+    {
+        quotas.push(Quota {
+            kind: AnswerKind::WithLetter(letter),
+            bound: AtLeast(count),
+        });
     }
 
-    // For each rating, the number of answers with that rating must lie within the step's count
-    // range around its target: with a target of 5 and a range of 1, 4 to 6 answers must take the
-    // rating. An `Unbounded` range sets no quota.
-    if let CountRange::Within(range) = step.count_range {
-        let within_range = |target: usize| Between(target.saturating_sub(range), target + range);
-        let RatingTargets {
-            liveliness,
-            familiarity,
-        } = &constraints.rating_targets;
-        for (&rating, &target) in liveliness {
-            quotas.push(Quota {
-                kind: AnswerKind::WithLiveliness(rating),
-                bound: within_range(target),
-            });
-        }
-        for (&rating, &target) in familiarity {
-            quotas.push(Quota {
-                kind: AnswerKind::WithFamiliarity(rating),
-                bound: within_range(target),
-            });
-        }
+    // For each rating, the number of answers with that rating must lie close to its target.
+    let near_target = |target: usize| {
+        Between(
+            target.saturating_sub(RATING_COUNT_LEEWAY),
+            target + RATING_COUNT_LEEWAY,
+        )
+    };
+    let RatingTargets {
+        liveliness,
+        familiarity,
+    } = &constraints.rating_targets;
+    for (&rating, &target) in liveliness {
+        quotas.push(Quota {
+            kind: AnswerKind::WithLiveliness(rating),
+            bound: near_target(target),
+        });
+    }
+    for (&rating, &target) in familiarity {
+        quotas.push(Quota {
+            kind: AnswerKind::WithFamiliarity(rating),
+            bound: near_target(target),
+        });
     }
     quotas
 }
 
-// Has the solver choose answers among `candidates` that meet `quotas`. Finds the answers' indices
-// in `candidates`.
+// Has the solver choose answers among `candidates` that meet `quotas`. Returns the answers' indices
+// in `candidates`, or `None` when no answers exist. Fails when the solver runs out of nodes to
+// explore before it can tell.
 fn solve_for_answers(
     constraints: &PuzzleConstraints,
     quotas: &[Quota],
     candidates: &[&LexiconEntry],
-) -> anyhow::Result<SolveOutcome<Vec<usize>>> {
+) -> anyhow::Result<Option<Vec<usize>>> {
     let mut problem = SubsetProblem::new(candidates.iter().copied());
 
     // The answers' first letters are the source's letters, repeats included: the source AYNRAND
@@ -691,10 +551,22 @@ fn solve_for_answers(
     // No two answers share a root. In a trial, adding the rule for a root only once the answers
     // repeated it was slower overall, since half the puzzles then needed extra solves.
     problem.require_at_most_one_per_group(|entry| &entry.roots);
-    problem.solve_within(SolveLimits {
+    let outcome = problem.solve_within(SolveLimits {
         node_limit: SEARCH_ALLOWANCE,
         time_limit: STUCK_LIMIT,
-    })
+    })?;
+    match outcome {
+        SolveOutcome::Found(indices) => Ok(Some(indices)),
+        SolveOutcome::NoneExist => Ok(None),
+        // `SEARCH_ALLOWANCE` stops only a solve that has gone wrong, so the puzzle fails without
+        // another try.
+        SolveOutcome::SearchRanOut => bail!(
+            "the search ran out after {SEARCH_ALLOWANCE} nodes without finding answers for the \
+             source {:?} among {} candidates",
+            constraints.source.iter().join(""),
+            candidates.len()
+        ),
+    }
 }
 
 // The spellings of the answers that `chosen` picks from `candidates`, arranged to follow the
@@ -733,15 +605,12 @@ pub async fn add_answers(puzzle_number: usize, search: &Arc<AnswerSearch>) -> an
         .await
         .with_context(|| format!("while choosing answers for puzzle {puzzle_number}"))?;
     let elapsed = started.elapsed();
-    // A puzzle whose answers miss their rating targets widely or crowd letters is worth a look, so
-    // its log line names those shortfalls.
-    let shortfalls = choice.shortfalls();
-    let shortfall_note = if shortfalls.is_empty() {
-        String::new()
-    } else {
-        format!(", with {}", shortfalls.join(" and "))
+    // A puzzle that crowds letters is worth a look, so its log line says so.
+    let crowding_note = match choice.crowded_letter_count {
+        0 => String::new(),
+        count => format!(", with crowded letters: {count}"),
     };
-    println!("Puzzle {puzzle_number}: answers in {elapsed:.1?}{shortfall_note}");
+    println!("Puzzle {puzzle_number}: answers in {elapsed:.1?}{crowding_note}");
     let clues = choice
         .answers
         .into_iter()

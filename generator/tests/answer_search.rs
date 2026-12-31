@@ -1,22 +1,21 @@
 // Tests for `AnswerSearch`: choosing a puzzle's answers by integer programming.
 #![cfg(feature = "highs")]
 
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashSet};
 
 use acrostic_generator::answer_lexicon::AnswerLexicon;
 use acrostic_generator::answer_scores::AnswerPrices;
 use acrostic_generator::answer_search::{
-    AnswerChoice, AnswerSearch, CountRange, LengthLimits, PuzzleText, RatingTargets,
+    AnswerChoice, AnswerSearch, LengthLimits, PuzzleText, RatingTargets,
 };
 use acrostic_generator::word_relations::WordRelations;
 use serde_json::{Map, Value, json};
 
-// The puzzle number that the search tests pass. For two answers, its rating targets call for two
-// rated 5 for liveliness and 7 for familiarity. `make_entry` rates its entries the same way, so two
-// of them meet the targets within the narrowest count range. Puzzle 20 was picked for that match:
-// most puzzles' two draws differ, as puzzle 0's call for one answer rated 5 for liveliness and one
-// rated 6.
-const PUZZLE_NUMBER: usize = 20;
+// The puzzle number that the search tests pass. Answers must land close to their puzzle's rating
+// targets, and few puzzles' targets suit answers that all share the same ratings, as the entries
+// from `make_entry` do. This number was picked because its targets suit any number of such answers
+// from one to six.
+const PUZZLE_NUMBER: usize = 28690;
 
 // An entry for a test search. `make_entry` rates it to clear every floor, and each test overrides
 // only the ratings it checks, as in `make_entry("alter").liveliness(7)`.
@@ -37,7 +36,7 @@ struct TestEntry {
 fn make_entry(spelling: &'static str) -> TestEntry {
     TestEntry {
         spelling,
-        familiarity: 7,
+        familiarity: 6,
         liveliness: 5,
         name_knowledge: "none",
         base: None,
@@ -275,20 +274,31 @@ fn entries_that_need_letters_the_quote_lacks_are_never_chosen() {
 
 #[test]
 fn answers_that_cannot_spread_are_kept_with_their_crowded_letters_counted() {
-    // A one-word quote leaves each answer one word to fill: FUZZ crowds 3 letters into it beyond
-    // its first, and ED crowds 1.
-    let search = build_search(&["ed", "fuzz"]);
+    // The quote's only word must hold all four letters of HAND and all four of SOME, so each answer
+    // crowds the three letters after its first.
+    let search = build_search(&["hand", "some"]);
 
     let choice = search
-        .choose_answers(PUZZLE_NUMBER, &build_puzzle("FUZZED", "FE"))
+        .choose_answers(PUZZLE_NUMBER, &build_puzzle("HANDSOME", "HS"))
         .expect("crowded answers should still be chosen");
 
-    assert_eq!(answers_of(&choice), ["fuzz", "ed"]);
-    assert_eq!(choice.crowded_letter_count, 4);
+    assert_eq!(answers_of(&choice), ["hand", "some"]);
+    assert_eq!(choice.crowded_letter_count, 6);
 }
 
 #[test]
-fn the_answers_leave_room_to_spread_when_any_answers_do() {
+fn a_puzzle_whose_only_answers_leave_no_room_to_spread_has_no_answers() {
+    // Spreading the two Z's of FUZZED takes two answers that hold a Z, and only FUZZ does.
+    let search = build_search(&["ed", "fuzz"]);
+
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("FUZZED", "FE"));
+
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
+}
+
+#[test]
+fn the_answers_leave_room_to_spread() {
     // The quote word ZZ needs its two Z's from two different answers. Of the nine answer sets that
     // fit, only AZD and CZB split the Z's. In each of the other eight, one answer holds both Z's
     // and must crowd them into ZZ.
@@ -308,13 +318,16 @@ fn the_answers_leave_room_to_spread_when_any_answers_do() {
 // --- rating targets ---
 
 #[test]
-fn the_test_puzzles_rating_targets_match_the_ratings_that_test_entries_default_to() {
-    let targets = RatingTargets::draw(PUZZLE_NUMBER, 2);
-
-    let liveliness = BTreeMap::from([(3, 0), (4, 0), (5, 2), (6, 0), (7, 0)]);
-    let familiarity = BTreeMap::from([(3, 0), (4, 0), (5, 0), (6, 0), (7, 2)]);
-    assert_eq!(targets.liveliness, liveliness);
-    assert_eq!(targets.familiarity, familiarity);
+fn the_test_puzzles_rating_targets_suit_the_ratings_that_test_entries_default_to() {
+    // The test puzzles hold up to six answers, which usually all share the same ratings. Such
+    // answers fit when a rating's target is at most one short of the number of answers.
+    for answer_count in 1..=6 {
+        let targets = RatingTargets::draw(PUZZLE_NUMBER, answer_count);
+        assert!(targets.liveliness[&5] + 1 >= answer_count, "{targets:?}");
+        assert!(targets.familiarity[&6] + 1 >= answer_count, "{targets:?}");
+    }
+    // Some tests rely on both of a puzzle's two answers being meant to rate 5 for liveliness.
+    assert_eq!(RatingTargets::draw(PUZZLE_NUMBER, 2).liveliness[&5], 2);
 }
 
 #[test]
@@ -353,22 +366,6 @@ fn rating_targets_differ_between_puzzles() {
 }
 
 #[test]
-fn answers_that_meet_their_rating_targets_closely_are_found_at_the_narrowest_range() {
-    // The puzzle's rating targets call for two answers rated 5 for liveliness and 7 for
-    // familiarity.
-    let search = build_rated_search(&[
-        make_entry("almond").familiarity(7).liveliness(5),
-        make_entry("butter").familiarity(7).liveliness(5),
-    ]);
-
-    let choice = search
-        .choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"))
-        .expect("the puzzle should have answers");
-
-    assert_eq!(choice.count_range, CountRange::Within(1));
-}
-
-#[test]
 fn the_answers_follow_their_rating_targets() {
     // The puzzle's rating targets call for two answers rated 5 for liveliness. ALTER and BONUS land
     // within 1 of that target, while ALERT and BONUS, both rated 7, miss it by 2.
@@ -383,11 +380,10 @@ fn the_answers_follow_their_rating_targets() {
         .expect("the puzzle should have answers");
 
     assert_eq!(answers_of(&choice), ["alter", "bonus"]);
-    assert_eq!(choice.count_range, CountRange::Within(1));
 }
 
 #[test]
-fn answers_that_miss_their_rating_targets_are_found_at_a_wider_range() {
+fn a_puzzle_whose_only_answers_miss_a_rating_target_by_two_has_no_answers() {
     // The puzzle's rating targets call for two answers rated 5 for liveliness, and the only answers
     // rate 7.
     let search = build_rated_search(&[
@@ -395,11 +391,10 @@ fn answers_that_miss_their_rating_targets_are_found_at_a_wider_range() {
         make_entry("butter").liveliness(7),
     ]);
 
-    let choice = search
-        .choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"))
-        .expect("the puzzle should have answers");
+    let result = search.choose_answers(PUZZLE_NUMBER, &build_puzzle("Ab Lu Mt Ot Ne Dr", "AB"));
 
-    assert_eq!(choice.count_range, CountRange::Within(2));
+    let error = result.expect_err("no answer set should fit");
+    assert!(error.to_string().contains("no answers"), "{error}");
 }
 
 // --- inflected forms ---
@@ -748,7 +743,8 @@ fn the_search_swaps_in_the_answers_that_each_puzzle_favors() {
     let search = build_search(&["alert", "alter", "binge", "coast", "dusty"]);
     let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
 
-    for (puzzle_number, favorite, other) in [(4, "alert", "alter"), (33, "alter", "alert")] {
+    // Each puzzle number has rating targets that suit four of the test entries.
+    for (puzzle_number, favorite, other) in [(322, "alert", "alter"), (128, "alter", "alert")] {
         let score = |answer| AnswerPrices::default().score(puzzle_number, answer);
         assert!(score(favorite) > score(other));
 
@@ -766,7 +762,8 @@ fn swaps_that_crowd_letters_are_undone() {
     // the letters of ALERT and DUSTY, but not the six letters of ALERTS.
     let search = build_search(&["alert", "alerts", "binge", "coast", "dusty", "duty"]);
     let puzzle = build_puzzle("ABCD LIOU ENAS RGST TETY", "ABCD");
-    let puzzle_number = 24;
+    // This puzzle favors ALERTS and DUTY, and its rating targets suit four of the test entries.
+    let puzzle_number = 322;
     let score = |answer| AnswerPrices::default().score(puzzle_number, answer);
     assert!(score("alerts") + score("duty") > score("alert") + score("dusty"));
 
