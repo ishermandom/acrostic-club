@@ -106,9 +106,7 @@ async fn main_impl(cleanup: CleanupSender) -> anyhow::Result<()> {
                         None
                     }
                 })
-                // One puzzle at a time, which `add_chat` relies on so that its writes to the clue
-                // bank never race.
-                .buffer_unordered(1)
+                .buffer_unordered(stage.concurrent_puzzle_limit())
                 .collect::<Vec<Option<anyhow::Error>>>()
                 .await;
             mem::drop(stage);

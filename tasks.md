@@ -53,9 +53,6 @@ chooses.
       answer I DIG IT keeps out the answer DIGIT, but a quote that says "I dig
       it" doesn't. `run_together_stretches` in `answer_lexicon.rs` finds such
       words.
-- [ ] **Run several puzzles at once in the answers stage** — `main.rs` runs one
-      puzzle at a time, which the chat stage needs, but each HiGHS solve uses
-      one thread, so the answers stage keeps only one core busy.
 - [ ] **Choose the fresh puzzles' answers** — run the `quote`, `letters`, and
       `answers` stages on each quote that stage 0 now accepts but has no puzzle,
       leaving the existing puzzles untouched.

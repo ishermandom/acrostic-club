@@ -73,6 +73,22 @@ impl LoadedPuzzleStage {
         })
     }
 
+    // The most puzzles that the stage works on at the same time.
+    pub fn concurrent_puzzle_limit(&self) -> usize {
+        match self {
+            // HiGHS works on each puzzle with a single thread, so one puzzle per core keeps every
+            // core busy.
+            Self::Answers(_) => num_cpus::get(),
+            // The annealing search already spreads each puzzle across every core.
+            Self::AnnealedAnswers(_) => 1,
+            // `add_chat` relies on running one puzzle at a time, so that its writes to the clue
+            // bank never race.
+            Self::Chat { .. } => 1,
+            // These stages finish each puzzle too quickly to be worth running on several at once.
+            Self::Quote(_) | Self::Letters | Self::RebuildCells => 1,
+        }
+    }
+
     // Runs the stage on the puzzle numbered `puzzle_number`.
     pub async fn run(&self, puzzle_number: usize) -> anyhow::Result<()> {
         match self {
