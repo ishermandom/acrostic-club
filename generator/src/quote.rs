@@ -144,7 +144,7 @@ impl Quote {
         // A field written without quotation marks splits at each of its commas. Where a space
         // followed a comma, the next piece starts with that space, as " vici." and " Odes" do. A
         // whole field almost never starts with whitespace, so a field that does rejoins the field
-        // before it. Rejoining may misread the records listed in `tasks.md #known-data-issues`.
+        // before it.
         let mut rejoined_fields: Vec<String> = vec![];
         for field in fields {
             if field.starts_with(char::is_whitespace)
