@@ -1,8 +1,9 @@
 use safe_once_async::detached::{JoinTransparent, spawn_transparent};
 use std::future::Future;
+use std::thread;
 use tokio::select;
 use tokio::signal::ctrl_c;
-use tokio::sync::mpsc;
+use tokio::sync::{mpsc, oneshot};
 
 type Cleanup = Box<dyn 'static + Send + FnOnce() -> JoinTransparent<anyhow::Result<()>>>;
 
@@ -47,4 +48,21 @@ pub async fn run_with_interrupts<
         result = rx.cleanup() => anyhow::Result::<()>::Ok(result?),
     )?;
     Ok(())
+}
+
+// Runs `work`, such as a long search, without blocking other tasks, and returns its result. Ctrl-C
+// abandons the work at once, since the work has a thread of its own that ends with the program.
+// Under Tokio's `spawn_blocking`, the program would instead keep running until the work finished.
+//
+// `work` shouldn't write files, since Ctrl-C could then cut a write off partway.
+pub async fn run_interruptibly<T: 'static + Send>(work: impl 'static + Send + FnOnce() -> T) -> T {
+    let (sender, receiver) = oneshot::channel();
+    thread::spawn(move || {
+        // Sending fails only when the caller has stopped waiting, such as after Ctrl-C, so nothing
+        // needs the result.
+        sender.send(work()).ok();
+    });
+    receiver
+        .await
+        .expect("the work should finish without panicking")
 }

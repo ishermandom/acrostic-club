@@ -51,6 +51,7 @@ use crate::letter_placement::{most_copies_in_one_word, place_first_that_spreads}
 use crate::puzzle::{Clue, Puzzle};
 use crate::quota::{AnswerKind, Quota};
 use crate::subset_problem::SubsetProblem;
+use crate::util::interrupt::run_interruptibly;
 use crate::word_relations::WordRelations;
 
 // Small words that an answer may share with the quote or source as a root, though never with
@@ -728,9 +729,8 @@ pub async fn add_answers(puzzle_number: usize, search: &Arc<AnswerSearch>) -> an
         .with_context(|| format!("while reading puzzle {puzzle_number}'s stage1.json"))?;
     let search = search.clone();
     let started = Instant::now();
-    let choice = tokio::task::spawn_blocking(move || search.choose_answers(puzzle_number, &text))
+    let choice = run_interruptibly(move || search.choose_answers(puzzle_number, &text))
         .await
-        .expect("the answer search should finish without panicking")
         .with_context(|| format!("while choosing answers for puzzle {puzzle_number}"))?;
     let elapsed = started.elapsed();
     // A puzzle whose answers miss their rating targets widely or crowd letters is worth a look, so

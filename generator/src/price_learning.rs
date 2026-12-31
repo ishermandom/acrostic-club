@@ -24,6 +24,7 @@ use crate::answer_search::{AnswerSearch, PuzzleText};
 use crate::joined_words::{JoinedWordBank, joined_word_bank_path};
 use crate::quote::QuoteCatalog;
 use crate::stable_hash::stable_hash;
+use crate::util::interrupt::run_interruptibly;
 use crate::{PACKAGE_PATH, write_path};
 
 // How many puzzles to learn from. Among far fewer, chance would sway the counts: even with this
@@ -103,7 +104,7 @@ async fn answer_puzzles(search: &Arc<AnswerSearch>) -> anyhow::Result<Vec<Arc<An
     let mut attempts = stream::iter(texts)
         .map(|(number, text)| {
             let search = search.clone();
-            tokio::task::spawn_blocking(move || {
+            run_interruptibly(move || {
                 let choice = search.choose_answers(number, &text);
                 (number, text, choice)
             })
@@ -112,16 +113,12 @@ async fn answer_puzzles(search: &Arc<AnswerSearch>) -> anyhow::Result<Vec<Arc<An
 
     let mut puzzles = vec![];
     while puzzles.len() < PUZZLE_COUNT {
-        let (number, text, choice) = attempts
-            .next()
-            .await
-            .with_context(|| {
-                format!(
-                    "only {} of {PUZZLE_COUNT} puzzles have answers",
-                    puzzles.len()
-                )
-            })?
-            .expect("the answer search should finish without panicking");
+        let (number, text, choice) = attempts.next().await.with_context(|| {
+            format!(
+                "only {} of {PUZZLE_COUNT} puzzles have answers",
+                puzzles.len()
+            )
+        })?;
         let choice = match choice {
             Ok(choice) => choice,
             Err(error) => {
@@ -168,7 +165,7 @@ async fn measure_use(
         .map(|puzzle| {
             let search = search.clone();
             let prices = prices.clone();
-            tokio::task::spawn_blocking(move || {
+            run_interruptibly(move || {
                 let draw_number = stable_hash(&format!("round:{round}:{}", puzzle.number)) as usize;
                 search
                     .swap_existing_answers(
@@ -182,7 +179,6 @@ async fn measure_use(
             })
         })
         .buffered(num_cpus::get())
-        .map(|result| result.expect("the swaps should finish without panicking"))
         .try_collect()
         .await?;
 
