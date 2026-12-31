@@ -103,7 +103,8 @@ pub fn place_letters(answers: &[&str], quote_letters: &str) -> anyhow::Result<Pl
     let crowded_counts = add_crowded_counts(&mut program, &pairings);
     let solution = program
         .solve()
-        .context("while placing the answers' letters")?;
+        .context("while placing the answers' letters")?
+        .context("the answers' letters have no placement")?;
     let crowded_letter_count = crowded_counts
         .iter()
         .map(|&crowded_count| solution.value(crowded_count))

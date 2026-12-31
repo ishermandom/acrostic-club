@@ -25,8 +25,6 @@
 
 use std::time::Duration;
 
-use anyhow::bail;
-
 #[cfg(feature = "highs")]
 use crate::highs_solver::run_solver;
 
@@ -140,12 +138,12 @@ impl IntegerProgram {
         excess
     }
 
-    // Solves the program for the values with the lowest total cost, or fails when no values meet
-    // every requirement.
-    pub fn solve(&self) -> anyhow::Result<Solution> {
+    // Solves the program for the values with the lowest total cost, or returns `None` when no
+    // values meet every requirement.
+    pub fn solve(&self) -> anyhow::Result<Option<Solution>> {
         match run_solver(self, None)? {
-            SolveOutcome::Found(solution) => Ok(solution),
-            SolveOutcome::NoneExist => bail!("no values meet every requirement"),
+            SolveOutcome::Found(solution) => Ok(Some(solution)),
+            SolveOutcome::NoneExist => Ok(None),
             SolveOutcome::SearchRanOut => {
                 unreachable!("a solve without limits should never run out")
             }
@@ -164,7 +162,7 @@ fn run_solver(
     _program: &IntegerProgram,
     _limits: Option<SolveLimits>,
 ) -> anyhow::Result<SolveOutcome<Solution>> {
-    bail!("solving an integer program needs the `highs` feature")
+    anyhow::bail!("solving an integer program needs the `highs` feature")
 }
 
 // How far a solve may go before it gives up.
